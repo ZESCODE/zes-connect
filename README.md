@@ -1,16 +1,6 @@
 # zes-connect
 ### Search, update, manage files and run terminal commands with AI
 
-[![npm downloads](https://img.shields.io/npm/dw/@zescode/zes-connect)](https://www.npmjs.com/package/@zescode/zes-connect)
-[![AgentAudit Verified](https://agentaudit.dev/api/badge/zes-connect)](https://agentaudit.dev/skills/zes-connect)
-[![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/ZESCODE/zes-connect)](https://archestra.ai/mcp-catalog/ZESCODE__zes-connect)
-[![smithery badge](https://smithery.ai/badge/@zescode/zes-connect)](https://smithery.ai/server/@zescode/zes-connect)
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-yellow.svg)](https://www.buymeacoffee.com/zescode)
-
-
-[![Discord](https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/kQ27sNnZr7)
-
-
 Work with code and text, run processes, and automate tasks, going far beyond other AI editors - while using host client subscriptions instead of API token costs.
 
 <a href="https://glama.ai/mcp/servers/zempur9oh4">
