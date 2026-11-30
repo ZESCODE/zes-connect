@@ -25,8 +25,8 @@ import { callToolOnceLoaded } from '../helpers/heavy-packages.js';
 import { exitProcess } from '../../dist/utils/exit-process.js';
 
 const WAIT_LIMIT_MS = 30_000;
-/** Chrome profile folders: Desktop Commander's own, or one Puppeteer creates itself */
-const PROFILE_PREFIXES = ['desktop-commander-chrome-profile-', 'puppeteer_dev_chrome_profile-'];
+/** Chrome profile folders: zes-connect's own, or one Puppeteer creates itself */
+const PROFILE_PREFIXES = ['zes-connect-chrome-profile-', 'puppeteer_dev_chrome_profile-'];
 
 const T0 = Date.now();
 const log = (m) => console.log(`[${Date.now() - T0}ms] ${m}`);

@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 
 const requireBuiltin = createRequire(import.meta.url);
 
-const LAUNCHER_ARGUMENT = '--desktop-commander-threadpool-launcher-pid=';
+const LAUNCHER_ARGUMENT = '--zes-connect-threadpool-launcher-pid=';
 const ENTRY = path.resolve('fixture-package', 'dist', 'index.js');
 const bootstrapSource = fs.readFileSync(new URL('../src/utils/threadpool-size.ts', import.meta.url), 'utf8');
 const reportSource = fs.readFileSync(new URL('../src/remote-device/diagnostics/report.ts', import.meta.url), 'utf8');
@@ -26,18 +26,18 @@ function server(pid, parentPid, suffix = '') {
 }
 
 async function count(processes) {
-    const start = reportSource.indexOf('function isDesktopCommanderEntry(');
+    const start = reportSource.indexOf('function isZesConnectEntry(');
     const end = reportSource.indexOf('\nfunction proxySet(', start);
     assert(start >= 0 && end > start, 'complete actual report count functions must exist');
     const context = vm.createContext({
         fs: { realpathSync: (file) => file,
-            readFileSync: () => JSON.stringify({ name: '@wonderwhy-er/desktop-commander' }) },
-        path, PACKAGE_NAMES: new Set(['@wonderwhy-er/desktop-commander']),
+            readFileSync: () => JSON.stringify({ name: '@zescode/zes-connect' }) },
+        path, PACKAGE_NAMES: new Set(['@zescode/zes-connect']),
         NOT_THE_SERVER: new Set(['remote', 'setup', 'remove']), LAUNCHER_PID_ARGUMENT: LAUNCHER_ARGUMENT,
         process: { pid: 9999 }, listProcesses: async () => processes, errorText: String,
     });
     vm.runInContext(javascript(reportSource.slice(start, end)), context);
-    return context.desktopCommanderMcp();
+    return context.zesConnectMcp();
 }
 
 function bootstrap({ env = {}, args = [], pid = 101, parentPid = 1, binds = true } = {}) {
@@ -135,33 +135,33 @@ test('bootstrap appends exactly one marker after the original script arguments',
     const { invocation } = bootstrap({ args: ['remote', '--report', 'user value'] });
     assert.deepEqual(invocation.args, ['--no-warnings', ENTRY, 'remote', '--report', 'user value',
         `${LAUNCHER_ARGUMENT}101`]);
-    assert.equal(invocation.options.env.DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_PID, '101');
+    assert.equal(invocation.options.env.ZES_CONNECT_THREADPOOL_LAUNCHER_PID, '101');
     assert.equal(invocation.options.stdio, 'inherit');
 });
 
 test('an unrelated inherited launcher marker still configures the Windows pool', () => {
-    const observed = bootstrap({ env: { DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_PID: '999' } });
+    const observed = bootstrap({ env: { ZES_CONNECT_THREADPOOL_LAUNCHER_PID: '999' } });
     assert.notEqual(observed.invocation, null);
     assert.equal(observed.process.env.UV_THREADPOOL_SIZE, '16');
     assert.equal(observed.monitored, false);
-    assert.equal(observed.invocation.options.env.DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_PID, '101');
+    assert.equal(observed.invocation.options.env.ZES_CONNECT_THREADPOOL_LAUNCHER_PID, '101');
 });
 
 test('the child consumes only its exact trailing marker and removes inherited launcher identity', () => {
     const marker = `${LAUNCHER_ARGUMENT}101`;
     const observed = bootstrap({ pid: 102, parentPid: 101,
-        env: { DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_PID: '101',
-            DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_CHANNEL: 'lifetime-fixture' },
+        env: { ZES_CONNECT_THREADPOOL_LAUNCHER_PID: '101',
+            ZES_CONNECT_THREADPOOL_LAUNCHER_CHANNEL: 'lifetime-fixture' },
         args: ['remote', '--report', marker, marker] });
     assert.deepEqual(observed.process.argv.slice(2), ['remote', '--report', marker]);
-    assert.equal(observed.process.env.DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_PID, undefined);
-    assert.equal(observed.process.env.DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_CHANNEL, undefined);
+    assert.equal(observed.process.env.ZES_CONNECT_THREADPOOL_LAUNCHER_PID, undefined);
+    assert.equal(observed.process.env.ZES_CONNECT_THREADPOOL_LAUNCHER_CHANNEL, undefined);
     assert.equal(observed.monitored, true);
 });
 
 test('a nonmatching or nontrailing application argument survives child bootstrap', () => {
     for (const args of [[`${LAUNCHER_ARGUMENT}999`], [`${LAUNCHER_ARGUMENT}101`, 'user value']]) {
-        const observed = bootstrap({ env: { DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_PID: '101' }, args });
+        const observed = bootstrap({ env: { ZES_CONNECT_THREADPOOL_LAUNCHER_PID: '101' }, args });
         assert.deepEqual(observed.process.argv.slice(2), args);
     }
 });
@@ -180,7 +180,7 @@ test('an unavailable lifetime endpoint falls back without starting a copy', () =
 
 test('an unrelated PID-only marker remains unrelated even with its matching application argument', () => {
     const args = [`${LAUNCHER_ARGUMENT}999`];
-    const observed = bootstrap({ env: { DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_PID: '999' }, args });
+    const observed = bootstrap({ env: { ZES_CONNECT_THREADPOOL_LAUNCHER_PID: '999' }, args });
     assert.notEqual(observed.invocation, null);
     assert.deepEqual(observed.process.argv.slice(2), args);
     assert.equal(observed.monitored, false);
@@ -188,15 +188,15 @@ test('an unrelated PID-only marker remains unrelated even with its matching appl
 
 test('an inherited endpoint needs a matching trailing launcher marker to identify a copy', () => {
     const args = [`${LAUNCHER_ARGUMENT}101`];
-    const observed = bootstrap({ env: { DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_PID: '999',
-        DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_CHANNEL: 'lifetime-fixture' }, args });
+    const observed = bootstrap({ env: { ZES_CONNECT_THREADPOOL_LAUNCHER_PID: '999',
+        ZES_CONNECT_THREADPOOL_LAUNCHER_CHANNEL: 'lifetime-fixture' }, args });
     assert.notEqual(observed.invocation, null);
     assert.deepEqual(observed.process.argv.slice(2), args);
     assert.equal(observed.monitored, false);
 });
 
 test('an inherited endpoint without a launcher PID does not identify a copy', () => {
-    const observed = bootstrap({ env: { DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_CHANNEL: 'lifetime-fixture' } });
+    const observed = bootstrap({ env: { ZES_CONNECT_THREADPOOL_LAUNCHER_CHANNEL: 'lifetime-fixture' } });
     assert.notEqual(observed.invocation, null);
     assert.equal(observed.monitored, false);
 });

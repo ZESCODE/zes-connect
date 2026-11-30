@@ -1,8 +1,8 @@
 /**
  * Central constants and shape contracts for UI resource identifiers. It gives one source of truth for URIs/tool metadata shared between server handlers and UI loaders.
  */
-export const FILE_PREVIEW_RESOURCE_URI = 'ui://desktop-commander/file-preview';
-export const CONFIG_EDITOR_RESOURCE_URI = 'ui://desktop-commander/config-editor';
+export const FILE_PREVIEW_RESOURCE_URI = 'ui://zes-connect/file-preview';
+export const CONFIG_EDITOR_RESOURCE_URI = 'ui://zes-connect/config-editor';
 
 /**
  * A UI resource's `_meta.ui.csp`: the MCP Apps spec's `McpUiResourceCsp`. ext-apps defines it, but re-exports it through

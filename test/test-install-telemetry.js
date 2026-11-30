@@ -23,9 +23,9 @@ const CLEAN = Object.fromEntries([
   'CI', 'GITHUB_ACTIONS', 'TRAVIS', 'CIRCLECI',
   'npm_lifecycle_event', 'npm_execpath', '_', 'npm_config_global', 'npm_lifecycle_script', 'npm_package_version',
 ].map((name) => [name, null]));
-const PROXY = 'https://telemetry.desktopcommander.app/mp/collect';
+const PROXY = 'https://telemetry.zes-connect.app/mp/collect';
 const FALLBACK = 'https://dc-telemetry-proxy-83847352264.europe-west1.run.app/mp/collect';
-// Uninstall sends telemetry only when Desktop Commander's config says so
+// Uninstall sends telemetry only when zes-connect's config says so
 const telemetryOn = (home) => {
   const folder = path.join(home, '.claude-server-commander');
   fs.mkdirSync(folder, { recursive: true });

@@ -22,13 +22,13 @@ import { exitProcess } from './exit-process.js';
  */
 
 /** In the copy that setThreadpoolSize() starts: the process ID of the process that started it */
-export const LAUNCHER_PID_VARIABLE = 'DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_PID';
+export const LAUNCHER_PID_VARIABLE = 'ZES_CONNECT_THREADPOOL_LAUNCHER_PID';
 
 /** Kept in the OS command line so diagnostics can distinguish a copy from an independent nested server. */
-export const LAUNCHER_PID_ARGUMENT = '--desktop-commander-threadpool-launcher-pid=';
+export const LAUNCHER_PID_ARGUMENT = '--zes-connect-threadpool-launcher-pid=';
 
 /** A unique OS endpoint belongs to the original launcher, even if its PID is reused. */
-const LAUNCHER_CHANNEL_VARIABLE = 'DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_CHANNEL';
+const LAUNCHER_CHANNEL_VARIABLE = 'ZES_CONNECT_THREADPOOL_LAUNCHER_CHANNEL';
 
 /** Whether libuv sees a UV_THREADPOOL_SIZE set in process.env: everywhere but on Windows with a libuv before 1.52 */
 export function processEnvReachesThreadpool(platform: string = process.platform, uvVersion: string = process.versions.uv): boolean {

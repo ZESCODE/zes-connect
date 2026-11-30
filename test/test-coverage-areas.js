@@ -22,8 +22,8 @@ const entry = (covered, total) => ({
 
 export default async function run() {
   // A key from another machine, POSIX or Windows, is its longest tail that exists here
-  assert.strictEqual(inCheckout('/home/runner/work/DesktopCommanderMCP/DesktopCommanderMCP/src/tools/edit.ts'), 'src/tools/edit.ts');
-  assert.strictEqual(inCheckout('D:\\a\\DesktopCommanderMCP\\DesktopCommanderMCP\\src\\index.ts'), 'src/index.ts');
+  assert.strictEqual(inCheckout('/home/runner/work/zes-connect/zes-connect/src/tools/edit.ts'), 'src/tools/edit.ts');
+  assert.strictEqual(inCheckout('D:\\a\\zes-connect\\zes-connect\\src\\index.ts'), 'src/index.ts');
   assert.strictEqual(inCheckout(path.join(ROOT, 'test', 'run-ci.js')), 'test/run-ci.js');
   assert.strictEqual(inCheckout('/nowhere/at/all.ts'), '/nowhere/at/all.ts', 'a key not in this checkout stays as it is');
   console.log('✓ a report key is its file in this checkout');

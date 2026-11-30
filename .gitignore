@@ -61,3 +61,7 @@ test_search.js
 
 # Test reports: junit.xml, results.json, results.tap per runner (test/README.md)
 test-results/
+
+# zes-connect web app: local dashboard data & build output
+web/data/
+web/dist/

@@ -42,7 +42,7 @@ import http from 'node:http';
 import { observeServerDate } from '../dist/remote-device/remote-channel.js';
 import { exitProcess } from '../dist/utils/exit-process.js';
 
-process.env.DESKTOP_COMMANDER_DISABLE_TELEMETRY = '1';
+process.env.ZES_CONNECT_DISABLE_TELEMETRY = '1';
 
 /** Well past CLOCK_SKEW_CORRECTION_THRESHOLD_MS (5 min), so a correction is due. */
 const SERVER_AHEAD_MS = 3 * 60 * 60 * 1000;
@@ -51,7 +51,7 @@ const SERVER_AHEAD_MS = 3 * 60 * 60 * 1000;
 const TOLERANCE_MS = 60 * 1000;
 
 /**
- * A stand-in for mcp.desktopcommander.app that answers the three startup hops
+ * A stand-in for mcp.zes-connect.app that answers the three startup hops
  * and stamps every response with a `Date` header three hours ahead of this
  * machine — the shape of a device whose own clock lags.
  */

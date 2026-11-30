@@ -36,21 +36,21 @@ function fixture(current) {
     copyFileSync(path.join(root, 'manifest.template.json'), path.join(tmp, 'manifest.template.json'));
     copyFileSync(path.join(root, 'manifest.json'), path.join(tmp, 'manifest.json'));
     writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({
-        name: '@wonderwhy-er/desktop-commander', version: current,
+        name: '@zescode/zes-connect', version: current,
     }));
     writeFileSync(path.join(tmp, 'server.json'), JSON.stringify({
         version: '0.3.1',
         packages: [
-            { registryType: 'npm', identifier: '@wonderwhy-er/desktop-commander', version: '0.3.1' },
+            { registryType: 'npm', identifier: '@zescode/zes-connect', version: '0.3.1' },
             { registryType: 'npm', identifier: 'not-our-package', version: '5.0.0' },
         ],
     }));
     writeFileSync(path.join(tmp, 'package-lock.json'), JSON.stringify({
-        name: '@wonderwhy-er/desktop-commander',
+        name: '@zescode/zes-connect',
         version: '0.3.1',
         lockfileVersion: 3,
         packages: {
-            '': { name: '@wonderwhy-er/desktop-commander', version: '0.3.1' },
+            '': { name: '@zescode/zes-connect', version: '0.3.1' },
             'node_modules/example': { version: '7.8.9' },
         },
     }));

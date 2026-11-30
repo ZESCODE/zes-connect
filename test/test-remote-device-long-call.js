@@ -1,6 +1,6 @@
 /**
- * The device (`desktop-commander remote`) runs each Remote tool call on its
- * local Desktop Commander and waits for the answer. A call whose work takes
+ * The device (`zes-connect remote`) runs each Remote tool call on its
+ * local zes-connect and waits for the answer. A call whose work takes
  * longer than a minute, such as reading a file from a slow network source,
  * must get its result. With the MCP SDK's default time limit of 60 seconds,
  * the device gave up on such a call with "MCP error -32001: Request timed out",
@@ -12,7 +12,7 @@
  */
 import assert from 'assert';
 import http from 'http';
-import { DesktopCommanderIntegration } from '../dist/remote-device/desktop-commander-integration.js';
+import { ZesConnectIntegration } from '../dist/remote-device/zes-connect-integration.js';
 import { runIfMain } from './helpers/run-if-main.js';
 
 /** How long the slow file takes to arrive: past the MCP SDK's default 60 seconds */
@@ -32,7 +32,7 @@ export default async function runTests() {
     textTimer = setTimeout(() => response.end(TEXT), SLOW_READ_MS);
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const integration = new DesktopCommanderIntegration();
+  const integration = new ZesConnectIntegration();
   try {
     await integration.initialize();
     const started = Date.now();

@@ -1,14 +1,14 @@
 {
-  "name": "desktop-commander",
-  "displayName": "Desktop Commander",
+  "name": "zes-connect",
+  "displayName": "zes-connect",
   "version": "0.2.0",
   "description": "MCP server for terminal commands, process management, and file operations across text files, code, PDF, DOCX, Excel, images, and structured data",
   "author": {
-    "name": "Desktop Commander",
-    "email": "es@desktopcommander.app"
+    "name": "zes-connect",
+    "email": "es@zes-connect.app"
   },
-  "homepage": "https://desktopcommander.app",
-  "repository": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+  "homepage": "https://zes-connect.app",
+  "repository": "https://github.com/ZESCODE/zes-connect",
   "license": "MIT",
   "keywords": [
     "shell",
@@ -18,13 +18,13 @@
     "documents",
     "pdf",
     "spreadsheet",
-    "desktop-commander"
+    "zes-connect"
   ],
   "skills": "./skills/",
   "mcpServers": {
-    "desktop-commander": {
+    "zes-connect": {
       "command": "npx",
-      "args": ["-y", "@wonderwhy-er/desktop-commander@latest"]
+      "args": ["-y", "@zescode/zes-connect@latest"]
     }
   }
 }

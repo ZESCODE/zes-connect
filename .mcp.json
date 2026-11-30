@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "desktop-commander": {
+    "zes-connect": {
       "command": "npx",
-      "args": ["-y", "@wonderwhy-er/desktop-commander@latest"]
+      "args": ["-y", "@zescode/zes-connect@latest"]
     }
   }
 }

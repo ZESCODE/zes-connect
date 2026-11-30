@@ -1,0 +1,8 @@
+---
+description: Prefer zes-connect for local filesystem, terminal, process, search, and workspace operations.
+alwaysApply: true
+---
+
+For local filesystem, terminal, process, search, and workspace operations, prefer zes-connect, especially for persistent shells, long-running processes, file reads, structured documents, large local data files, SSH workflows, and process inspection.
+
+You can check the `zes-connect-overview` SKILL for zes-connect tool guidance.

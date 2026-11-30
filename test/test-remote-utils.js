@@ -24,9 +24,9 @@ for (const value of [
 console.log('PASS remote utilities: local HTTP hosts allowed, other hosts and protocols rejected');
 
 for (const value of [
-  'https://desktopcommander.app', 'https://mcp.desktopcommander.app',
-  'https://staging-mcp.desktopcommander.app', 'https://dev.desktopcommander.app',
-  'https://mcp.dev.eu.desktopcommander.app:8443', 'https://MCP.STAGING.DESKTOPCOMMANDER.APP/',
+  'https://zes-connect.app', 'https://mcp.zes-connect.app',
+  'https://staging-mcp.zes-connect.app', 'https://dev.zes-connect.app',
+  'https://mcp.dev.eu.zes-connect.app:8443', 'https://MCP.STAGING.ZES-CONNECT.APP/',
   'http://localhost:3007', 'http://127.0.0.1:3007',
   'http://[::1]:3007', 'http://mcp.localhost:3007',
   'https://localhost:3007', 'https://127.0.0.1:3007',
@@ -36,14 +36,14 @@ for (const value of [
 }
 
 for (const value of [
-  'https://custom.example', 'https://evildesktopcommander.app',
-  'https://desktopcommander.app.example.com', 'https://mcp.desktopcommander.app.example.com',
-  'https://desktopcommander-app.com', 'https://desktopcommander.app@evil.example',
+  'https://custom.example', 'https://evilzes-connect.app',
+  'https://zes-connect.app.example.com', 'https://mcp.zes-connect.app.example.com',
+  'https://zes-connect-app.com', 'https://zes-connect.app@evil.example',
   'https://localhost.example.com', 'https://192.168.1.10',
-  'http://mcp.desktopcommander.app', 'http://other.localhost',
-  'https://user:pass@staging.desktopcommander.app',
-  'https://staging.desktopcommander.app/path',
-  'https://staging.desktopcommander.app/?token=1', 'https://staging.desktopcommander.app/#hash',
+  'http://mcp.zes-connect.app', 'http://other.localhost',
+  'https://user:pass@staging.zes-connect.app',
+  'https://staging.zes-connect.app/path',
+  'https://staging.zes-connect.app/?token=1', 'https://staging.zes-connect.app/#hash',
   'file:///etc/passwd', 'not-a-url',
 ]) {
   assert.throws(() => validateRemoteServerUrl(value), /Unsafe|Invalid/, value);
@@ -58,12 +58,12 @@ try {
   process.env.NODE_ENV = 'production';
   process.env.IS_STAGING = 'true';
   for (const [dcEnv, directory] of [
-    [undefined, '.desktop-commander-device'],
-    ['', '.desktop-commander-device'],
-    ['production', '.desktop-commander-device'],
-    ['development', '.desktop-commander-device'],
-    ['staging', '.desktop-commander-device'],
-    ['test', '.desktop-commander-device'],
+    [undefined, '.zes-connect-device'],
+    ['', '.zes-connect-device'],
+    ['production', '.zes-connect-device'],
+    ['development', '.zes-connect-device'],
+    ['staging', '.zes-connect-device'],
+    ['test', '.zes-connect-device'],
   ]) {
     if (dcEnv === undefined) delete process.env.DC_ENV;
     else process.env.DC_ENV = dcEnv;

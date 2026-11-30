@@ -309,7 +309,7 @@ async function testBareUrlNotAutoLinked() {
   // Captured from /Users/eduardsruzga/work/best-value-ai/README.md.
   // Tiptap with `linkify: true` autolinks bare URLs and the serializer
   // emits them as `<https://...>` even when the source had no brackets.
-  const input = '🔗 **Live tool:** https://desktopcommander.app/best-value-ai/\n';
+  const input = '🔗 **Live tool:** https://zes-connect.app/best-value-ai/\n';
   const output = roundTrip(input);
   assert.strictEqual(
     output,
@@ -326,9 +326,9 @@ async function testEmojiPrefixedSoftBreaksRestored() {
   // them as one paragraph and serializes them concatenated. restoreSoftBreaks
   // currently only repairs pairs; this is a triple.
   const input =
-    '🔗 **Live tool:** desktopcommander.app/best-value-ai/\n' +
+    '🔗 **Live tool:** zes-connect.app/best-value-ai/\n' +
     '📖 **Article:** [Local LLMs Beat Cloud](https://example.com/x)\n' +
-    '🏠 **Supported by:** [Desktop Commander](https://desktopcommander.app)\n';
+    '🏠 **Supported by:** [zes-connect](https://zes-connect.app)\n';
   const output = roundTrip(input);
   assert.strictEqual(
     output,
@@ -377,7 +377,7 @@ async function testStarBulletMarkerPreserved() {
 
 async function testRelativePathLinksSurvive() {
   console.log('\n--- Test: links to relative paths survive (skill-files batch) ---');
-  // From SKILL.md files in ~/.desktop-commander/skills/. Tiptap's link
+  // From SKILL.md files in ~/.zes-connect/skills/. Tiptap's link
   // extension validates URLs against a scheme/relative-prefix list and
   // SILENTLY DROPS links whose URL is a bare relative path with `/`
   // (`scripts/foo.mjs`). Single-segment paths (`foo.md`) survive, but

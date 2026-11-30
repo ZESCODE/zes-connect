@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Desktop Commander - Release Trigger Script
+ * zes-connect - Release Trigger Script
  *
  * Publishing is done by CI (.github/workflows/release.yml), triggered by
  * pushing a version tag. This script prepares and fires that trigger:
@@ -26,7 +26,7 @@ const path = require('path');
 const readline = require('readline');
 const { nextStableVersion } = require('./release-version.cjs');
 
-const REPO_URL = 'https://github.com/wonderwhy-er/DesktopCommanderMCP';
+const REPO_URL = 'https://github.com/ZESCODE/zes-connect';
 
 // Colors for output
 const colors = {
@@ -128,7 +128,7 @@ function updateVersionFiles(newVersion) {
     serverJson.version = newVersion;
     if (serverJson.packages && serverJson.packages.length > 0) {
         serverJson.packages.forEach(p => {
-            if (p.registryType === 'npm' && p.identifier === '@wonderwhy-er/desktop-commander') {
+            if (p.registryType === 'npm' && p.identifier === '@zescode/zes-connect') {
                 p.version = newVersion;
             }
         });
@@ -379,7 +379,7 @@ async function publishRelease() {
 
     console.log('');
     console.log('╔══════════════════════════════════════════════════════════╗');
-    console.log('║         Desktop Commander Release Publisher             ║');
+    console.log('║         zes-connect Release Publisher             ║');
     console.log('╚══════════════════════════════════════════════════════════╝');
     console.log('');
     printStep(`Current version: ${currentVersion}`);

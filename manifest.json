@@ -1,24 +1,24 @@
 {
   "manifest_version": "0.3",
-  "name": "desktop-commander",
-  "display_name": "Desktop Commander",
+  "name": "zes-connect",
+  "display_name": "zes-connect",
   "version": "0.3.4",
   "description": "Build, explore, and automate on your local machine with access to files and terminal.",
-  "long_description": "Combine local filesystem access with full terminal control to handle technical tasks through natural language. Desktop Commander empowers you to build, explore, and automate - from organizing repositories to creating complete applications:\n* **Build from scratch** - Create features and applications with simple commands\n* **Manage development environments** - Set up servers, configure systems, and handle processes\n* **Manage context and documentation** - Keep track of project details and technical specifications\n* **Explore existing codebases and projects** - Navigate and understand complex repositories\n\nThis extension bridges technical skill gaps by providing full command-line superpowers through an interface that understands your intent and handles complexity automatically.",
+  "long_description": "Combine local filesystem access with full terminal control to handle technical tasks through natural language. zes-connect empowers you to build, explore, and automate - from organizing repositories to creating complete applications:\n* **Build from scratch** - Create features and applications with simple commands\n* **Manage development environments** - Set up servers, configure systems, and handle processes\n* **Manage context and documentation** - Keep track of project details and technical specifications\n* **Explore existing codebases and projects** - Navigate and understand complex repositories\n\nThis extension bridges technical skill gaps by providing full command-line superpowers through an interface that understands your intent and handles complexity automatically.",
   "author": {
-    "name": "Desktop Commander Team",
-    "email": "er@desktopcommander.app",
-    "url": "https://desktopcommander.app/"
+    "name": "zes-connect Team",
+    "email": "er@zes-connect.app",
+    "url": "https://zes-connect.app/"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/wonderwhy-er/DesktopCommanderMCP.git"
+    "url": "https://github.com/ZESCODE/zes-connect.git"
   },
-  "homepage": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
-  "documentation": "https://github.com/wonderwhy-er/DesktopCommanderMCP/blob/main/FAQ.md",
-  "support": "https://github.com/wonderwhy-er/DesktopCommanderMCP/issues",
+  "homepage": "https://github.com/ZESCODE/zes-connect",
+  "documentation": "https://github.com/ZESCODE/zes-connect/blob/main/FAQ.md",
+  "support": "https://github.com/ZESCODE/zes-connect/issues",
   "privacy_policies": [
-    "https://legal.desktopcommander.app/privacy_desktop_commander_mcp"
+    "https://legal.zes-connect.app/privacy_desktop_commander_mcp"
   ],
   "icon": "icon.png",
   "server": {
@@ -134,7 +134,7 @@
     },
     {
       "name": "give_feedback_to_desktop_commander",
-      "description": "Open feedback form in browser to provide feedback about Desktop Commander."
+      "description": "Open feedback form in browser to provide feedback about zes-connect."
     }
   ],
   "keywords": [

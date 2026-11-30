@@ -1,24 +1,24 @@
 {
-  "name": "@wonderwhy-er/desktop-commander",
+  "name": "@zescode/zes-connect",
   "version": "0.3.5-alpha.0",
-  "description": "MCP server for terminal operations and file editing",
-  "mcpName": "io.github.wonderwhy-er/desktop-commander",
+  "description": "zes-connect - MCP server for terminal operations and file editing, with self-hostable remote dashboard",
+  "mcpName": "io.github.ZESCODE/zes-connect",
   "license": "MIT",
-  "author": "Eduards Ruzga",
-  "homepage": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+  "author": "ZESCODE",
+  "homepage": "https://zes-connect.app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wonderwhy-er/DesktopCommanderMCP.git"
+    "url": "https://github.com/ZESCODE/zes-connect.git"
   },
-  "bugs": "https://github.com/wonderwhy-er/DesktopCommanderMCP/issues",
+  "bugs": "https://github.com/ZESCODE/zes-connect/issues",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
   },
   "bin": {
-    "desktop-commander": "dist/index.js",
-    "setup": "dist/setup-claude-server.js",
-    "remove": "dist/uninstall-claude-server.js"
+    "zes-connect": "dist/index.js",
+    "zes-connect-setup": "dist/setup-claude-server.js",
+    "zes-connect-remove": "dist/uninstall-claude-server.js"
   },
   "files": [
     "dist",

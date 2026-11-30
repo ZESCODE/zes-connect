@@ -49,8 +49,8 @@
             if ! command -v node >/dev/null 2>&1; then
                 # Ask before changing the computer; stdin may still contain the piped script.
                 printf '\n%s\n' \
-                    'Remote Desktop Commander needs Node.js, which could not be found on this computer.' \
-                    'If you choose Yes, we will install Node.js 24, then download and start Remote Desktop Commander.'
+                    'Remote zes-connect needs Node.js, which could not be found on this computer.' \
+                    'If you choose Yes, we will install Node.js 24, then download and start Remote zes-connect.'
                 if ! ( : </dev/tty ) 2>/dev/null; then
                     fail 'We could not read your answer. Please open Terminal and run this command again.'
                 fi
@@ -76,7 +76,7 @@
                         fi
                         printf '\n%s\n' \
                             '2. If Node.js is already installed, open a new Terminal window and run:' \
-                            'npx @wonderwhy-er/desktop-commander@latest remote'
+                            'npx @zescode/zes-connect@latest remote'
                         exit 0
                         ;;
                 esac
@@ -187,7 +187,7 @@
         fi
         if ! node -e '
             const [major, minor] = process.versions.node.split(".").map(Number);
-            // Package engines require Node >=22.12.0: https://www.npmjs.com/package/@wonderwhy-er/desktop-commander
+            // Package engines require Node >=22.12.0: https://www.npmjs.com/package/@zescode/zes-connect
             const supported = major > 22 || (major === 22 && minor >= 12);
             process.exit(supported ? 0 : 1);
         ' 2>/dev/null; then
@@ -198,19 +198,19 @@
         fi
 
         # Start as the original user: --yes accepts npm's package-download prompt.
-        printf '%s\n' 'Starting Remote Desktop Commander. To stop it, press Ctrl+C. To start it again, run this command again.'
+        printf '%s\n' 'Starting Remote zes-connect. To stop it, press Ctrl+C. To start it again, run this command again.'
         # -t 0 checks whether stdin is a terminal. A curl | sh pipe needs /dev/tty for interactive input.
         # The isolated ':' command checks that /dev/tty can be opened without consuming any input.
         # exec replaces this launcher process, preserving the device command's exit status and Ctrl+C behavior.
         if [ ! -t 0 ] && ( : </dev/tty ) 2>/dev/null; then
-            exec npx --yes @wonderwhy-er/desktop-commander@latest remote </dev/tty
+            exec npx --yes @zescode/zes-connect@latest remote </dev/tty
         fi
-        exec npx --yes @wonderwhy-er/desktop-commander@latest remote
+        exec npx --yes @zescode/zes-connect@latest remote
     )
     launcher_exit_code=$?
     # A normal Ctrl+C stop returns 128 + SIGINT (2), so it does not need installation help.
     if [ "$launcher_exit_code" -ne 0 ] && [ "$launcher_exit_code" -ne 130 ]; then
-        printf '\n%s\n' "If you have any questions or problems with installation, email support@desktopcommander.app. We're happy to help." >&2
+        printf '\n%s\n' "If you have any questions or problems with installation, email support@zes-connect.app. We're happy to help." >&2
     fi
     exit "$launcher_exit_code"
 )

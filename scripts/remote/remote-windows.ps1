@@ -7,7 +7,7 @@
             break
         }
         $_.ErrorDetails = [System.Management.Automation.ErrorDetails]::new(
-            "$($_.ToString())`n`nIf you have any questions or problems with installation, email support@desktopcommander.app. We're happy to help."
+            "$($_.ToString())`n`nIf you have any questions or problems with installation, email support@zes-connect.app. We're happy to help."
         )
         # Rethrow the original error record to preserve failure status and caller control.
         throw $_
@@ -62,9 +62,9 @@
 
         if (-not (Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue)) {
             # Confirm before downloading or installing anything; Enter chooses Yes, but missing input does not.
-            Write-Host 'Remote Desktop Commander needs Node.js, which could not be found on this computer.'
+            Write-Host 'Remote zes-connect needs Node.js, which could not be found on this computer.'
             Write-Host
-            Write-Host 'If you choose Yes, we will install Node.js 24, then download and start Remote Desktop Commander.'
+            Write-Host 'If you choose Yes, we will install Node.js 24, then download and start Remote zes-connect.'
             Write-Host
             try {
                 $installConsent = Read-Host 'Would you like to continue? Type Yes or No (press Enter for Yes)'
@@ -91,7 +91,7 @@
                 Write-Host
                 Write-Host '2. If Node.js is already installed, open a new PowerShell or Command Prompt window and run:'
                 Write-Host
-                Write-Host 'npx.cmd @wonderwhy-er/desktop-commander@latest remote'
+                Write-Host 'npx.cmd @zescode/zes-connect@latest remote'
                 return
             }
 
@@ -179,7 +179,7 @@
         & node.exe -e "
             const [major, minor] = process.versions.node.split('.').map(Number);
             process.exit(
-                // Package engines require Node >=22.12.0: https://www.npmjs.com/package/@wonderwhy-er/desktop-commander
+                // Package engines require Node >=22.12.0: https://www.npmjs.com/package/@zescode/zes-connect
                 major > 22 || (major === 22 && minor >= 12) ? 0 : 1
             );
         "
@@ -190,16 +190,16 @@
             throw "Your Node.js installation is incomplete. Please reinstall Node.js from $manualDownloadUrl, then run this command again."
         }
 
-        # Start Desktop Commander in this shell, without elevating the device command.
-        Write-Host 'Starting Remote Desktop Commander. To stop it, press Ctrl+C. To start it again, run this command again.'
-        & npx.cmd --yes '@wonderwhy-er/desktop-commander@latest' remote
+        # Start zes-connect in this shell, without elevating the device command.
+        Write-Host 'Starting Remote zes-connect. To stop it, press Ctrl+C. To start it again, run this command again.'
+        & npx.cmd --yes '@zescode/zes-connect@latest' remote
         # Node signal exits use 128 + signal number: SIGINT (2) gives 130; https://nodejs.org/api/process.html#exit-codes
         # Windows Ctrl+C is STATUS_CONTROL_C_EXIT (0xC000013A); https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55
         if ($LASTEXITCODE -in @(130, 0xC000013A)) {
             return
         }
         if ($LASTEXITCODE -ne 0) {
-            throw 'Remote Desktop Commander stopped unexpectedly. Please run this command again.'
+            throw 'Remote zes-connect stopped unexpectedly. Please run this command again.'
         }
     }
     finally {

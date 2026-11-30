@@ -1,0 +1,30 @@
+{
+  "name": "@zescode/zes-connect-web",
+  "version": "1.0.0",
+  "description": "zes-connect dashboard and landing site — self-hostable web UI for managing remote MCP connections",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node server/index.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "agent": "node agent/zes-connect-agent.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

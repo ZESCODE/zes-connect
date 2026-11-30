@@ -3,7 +3,7 @@
 /**
  * Regression test for DC-695 (#695): a headless remote device must survive a
  * restart after its refresh token has rotated, reconnecting from
- * ~/.desktop-commander-device/device.json alone. A device-code flow is no way
+ * ~/.zes-connect-device/device.json alone. A device-code flow is no way
  * back on a server: nobody is there to open the link.
  *
  * Reported on 0.2.50 (systemd, Restart=always): auth-js rotates the refresh

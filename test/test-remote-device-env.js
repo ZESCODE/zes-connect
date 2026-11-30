@@ -1,10 +1,10 @@
 /**
- * The device (`desktop-commander remote`) starts a local Desktop Commander that
+ * The device (`zes-connect remote`) starts a local zes-connect that
  * runs every tool call. That server must get the device's environment, the
- * same one a Desktop Commander started directly would get: what the user set
+ * same one a zes-connect started directly would get: what the user set
  * for the device (a systemd unit's Environment=, a container's env) reaches the
  * tools and the commands they start. Starting it with only the MCP SDK's
- * minimal environment lost, among others, DESKTOP_COMMANDER_DISABLE_TELEMETRY
+ * minimal environment lost, among others, ZES_CONNECT_DISABLE_TELEMETRY
  * (the device honored it, the server sending the telemetry did not), PATHEXT
  * and ComSpec on Windows, and the container detection variables.
  *
@@ -12,14 +12,14 @@
  * command that prints a variable set only in the device's environment.
  */
 import assert from 'assert';
-import { DesktopCommanderIntegration } from '../dist/remote-device/desktop-commander-integration.js';
+import { ZesConnectIntegration } from '../dist/remote-device/zes-connect-integration.js';
 import { runIfMain } from './helpers/run-if-main.js';
 
 const MARKER = 'DC_TEST_DEVICE_ENV';
 
 export default async function runTests() {
   process.env[MARKER] = 'set-for-the-device';
-  const integration = new DesktopCommanderIntegration();
+  const integration = new ZesConnectIntegration();
   try {
     await integration.initialize();
     const result = await integration.callClientTool('start_process', {

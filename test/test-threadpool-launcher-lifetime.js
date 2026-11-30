@@ -22,9 +22,9 @@ function servingCopy({ endpoint = 'lifetime-fixture', parentPid = 101 } = {}) {
         exports: {},
         process: {
             pid: 102, ppid: parentPid, platform: 'win32',
-            env: { DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_PID: '101',
-                DESKTOP_COMMANDER_THREADPOOL_LAUNCHER_CHANNEL: endpoint, UV_THREADPOOL_SIZE: '16' },
-            argv: ['node', 'entry.js', '--desktop-commander-threadpool-launcher-pid=101'],
+            env: { ZES_CONNECT_THREADPOOL_LAUNCHER_PID: '101',
+                ZES_CONNECT_THREADPOOL_LAUNCHER_CHANNEL: endpoint, UV_THREADPOOL_SIZE: '16' },
+            argv: ['node', 'entry.js', '--zes-connect-threadpool-launcher-pid=101'],
             // The PID has been reused: signal 0 succeeds even after the original launcher died.
             kill: () => {},
         },

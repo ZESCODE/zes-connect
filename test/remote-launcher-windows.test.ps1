@@ -10,7 +10,7 @@ $savedArchitecture = $env:PROCESSOR_ARCHITECTURE
 $savedWowArchitecture = $env:PROCESSOR_ARCHITEW6432
 $savedTls = [Net.ServicePointManager]::SecurityProtocol
 $savedErrorPreference = $ErrorActionPreference
-$supportMessage = "If you have any questions or problems with installation, email support@desktopcommander.app. We're happy to help."
+$supportMessage = "If you have any questions or problems with installation, email support@zes-connect.app. We're happy to help."
 $script:downloads = 0
 $script:calls = @()
 $script:existingNode = $true
@@ -50,9 +50,9 @@ function Write-Host {
 function Read-Host {
     param($Prompt)
     $script:prompts++
-    Assert ($script:hostMessages[-4] -eq 'Remote Desktop Commander needs Node.js, which could not be found on this computer.') 'Explain why Node.js is needed without assuming it is not installed.'
+    Assert ($script:hostMessages[-4] -eq 'Remote zes-connect needs Node.js, which could not be found on this computer.') 'Explain why Node.js is needed without assuming it is not installed.'
     Assert ($script:hostMessages[-3] -eq '') 'Separate the Node.js explanation from the Yes explanation with a blank line.'
-    Assert ($script:hostMessages[-2] -eq 'If you choose Yes, we will install Node.js 24, then download and start Remote Desktop Commander.') 'Explain both installation and device startup before asking for consent.'
+    Assert ($script:hostMessages[-2] -eq 'If you choose Yes, we will install Node.js 24, then download and start Remote zes-connect.') 'Explain both installation and device startup before asking for consent.'
     Assert ($script:hostMessages[-1] -eq '') 'Separate the Yes explanation from the prompt with a blank line.'
     Assert ($Prompt -eq 'Would you like to continue? Type Yes or No (press Enter for Yes)') 'Consent must offer Yes/No with Yes as the Enter default.'
     if ($script:promptFailure) { throw 'Fixture prompt unavailable' }
@@ -115,7 +115,7 @@ function Invoke-RestMethod {
     param($Uri, $ErrorAction)
     Assert ([Net.ServicePointManager]::SecurityProtocol -eq [Net.SecurityProtocolType]::SystemDefault) 'Bootstrap must preserve the default TLS settings before its first download.'
     Assert ($ErrorAction -eq 'Stop') 'Bootstrap download failures must stop execution.'
-    Assert ($Uri -eq 'https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/main/scripts/remote/remote-windows.ps1') 'Bootstrap must use the public launcher source.'
+    Assert ($Uri -eq 'https://raw.githubusercontent.com/ZESCODE/zes-connect/main/scripts/remote/remote-windows.ps1') 'Bootstrap must use the public launcher source.'
     Get-Content -Raw -LiteralPath $launcher
 }
 
@@ -169,11 +169,11 @@ try {
     Assert ($script:downloads -eq 0) 'Existing Node must not trigger downloads.'
     Assert ($script:installations -eq 0) 'Existing Node must not trigger an installer.'
     Assert ($script:prompts -eq 0) 'Existing Node must not trigger a consent prompt.'
-    Assert ($script:calls[0] -eq '--yes @wonderwhy-er/desktop-commander@latest remote') 'Wrong remote command.'
+    Assert ($script:calls[0] -eq '--yes @zescode/zes-connect@latest remote') 'Wrong remote command.'
     $wrapper = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '../scripts/remote/remote-windows.cmd')
     $bootstrap = [regex]::Match($wrapper, 'powershell\.exe -NoProfile -Command "([^"]+)"')
     Assert $bootstrap.Success 'CMD wrapper must invoke a child PowerShell.'
-    Assert ($bootstrap.Groups[1].Value -eq 'irm -ErrorAction Stop https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/main/scripts/remote/remote-windows.ps1 | iex') 'CMD must use the same short download-and-run payload as PowerShell.'
+    Assert ($bootstrap.Groups[1].Value -eq 'irm -ErrorAction Stop https://raw.githubusercontent.com/ZESCODE/zes-connect/main/scripts/remote/remote-windows.ps1 | iex') 'CMD must use the same short download-and-run payload as PowerShell.'
     Assert ($wrapper -match '(?m)^exit /b %ERRORLEVEL%\r?$') 'CMD must return the PowerShell exit status without closing the caller.'
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::SystemDefault
     Invoke-Expression $bootstrap.Groups[1].Value
@@ -191,7 +191,7 @@ try {
     Run-Launcher 'Your Node.js installation is incomplete'
     $script:missingNpx = $false
     $script:commandExit = 7
-    Run-Launcher 'Remote Desktop Commander stopped unexpectedly'
+    Run-Launcher 'Remote zes-connect stopped unexpectedly'
     # Node SIGINT is 128 + 2 = 130; https://nodejs.org/api/process.html#exit-codes
     # Windows Ctrl+C is STATUS_CONTROL_C_EXIT (0xC000013A); https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55
     foreach ($exitCode in @(130, 0xC000013A)) {
@@ -227,7 +227,7 @@ try {
         '',
         '2. If Node.js is already installed, open a new PowerShell or Command Prompt window and run:',
         '',
-        'npx.cmd @wonderwhy-er/desktop-commander@latest remote'
+        'npx.cmd @zescode/zes-connect@latest remote'
     )
     # Null models end-of-input; No, invalid text, and missing input must cancel.
     foreach ($answer in @('n', 'no', 'No', 'maybe', 'yes ', $null)) {
@@ -276,7 +276,7 @@ try {
         $messagesBeforeRun = $script:hostMessages.Count
         Run-Launcher
         $guidance = $script:hostMessages[$messagesBeforeRun..($script:hostMessages.Count - 1)]
-        Assert ($guidance -contains 'npx.cmd @wonderwhy-er/desktop-commander@latest remote') 'Every Windows architecture must retain the manual command.'
+        Assert ($guidance -contains 'npx.cmd @zescode/zes-connect@latest remote') 'Every Windows architecture must retain the manual command.'
         Assert ($guidance[7] -like '1. *' -and $guidance[-3] -like '2. *') 'Option 1 must appear before option 2 on every Windows architecture.'
         if ($platform.Download) {
             # The offline manual link is pinned to the release in https://nodejs.org/dist/v24.22.1/SHASUMS256.txt.
@@ -296,7 +296,7 @@ try {
                 '',
                 '2. If Node.js is already installed, open a new PowerShell or Command Prompt window and run:',
                 '',
-                'npx.cmd @wonderwhy-er/desktop-commander@latest remote'
+                'npx.cmd @zescode/zes-connect@latest remote'
             )
             $actualFallbackMessages = $script:hostMessages[(-$expectedFallbackMessages.Count)..-1]
             Assert (($actualFallbackMessages -join "`n") -eq ($expectedFallbackMessages -join "`n")) 'Unknown architectures must preserve fallback guidance, the official URL, command, and blank lines.'

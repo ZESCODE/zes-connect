@@ -31,10 +31,10 @@ import assert from 'node:assert';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MCPDevice } from '../dist/remote-device/device.js';
-import { DesktopCommanderIntegration } from '../dist/remote-device/desktop-commander-integration.js';
+import { ZesConnectIntegration } from '../dist/remote-device/zes-connect-integration.js';
 import { exitProcess } from '../dist/utils/exit-process.js';
 
-process.env.DESKTOP_COMMANDER_DISABLE_TELEMETRY = '1';
+process.env.ZES_CONNECT_DISABLE_TELEMETRY = '1';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BROKEN_TOOLS_FIXTURE = path.join(__dirname, 'fixtures', 'broken-tools-mcp-server.js');
@@ -95,7 +95,7 @@ function makeFakeClient({ latencyByStatus = {} } = {}) {
 }
 
 /** Points the spawn at a chosen script; everything else is production code. */
-class FixtureIntegration extends DesktopCommanderIntegration {
+class FixtureIntegration extends ZesConnectIntegration {
     /** initialize() calls this exactly once per spawned child. */
     spawns = 0;
 
@@ -273,7 +273,7 @@ await test('online is withheld until the tool layer answers, not just the handsh
 // restartChild() goes on to prove the child can serve a request — so the
 // startup path in device.ts calls a child ready on the handshake alone, and any
 // future caller has to remember the second step or silently get the weaker
-// meaning. Raised on #717 by wonderwhy-er.
+// meaning. Raised on #717 by ZESCODE.
 await test('initialize does not report ready until the child has served a request', async () => {
     // Connects and speaks MCP, but fails everything at the tool layer.
     const integration = new FixtureIntegration(BROKEN_TOOLS_FIXTURE);

@@ -1,13 +1,13 @@
-# Release Guide for Desktop Commander MCP
+# Release Guide for zes-connect
 
 Releases are published by CI (`.github/workflows/release.yml`). A release goes to
 **four places from one trigger**:
 
-1. **npm** — `@wonderwhy-er/desktop-commander`
-2. **GitHub release** — with the `desktop-commander-<version>.mcpb` asset attached
+1. **npm** — `@zescode/zes-connect`
+2. **GitHub release** — with the `zes-connect-<version>.mcpb` asset attached
 3. **Claude directory** — GitHub releases expose the MCPB asset for Anthropic's
    directory pipeline; actual ingestion depends on Anthropic and must be verified
-4. **MCP Registry** — `io.github.wonderwhy-er/desktop-commander`
+4. **MCP Registry** — `io.github.ZESCODE/zes-connect`
 
 **Who can release:** anyone with write (push) access to this repository. Both the
 tag push and the Actions "Run workflow" button require write permission. No npm
@@ -40,7 +40,7 @@ Release v0.2.48 now? [y/N]
 
 After you confirm: tests run locally, the version is bumped and committed, and
 the tag push hands off to CI. Watch the run at
-https://github.com/wonderwhy-er/DesktopCommanderMCP/actions/workflows/release.yml
+https://github.com/ZESCODE/zes-connect/actions/workflows/release.yml
 
 Requirements: on `main`, clean working tree, tests passing. `--yes` skips the
 prompt. `npm run release -- --skip-tests` dispatches CI with the test-suite
@@ -139,7 +139,7 @@ intentionally refuses publishing pre-release tags. After alpha testing,
 choose `bump=patch` in the GitHub Actions release workflow to promote
 `0.3.2-alpha.N` directly to stable `0.3.2`.
 
-Install an alpha with: `npm install -g @wonderwhy-er/desktop-commander@alpha`
+Install an alpha with: `npm install -g @zescode/zes-connect@alpha`
 
 ## Repository-root MCPB manifest (discovery experiment)
 
@@ -182,9 +182,9 @@ the Claude directory (the scanner reads the `.mcpb` asset, not the notes).
 
 | What | Where | Why |
 |---|---|---|
-| npm trusted publisher | npmjs.com → `@wonderwhy-er/desktop-commander` → Settings → Trusted Publisher | GitHub Actions: user `wonderwhy-er`, repo `DesktopCommanderMCP`, workflow `release.yml`, environment empty. No token, no secret — CI publishes via OIDC with automatic provenance. Configured by any package owner. |
-| MCP Registry auth | nothing to set up | CI uses `mcp-publisher login github-oidc`; the registry grants `io.github.wonderwhy-er/*` to workflows running in this repo automatically. |
-| Claude directory channel | email to our Anthropic contact | one-time registration: repo `wonderwhy-er/DesktopCommanderMCP`, tag pattern `v*`, asset pattern `desktop-commander-*.mcpb`, maintainer contact. After this, every release is ingested automatically. |
+| npm trusted publisher | npmjs.com → `@zescode/zes-connect` → Settings → Trusted Publisher | GitHub Actions: user `ZESCODE`, repo `zes-connect`, workflow `release.yml`, environment empty. No token, no secret — CI publishes via OIDC with automatic provenance. Configured by any package owner. |
+| MCP Registry auth | nothing to set up | CI uses `mcp-publisher login github-oidc`; the registry grants `io.github.ZESCODE/*` to workflows running in this repo automatically. |
+| Claude directory channel | email to our Anthropic contact | one-time registration: repo `ZESCODE/zes-connect`, tag pattern `v*`, asset pattern `zes-connect-*.mcpb`, maintainer contact. After this, every release is ingested automatically. |
 
 ## What runs where (reference)
 
@@ -200,9 +200,9 @@ refuses to publish if the tag and those files disagree.
 
 ## Registry information
 
-- **npm package**: https://www.npmjs.com/package/@wonderwhy-er/desktop-commander
-- **MCP Registry**: https://registry.modelcontextprotocol.io/ (`io.github.wonderwhy-er/desktop-commander`)
-- **GitHub releases**: https://github.com/wonderwhy-er/DesktopCommanderMCP/releases
+- **npm package**: https://www.npmjs.com/package/@zescode/zes-connect
+- **MCP Registry**: https://registry.modelcontextprotocol.io/ (`io.github.ZESCODE/zes-connect`)
+- **GitHub releases**: https://github.com/ZESCODE/zes-connect/releases
 - Registry versions are **immutable**: a published version can never be
   overwritten, only superseded by a new version (or hidden with
   `mcp-publisher status --status deleted`).
@@ -210,7 +210,7 @@ refuses to publish if the tag and those files disagree.
 ## Troubleshooting
 
 - **npm publish failed in CI**: check the trusted-publisher config on
-  npmjs.com still matches (repo `DesktopCommanderMCP`, workflow
+  npmjs.com still matches (repo `zes-connect`, workflow
   `release.yml`, environment empty); re-run failed jobs.
 - **Registry publish failed with 401/audience error**: the mcp-publisher binary
   or registry API changed; check the workflow's install step, re-run.
