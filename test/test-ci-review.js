@@ -72,7 +72,7 @@ const FINDINGS = {
     { kind: 'nitpick', file: 'src/a.ts', line: 12, text: 'twelve is unused.' },
     { kind: 'handled elsewhere', file: 'src/a.ts', line: 30, text: 'The caller checks this, in src/b.ts:4.' },
     { kind: 'not checked', file: 'src/gone.ts', line: 1, text: 'Whether anything still imports gone.' },
-    { kind: 'real bug', file: 'src/other.ts', line: 3, text: 'Ask @wonderwhy-er.' },
+    { kind: 'real bug', file: 'src/other.ts', line: 3, text: 'Ask @ZESCODE.' },
   ],
 };
 
@@ -279,7 +279,7 @@ export default async function run() {
     '| Kind | Where | What |',
     '|---|---|---|',
     '| bug | `src/a.ts:2` | two is 2 now, but `f(two)` still expects 1: f(2) throws. |',
-    '| bug | `src/other.ts:3` | Ask @\u200bwonderwhy-er. |',
+    '| bug | `src/other.ts:3` | Ask @\u200bZESCODE. |',
     '| nitpick | `src/a.ts:12` | twelve is unused. |',
     '| handled elsewhere | `src/a.ts:30` | The caller checks this, in src/b.ts:4. |',
     '| not checked | `src/gone.ts:1` | Whether anything still imports gone. |',

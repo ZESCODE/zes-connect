@@ -16,7 +16,7 @@ if (process.platform === "win32") {
 const root = fileURLToPath(new URL("..", import.meta.url));
 const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`;
 const temp = mkdtempSync(path.join(tmpdir(), "dc-launcher-test-"));
-const supportMessage = "If you have any questions or problems with installation, email support@desktopcommander.app. We're happy to help.";
+const supportMessage = "If you have any questions or problems with installation, email support@zes-connect.app. We're happy to help.";
 let checks = 0;
 
 function executable(file, source) {
@@ -145,7 +145,7 @@ esac`,
         assert.equal(existsSync(env.TEST_ELEVATIONS), false, "Existing Node must not request administrator access");
         assert.deepEqual(readFileSync(env.TEST_CALLS, "utf8").trim().split("\n").slice(0, 3), [
             "--yes",
-            "@wonderwhy-er/desktop-commander@latest",
+            "@zescode/zes-connect@latest",
             "remote",
         ]);
         for (const version of ["22.12.0", "22.23.4", "24.0.0"]) {
@@ -194,7 +194,7 @@ esac`,
         assert.equal(existsSync(env.TEST_DOWNLOADS), false, "An installed Node outside PATH must be reused");
         assert.equal(existsSync(env.TEST_ELEVATIONS), false);
         rmSync(installed, { recursive: true });
-        const previousPrivateNode = path.join(home, ".local/share/desktop-commander/node/bin");
+        const previousPrivateNode = path.join(home, ".local/share/zes-connect/node/bin");
         mkdirSync(previousPrivateNode, { recursive: true });
         executable(path.join(previousPrivateNode, "node"), nodeStub);
 
@@ -205,14 +205,14 @@ esac`,
                 const declined = run({ TEST_ARCH: architecture }, "/bin/sh", readFileSync(script, "utf8"));
                 expect(declined, 0);
                 assert.ok(declined.stdout.startsWith(
-                    "\nRemote Desktop Commander needs Node.js, which could not be found on this computer.\n\n" +
-                    "If you choose Yes, we will install Node.js 24, then download and start Remote Desktop Commander.\n\n" +
+                    "\nRemote zes-connect needs Node.js, which could not be found on this computer.\n\n" +
+                    "If you choose Yes, we will install Node.js 24, then download and start Remote zes-connect.\n\n" +
                     "Would you like to continue? Type Yes or No (press Enter for Yes): "
                 ), "Leave a blank line between each explanation and before the question");
                 const lines = declined.stdout.split("\n");
                 assert.ok(lines.includes("Node.js could not be found. You can choose either option:"));
                 assert.ok(lines.includes("2. If Node.js is already installed, open a new Terminal window and run:"));
-                assert.ok(lines.includes("npx @wonderwhy-er/desktop-commander@latest remote"));
+                assert.ok(lines.includes("npx @zescode/zes-connect@latest remote"));
                 assert.ok(lines.findIndex((line) => line.startsWith("1. ")) < lines.findIndex((line) => line.startsWith("2. ")), "Download guidance must appear before the manual command");
                 if (downloadUrl) {
                     assert.ok(lines.includes("1. To install Node.js yourself, use this download link:"));
@@ -229,7 +229,7 @@ esac`,
                 assert.equal(existsSync(env.TEST_ELEVATIONS), false, "Declining must not request administrator access");
                 assert.equal(existsSync(env.TEST_TEMP_CREATIONS), false, "Declining must not create a temporary directory");
                 assert.equal(existsSync(installed), false, "Declining must not install Node");
-                assert.equal(readFileSync(env.TEST_CALLS, "utf8"), callsBeforeConsent, "Declining must not start Desktop Commander");
+                assert.equal(readFileSync(env.TEST_CALLS, "utf8"), callsBeforeConsent, "Declining must not start zes-connect");
             }
         }
         rmSync(terminalInput);
@@ -285,7 +285,7 @@ esac`,
             expect(emptyInstall, 1);
             assert.match(emptyInstall.stderr, /We could not finish installing Node\.js/);
             assert.ok(emptyInstall.stderr.includes(manualDownloads[archEnv.TEST_ARCH]));
-            assert.equal(readFileSync(env.TEST_CALLS, "utf8"), callsBeforeInstall, "Failed installs must not launch Desktop Commander");
+            assert.equal(readFileSync(env.TEST_CALLS, "utf8"), callsBeforeInstall, "Failed installs must not launch zes-connect");
             mkdirSync(installed);
             writeFileSync(path.join(installed, "unrelated-file"), "keep existing system files");
             chmodSync(path.join(installed, "unrelated-file"), 0o600);

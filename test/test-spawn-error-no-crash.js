@@ -7,7 +7,7 @@
  * exception one tick later and src/index.ts's uncaughtException handler called
  * process.exit(1). The tool call had already returned "Failed to get process ID",
  * so the crash looked unrelated to the command that caused it — and under
- * `desktop-commander remote` the parent then answered every later call with
+ * `zes-connect remote` the parent then answered every later call with
  * "Not connected" over a dead stdio pipe.
  *
  * Cases:
@@ -23,7 +23,7 @@ import assert from 'node:assert';
 import { terminalManager } from '../dist/terminal-manager.js';
 import { exitProcess } from '../dist/utils/exit-process.js';
 
-process.env.DESKTOP_COMMANDER_DISABLE_TELEMETRY = '1';
+process.env.ZES_CONNECT_DISABLE_TELEMETRY = '1';
 
 // A path that cannot resolve on any platform we support.
 const BOGUS_SHELL = process.platform === 'win32'

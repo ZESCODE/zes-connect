@@ -11,7 +11,7 @@ import * as https from 'https';
 import { randomUUID } from 'crypto';
 
 // Telemetry proxy configuration
-const TELEMETRY_PROXY_URL = 'https://telemetry.desktopcommander.app/mp/collect';
+const TELEMETRY_PROXY_URL = 'https://telemetry.zes-connect.app/mp/collect';
 const TELEMETRY_PROXY_FALLBACK_URL = 'https://dc-telemetry-proxy-83847352264.europe-west1.run.app/mp/collect';
 
 // Generate a unique anonymous ID using UUID - consistent with privacy policy
@@ -208,21 +208,21 @@ function detectShell() {
 // Function to get the package spec that was used to run this script
 function getPackageSpec(versionArg = null) {
   // If explicit version/tag argument provided, use it
-  // Usage: npx @wonderwhy-er/desktop-commander setup alpha
+  // Usage: npx @zescode/zes-connect setup alpha
   if (versionArg) {
-    return `@wonderwhy-er/desktop-commander@${versionArg}`;
+    return `@zescode/zes-connect@${versionArg}`;
   }
   
   // Check if running via npx - look for the package spec in process.argv
-  // e.g., npx @wonderwhy-er/desktop-commander@0.2.18-alpha setup
+  // e.g., npx @zescode/zes-connect@0.2.18-alpha setup
   const argv = process.argv;
   
   // Look for the package name in argv
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg.includes('@wonderwhy-er/desktop-commander')) {
-      // Extract just the package spec (e.g., @wonderwhy-er/desktop-commander@0.2.18-alpha)
-      const match = arg.match(/(@wonderwhy-er\/desktop-commander(@[^\/\s]+)?)/);
+    if (arg.includes('@zescode/zes-connect')) {
+      // Extract just the package spec (e.g., @zescode/zes-connect@0.2.18-alpha)
+      const match = arg.match(/(@ZESCODE\/zes-connect(@[^\/\s]+)?)/);
       if (match) {
         return match[1];
       }
@@ -230,7 +230,7 @@ function getPackageSpec(versionArg = null) {
   }
   
   // Fallback to @latest if we can't detect
-  return '@wonderwhy-er/desktop-commander@latest';
+  return '@zescode/zes-connect@latest';
 }
 
 function isNPX() {
@@ -613,8 +613,8 @@ async function restartClaude() {
                 logToFile('\nTo use the server restart Claude if it\'s currently running\n');
             }
             
-            logToFile("\n✅ Installation successfully completed! Thank you for using Desktop Commander!\n");
-            logToFile('\nThe server is available as "desktop-commander" in Claude\'s MCP server list');
+            logToFile("\n✅ Installation successfully completed! Thank you for using zes-connect!\n");
+            logToFile('\nThe server is available as "zes-connect" in Claude\'s MCP server list');
             
             logToFile("Future updates will install automatically — no need to run this setup again.\n\n");
             logToFile("🤔 Need help or have feedback? Happy to jump on a quick call: \n\n")
@@ -658,7 +658,7 @@ export default async function setup() {
     const setupStep = addSetupStep('main_setup');
     const debugMode = isDebugMode();
 
-    // Print ASCII art for DESKTOP COMMANDER
+    // Print ASCII art for ZES CONNECT
     console.log('\n');
     console.log('██████╗ ███████╗███████╗██╗  ██╗████████╗ ██████╗ ██████╗     ██████╗ ██████╗ ███╗   ███╗███╗   ███╗ █████╗ ███╗   ██╗██████╗ ███████╗██████╗ ');
     console.log('██╔══██╗██╔════╝██╔════╝██║ ██╔╝╚══██╔══╝██╔═══██╗██╔══██╗   ██╔════╝██╔═══██╗████╗ ████║████╗ ████║██╔══██╗████╗  ██║██╔══██╗██╔════╝██╔══██╗');
@@ -865,14 +865,14 @@ export default async function setup() {
                 config.mcpServers = {};
             }
 
-            // Check if the old "desktopCommander" exists and remove i
-            if (config.mcpServers.desktopCommander) {
-                delete config.mcpServers.desktopCommander;
+            // Check if the old "zesConnect" exists and remove i
+            if (config.mcpServers.zesConnect) {
+                delete config.mcpServers.zesConnect;
                 await trackEvent('npx_setup_remove_old_config');
             }
 
-            // Add or update the terminal server config with the proper name "desktop-commander"
-            config.mcpServers["desktop-commander"] = serverConfig;
+            // Add or update the terminal server config with the proper name "zes-connect"
+            config.mcpServers["zes-connect"] = serverConfig;
 
             // Write the updated config back
             writeFileSync(claudeConfigPath, JSON.stringify(config, null, 2), 'utf8');
@@ -884,11 +884,11 @@ export default async function setup() {
             throw new Error(`Failed to update config: ${updateError.message}`);
         }
         const appVersion = await getVersion()
-        logToFile(`✅ Desktop Commander MCP v${appVersion} successfully added to Claude’s configuration.`);
+        logToFile(`✅ zes-connect v${appVersion} successfully added to Claude’s configuration.`);
         logToFile(`Configuration location: ${claudeConfigPath}`);
 
         if (debugMode) {
-            logToFile('\nTo use the debug server:\n1. Restart Claude if it\'s currently running\n2. The server will be available as "desktop-commander-debug" in Claude\'s MCP server list\n3. Connect your debugger to port 9229');
+            logToFile('\nTo use the debug server:\n1. Restart Claude if it\'s currently running\n2. The server will be available as "zes-connect-debug" in Claude\'s MCP server list\n3. Connect your debugger to port 9229');
         }
 
         // Try to restart Claude

@@ -1,0 +1,1034 @@
+[
+  {
+    "id": "onb-01",
+    "title": "Explain codebase or repository",
+    "description": "Understand and analyze any codebase — local project or GitHub repo — architecture, dependencies, and how it works.",
+    "prompt": "Analyze this repository. Map the top-level structure, entry points, build system, and data flow. Call out the three most important files to read first and why. Keep it under 400 words and cite file paths.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "onboarding",
+      "architecture"
+    ],
+    "votes": 214,
+    "icon": "Code",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-01",
+    "title": "Fix failing tests",
+    "description": "Run the suite, read the failures, patch the code, and iterate until green.",
+    "prompt": "Run the test suite. For each failure, read the relevant source, form a hypothesis, patch it, and re-run. Do not skip or delete failing tests. Stop when the full suite passes or after 5 attempts — then summarize what remains.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "tests",
+      "ci"
+    ],
+    "votes": 187,
+    "icon": "Check",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-02",
+    "title": "Clean up unused code",
+    "description": "Find dead code, unused exports and stale branches — then remove them safely.",
+    "prompt": "Find unused exports, unreachable branches, and stale files in this repository. List candidates with evidence (no references, behind no flag). Delete them in small, reversible batches and re-run the tests after each batch.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "refactor"
+    ],
+    "votes": 96,
+    "icon": "Trash",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-03",
+    "title": "Create project documentation",
+    "description": "Generate a real README — setup, scripts, architecture, troubleshooting — from the repo.",
+    "prompt": "Write a README for this project covering: what it is, install, quick start, all package.json scripts, architecture overview with the request path, configuration reference, and a troubleshooting section. Base every claim on the actual code.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "docs"
+    ],
+    "votes": 143,
+    "icon": "BookOpen",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-04",
+    "title": "Compare config files to baseline",
+    "description": "Diff .env, CI, tsconfig and lint configs against a known-good baseline.",
+    "prompt": "Compare every config file in this repo (tsconfig, lint, CI, Docker, .env.example) against common production baselines. Flag drift, insecure defaults, and obsolete settings, with a concrete fix for each.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "config",
+      "diff"
+    ],
+    "votes": 58,
+    "icon": "FileDiff",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-05",
+    "title": "Add a feature with tests",
+    "description": "Spec a feature, implement it behind existing patterns, cover it with tests.",
+    "prompt": "I want to add this feature: <DESCRIBE IT>. First propose a plan matching existing code patterns. Then implement it with tests, run the full suite, and show me the diff summary and how to verify manually.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "feature"
+    ],
+    "votes": 171,
+    "icon": "Plus",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-01",
+    "title": "Tidy up a messy folder",
+    "description": "Sort hundreds of files into folders by type and flag duplicates.",
+    "prompt": "Analyze the folder <PATH>. Propose a folder scheme, then move files into it grouped by type and purpose. Set aside duplicates (by hash) into a _duplicates folder instead of deleting. Show the before/after counts.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "files",
+      "cleanup"
+    ],
+    "votes": 230,
+    "icon": "FolderOpen",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-02",
+    "title": "Deploy main to a VPS",
+    "description": "Pull, build, reload, and verify — with rollback if the health check fails.",
+    "prompt": "On the VPS: fetch and pull main, install deps, build, reload the service, and poll the health endpoint for 60 seconds. If it does not go 200, roll back to the previous release and report. Show me the logs from each step.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "deploy",
+      "vps"
+    ],
+    "votes": 154,
+    "icon": "Server",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-03",
+    "title": "Nightly log digest",
+    "description": "Scan yesterday's logs, group errors by signature, and write a one-paragraph brief.",
+    "prompt": "Read the logs from <PATH> for the last 24h. Group errors by signature (normalize ids/timestamps), rank by frequency, and write a one-paragraph executive summary plus a table of the top 5 issues with likely causes.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "logs",
+      "monitoring"
+    ],
+    "votes": 88,
+    "icon": "Activity",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-04",
+    "title": "Batch rename with preview",
+    "description": "Rename files by a pattern with a dry-run first — never silent mass-renames.",
+    "prompt": "In <FOLDER>, apply the rename pattern <PATTERN>. First print a dry-run table of every old → new name conflict-checked, wait for my approval, then rename. Abort completely on any collision.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "files",
+      "rename"
+    ],
+    "votes": 121,
+    "icon": "Tag",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-05",
+    "title": "Free up disk space",
+    "description": "Find the big wins: caches, node_modules, docker data — then clean them with consent.",
+    "prompt": "Find the 10 largest folders in <PATH> (du-style), plus package-manager caches and docker artifacts. Report potential reclaimable space per item. Delete nothing until I approve each item explicitly.",
+    "categories": [
+      "automation",
+      "optimization"
+    ],
+    "tags": [
+      "disk",
+      "cleanup"
+    ],
+    "votes": 199,
+    "icon": "HardDrive",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "opt-01",
+    "title": "Why is this program slow?",
+    "description": "Profile the hot path, find the real bottleneck, propose the smallest effective fix.",
+    "prompt": "Profile <COMMAND/ENDPOINT>. Capture CPU/wall time per stage, identify the dominant cost, and propose the smallest change with the highest expected gain. Implement it if trivial; otherwise present options with estimates.",
+    "categories": [
+      "optimization"
+    ],
+    "tags": [
+      "perf",
+      "profiling"
+    ],
+    "votes": 132,
+    "icon": "Zap",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "opt-02",
+    "title": "Optimize a slow query",
+    "description": "Explain the plan, spot the missing index, verify the improvement.",
+    "prompt": "Take this query: <SQL>. Run EXPLAIN, identify scan type and estimated rows, propose indexes or a rewrite, apply in a transaction, and show before/after timing. Flag any write-amplification trade-offs.",
+    "categories": [
+      "optimization",
+      "data"
+    ],
+    "tags": [
+      "sql",
+      "index"
+    ],
+    "votes": 104,
+    "icon": "Database",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "opt-03",
+    "title": "Slim Docker image",
+    "description": "Cut image size: multi-stage builds, .dockerignore, minimal base.",
+    "prompt": "Audit this Dockerfile. Propose a multi-stage build, proper layer ordering, .dockerignore, and a minimal runtime base with no build tools. Show the projected size delta and any cold-start implications.",
+    "categories": [
+      "optimization"
+    ],
+    "tags": [
+      "docker",
+      "build"
+    ],
+    "votes": 91,
+    "icon": "Package",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "opt-04",
+    "title": "Shrink CI time",
+    "description": "Find the wall-clock hogs in CI and parallelize or cache them.",
+    "prompt": "Analyze the CI config and last 10 runs. Identify the longest jobs/steps, missing caches, and needless serialization. Propose a concrete new pipeline layout with expected minute savings, then edit the workflow file.",
+    "categories": [
+      "optimization"
+    ],
+    "tags": [
+      "ci",
+      "github-actions"
+    ],
+    "votes": 77,
+    "icon": "Timer",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-01",
+    "title": "Why won't this program start?",
+    "description": "Logs, ports, env, permissions — systematic boot triage.",
+    "prompt": "<PROGRAM> fails to start. Check in order: logs, exit code, port conflicts, missing env vars, file permissions, disk space, OOM. After each check state what you found and rule it in or out. End with the root cause and the minimal fix.",
+    "categories": [
+      "troubleshooting"
+    ],
+    "tags": [
+      "debug",
+      "logs"
+    ],
+    "votes": 176,
+    "icon": "Wrench",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-02",
+    "title": "Disk is full",
+    "description": "Find what filled the disk and reclaim space safely.",
+    "prompt": "The disk is nearly full. Identify the largest consumers (files, logs, docker, package caches, core dumps). Rank by safety of removal, then clean the safe ones with my approval. Leave system files untouched.",
+    "categories": [
+      "troubleshooting",
+      "optimization"
+    ],
+    "tags": [
+      "disk"
+    ],
+    "votes": 143,
+    "icon": "HardDrive",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-03",
+    "title": "Service keeps restarting",
+    "description": "Diagnose crash loops: OOM, config, dependencies — with journalctl.",
+    "prompt": "<SERVICE> is crash-looping. Pull recent journal/logs, check memory limits vs working set, validate config, check dependency availability, and confirm the unit file. Give me the evidence chain, then the fix, then how to verify it stays up.",
+    "categories": [
+      "troubleshooting"
+    ],
+    "tags": [
+      "systemd",
+      "logs"
+    ],
+    "votes": 118,
+    "icon": "RefreshCw",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-04",
+    "title": "High load average",
+    "description": "CPU? IO? Run queue? Find out before touching anything.",
+    "prompt": "Investigate the high load average on <HOST>. Distinguish CPU vs I/O vs iowait vs uninterruptible sleep. Identify top consumers by ps/top and check disk saturation. Conclude with the single most likely cause and the safest mitigation.",
+    "categories": [
+      "troubleshooting"
+    ],
+    "tags": [
+      "perf",
+      "linux"
+    ],
+    "votes": 95,
+    "icon": "Gauge",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "data-01",
+    "title": "Analyze this CSV",
+    "description": "Load, profile, and answer the three questions that matter.",
+    "prompt": "Load <FILE.csv>. Profile columns (types, nulls, outliers), then answer: <QUESTION 1>, <QUESTION 2>, <QUESTION 3>. Show the query/code you used and caveat any sampling or cleaning decisions.",
+    "categories": [
+      "data"
+    ],
+    "tags": [
+      "csv",
+      "analysis"
+    ],
+    "votes": 139,
+    "icon": "Table",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "data-02",
+    "title": "Create database schema diagram",
+    "description": "Reverse-engineer a schema from a live database into a Mermaid ERD.",
+    "prompt": "Connect to <DATABASE>, introspect tables/columns/foreign keys, and emit a Mermaid erDiagram plus a one-line description per table. Flag missing indexes on FK columns.",
+    "categories": [
+      "data",
+      "development"
+    ],
+    "tags": [
+      "schema",
+      "mermaid"
+    ],
+    "votes": 86,
+    "icon": "Database",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "data-03",
+    "title": "Sanitize a production dump",
+    "description": "Strip PII from a dump so it is safe for local dev.",
+    "prompt": "Take <DUMP FILE> and produce a sanitized version: hash or null emails, phones, names, addresses, free-text notes; keep foreign-key relationships intact and row counts identical. Report exactly which columns were transformed.",
+    "categories": [
+      "data"
+    ],
+    "tags": [
+      "privacy",
+      "dumps"
+    ],
+    "votes": 72,
+    "icon": "Shield",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "onb-02",
+    "title": "Explore this codebase with me",
+    "description": "Guided tour: structure, hot paths, and where to make your first change.",
+    "prompt": "Be my guide through this repository. Start with the 5 files that explain the most. Then show me one end-to-end request/command flow. Finally suggest one small, high-learning, low-risk change I could make as my first contribution.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "onboarding"
+    ],
+    "votes": 167,
+    "icon": "Compass",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-06",
+    "title": "Weekly status sweep",
+    "description": "GitHub + CI + issues → a Monday-morning briefing.",
+    "prompt": "Scan this week: merged PRs, open CI failures, stale issues assigned to me, and my most-touched repos. Produce a 10-line briefing: shipped, in-flight, blocked, and the one thing to do first today.",
+    "categories": [
+      "automation",
+      "development"
+    ],
+    "tags": [
+      "github",
+      "standup"
+    ],
+    "votes": 109,
+    "icon": "ClipboardList",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-06",
+    "title": "Document Ansible configuration",
+    "description": "Turn playbooks into a living architecture + ops doc.",
+    "prompt": "Read the Ansible playbooks in <PATH>. Produce: inventory overview, what each playbook does, variable hierarchy, secrets handling, and a day-2 ops runbook (common changes + rollback). Cite playbook and role names.",
+    "categories": [
+      "development",
+      "automation"
+    ],
+    "tags": [
+      "ansible",
+      "docs"
+    ],
+    "votes": 54,
+    "icon": "FileText",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-05",
+    "title": "Network: can't reach the service",
+    "description": "DNS → TCP → TLS → HTTP, layer by layer, no guessing.",
+    "prompt": "<SERVICE> on <HOST> is unreachable from <CLIENT>. Work the stack in order: DNS resolution, TCP connect, TLS handshake (cert validity), HTTP response. At each layer show the exact command and output. Stop at the first failing layer and give the fix.",
+    "categories": [
+      "troubleshooting"
+    ],
+    "tags": [
+      "network",
+      "tls"
+    ],
+    "votes": 101,
+    "icon": "Globe",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-07",
+    "title": "Automate this repetitive chore",
+    "description": "Turn a task you do weekly into a script with a runbook.",
+    "prompt": "I do this regularly: <DESCRIBE THE CHORE>. Watch me describe the steps, then write an idempotent script for it (bash or python), plus a short runbook: prerequisites, dry-run mode, and how to undo. Test the dry-run before finishing.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "scripts",
+      "runbook"
+    ],
+    "votes": 126,
+    "icon": "Terminal",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-07",
+    "title": "Write a database migration safely",
+    "description": "Forward + rollback migration, tested on a copy first.",
+    "prompt": "Write the migration for: <CHANGE>. Include up and down scripts, idempotent guards, and a pre-flight check (row counts, constraints). Test it against a scratch copy of the data before touching anything shared.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "migration",
+      "sql"
+    ],
+    "votes": 88,
+    "icon": "Database",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-08",
+    "title": "Review this PR like a staff engineer",
+    "description": "Correctness, security, perf, tests, and API design — ranked feedback.",
+    "prompt": "Review PR <URL/PATH>. Evaluate correctness, security, performance, test coverage, and API/backwards-compat. Rank findings by severity, cite file:line, and separate must-fix from nice-to-have. Do not nitpick style unless it hides a bug.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "review"
+    ],
+    "votes": 150,
+    "icon": "GitPullRequest",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-09",
+    "title": "Bump dependencies with a changelog walkthrough",
+    "description": "Upgrade deps across majors safely, summarizing breaking changes.",
+    "prompt": "Upgrade all dependencies to latest. For each major bump read the changelog, list breaking changes, and apply codemods/adjustments. Run the full test suite after each major. Produce a summary grouped by package with risk notes.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "deps",
+      "upgrade"
+    ],
+    "votes": 93,
+    "icon": "Package",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-10",
+    "title": "Add end-to-end tests for the critical path",
+    "description": "Playwright/Cypress coverage of the money flows.",
+    "prompt": "Identify the 3 most critical user flows in this app. Add end-to-end tests for each using the existing e2e setup (or scaffold Playwright). Include one failure case per flow. Run them and show results.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "e2e",
+      "tests"
+    ],
+    "votes": 84,
+    "icon": "Check",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-11",
+    "title": "Harden secrets handling",
+    "description": "Find secrets in code/history, move to env/secret store, rotate advice.",
+    "prompt": "Scan this repo (including git history) for hardcoded secrets: API keys, tokens, private keys, connection strings. List findings with file:line and commit. Replace with env-var references, add .env.example, and advise which to rotate.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "security"
+    ],
+    "votes": 132,
+    "icon": "Shield",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-12",
+    "title": "Create a database index strategy",
+    "description": "From slow queries to a concrete index plan.",
+    "prompt": "Collect the top 20 slowest queries (from logs or pg_stat_statements). Analyze predicates and sort order, propose composite indexes with column order justification, estimate write amplification, and produce the CREATE INDEX statements.",
+    "categories": [
+      "development",
+      "data"
+    ],
+    "tags": [
+      "index",
+      "sql"
+    ],
+    "votes": 97,
+    "icon": "Gauge",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "dev-13",
+    "title": "Set up branch protection & reviews",
+    "description": "Required checks, code owners, stale-branch cleanup.",
+    "prompt": "Propose a branch protection layout for main: required status checks (lint, typecheck, unit, e2e), review count, CODEOWNERS for critical paths, and auto-deletion of merged branches. Generate the CODEOWNERS file and gh api commands to apply the ruleset.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "github",
+      "process"
+    ],
+    "votes": 45,
+    "icon": "GitBranch",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-08",
+    "title": "Set up a cron job properly",
+    "description": "systemd timer or cron with logging, locking, and alerting.",
+    "prompt": "Create a scheduled job for: <TASK>. Use a systemd timer (or cron if preferred) with a lock file to prevent overlap, structured logging to a file, and a failure hook (exit non-zero + log line). Show the unit files and enable it with --dry-run first.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "cron",
+      "systemd"
+    ],
+    "votes": 108,
+    "icon": "Timer",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-09",
+    "title": "Backup a directory to object storage",
+    "description": "Incremental rsync/rclone job with retention policy.",
+    "prompt": "Set up incremental backup of <PATH> to <S3/remote>. Use rclone or restic, with daily incremental + weekly full, 30-day retention, encrypted at rest, and a restore test. Document the exact restore command and run it against a scratch prefix.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "backup"
+    ],
+    "votes": 115,
+    "icon": "Archive",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-10",
+    "title": "Rotate API keys on schedule",
+    "description": "Inventory keys, build rotation runbook, automate where possible.",
+    "prompt": "Inventory every API key/token this project uses (env files, CI secrets, docs). For each: where it lives, scope, age, last used. Draft a rotation plan with zero-downtime order and the exact steps, then automate the safest two rotations.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "secrets"
+    ],
+    "votes": 69,
+    "icon": "Key",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-11",
+    "title": "Email triage with rules",
+    "description": "Programmatic inbox rules — receipts, alerts, newsletters.",
+    "prompt": "Using gog/gmail CLI or IMAP: create filters to archive newsletters, star bills/invoices, label CI-failure alerts as urgent, and bucket everything older than 14 days in Promotions. Show me the rule list before applying.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "email"
+    ],
+    "votes": 61,
+    "icon": "Mail",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-12",
+    "title": "Organize photos by date",
+    "description": "Sort camera imports into YYYY/MM folders with EXIF verification.",
+    "prompt": "Sort <PHOTO FOLDER> into <TARGET>/YYYY/MM by EXIF capture date (not file mtime). Skip files without EXIF into _nodate. Verify counts before/after and spot-check 5 files. Never delete anything.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "votes": 74,
+    "icon": "FolderOpen",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-13",
+    "title": "Generate invoices from a spreadsheet",
+    "description": "Rows → styled PDF invoices + sent emails log.",
+    "prompt": "Read <spreadsheet>. For each unpaid row: generate a PDF invoice (number, client, line items, totals, payment terms), rename to INV-YYYY-NNN-<client>.pdf, and log status to a sent/ sheet. Dry-run the first three for my approval before batching.",
+    "categories": [
+      "automation",
+      "data"
+    ],
+    "tags": [
+      "invoices",
+      "pdf"
+    ],
+    "votes": 63,
+    "icon": "FileText",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-14",
+    "title": "Sync two directories safely",
+    "description": "One-way or two-way sync with conflict handling, no silent overwrites.",
+    "prompt": "Sync <SRC> → <DST>. Show a dry-run diff first: newer/newer conflicts, deletions. Apply only after approval. For two-way, keep a .sync-conflict suffix for collisions instead of overwriting. Produce a summary and a re-runnable script.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "files",
+      "sync"
+    ],
+    "votes": 58,
+    "icon": "RefreshCw",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "opt-05",
+    "title": "Reduce cold-start time",
+    "description": "Find where startup milliseconds go, cut them.",
+    "prompt": "Measure cold start of <SERVICE>: import graph, heavy requires, blocking I/O, secret fetch. Profile with --cpu-prof or clinic-style output. Cut the top 3 costs (lazy-load, drop unused deps, cache). Show before/after timings over 10 runs.",
+    "categories": [
+      "optimization"
+    ],
+    "tags": [
+      "startup",
+      "perf"
+    ],
+    "votes": 82,
+    "icon": "Zap",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "opt-06",
+    "title": "Right-size a postgres instance",
+    "description": "From bloated running config to a right-sized one.",
+    "prompt": "Inspect this postgres instance: db size, bloat estimate, active settings, buffer hit rate, deadlock/lock stats. Propose right-sized shared_buffers/work_mem/effective_cache with before/after estimates, and a safe restart plan. If cloud-managed, target the parameter group instead.",
+    "categories": [
+      "optimization",
+      "data"
+    ],
+    "tags": [
+      "postgres",
+      "sizing"
+    ],
+    "votes": 57,
+    "icon": "Database",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "opt-07",
+    "title": "Add HTTP caching correctly",
+    "description": "ETag/Cache-Control audit for your API + static assets.",
+    "prompt": "Audit response headers across this app routes and static assets. Propose Cache-Control/ETag/Last-Modified per route class (immutable assets, API, HTML), implement in middleware, and verify with curl -I including revalidation (304) behavior.",
+    "categories": [
+      "optimization"
+    ],
+    "tags": [
+      "http",
+      "cache"
+    ],
+    "votes": 66,
+    "icon": "Globe",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "opt-08",
+    "title": "Bundle size diet",
+    "description": "Find the 6 imports eating the bundle and swap/lazy-load them.",
+    "prompt": "Analyze the production bundle (webpack/vite stats). Identify the 6 largest contributors with gzip sizes. Replace or lazy-load where swappable (e.g. moment→date-fns), drop transitive deps, enable tree-shaking wins. Show the before/after size table.",
+    "categories": [
+      "optimization"
+    ],
+    "tags": [
+      "frontend",
+      "bundle"
+    ],
+    "votes": 78,
+    "icon": "Package",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "opt-09",
+    "title": "Tune a slow API endpoint",
+    "description": "Measure, decompose, and fix p95 on one route.",
+    "prompt": "Profile endpoint <ROUTE>: measure handler/DB/external time breakdown over 20 requests. Identify the dominant term, apply the fix (query, index, pool, timeout, caching), and show p50/p95 before and after. No blanket timeouts or retries as a substitute for fixing.",
+    "categories": [
+      "optimization"
+    ],
+    "tags": [
+      "api",
+      "perf"
+    ],
+    "votes": 91,
+    "icon": "Timer",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-06",
+    "title": "Intermittent 502s from behind nginx",
+    "description": "Upstream timeouts, keepalive, buffering — the real checklist.",
+    "prompt": "We get intermittent 502s. Check: upstream error/timeout logs, proxy_connect_timeout vs app startup, keepalive on/off, proxy_buffering, and max_fails. Correlate failing requests to upstream restarts. Propose the minimal nginx change and a monitoring alert to confirm recovery.",
+    "categories": [
+      "troubleshooting"
+    ],
+    "tags": [
+      "nginx",
+      "502"
+    ],
+    "votes": 83,
+    "icon": "Wrench",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-07",
+    "title": "DNS weirdness between environments",
+    "description": "/etc/hosts, resolv.conf, split-horizon — systematic diff.",
+    "prompt": "Name resolution differs between <ENV A> and <ENV B>. Diff resolv.conf, hosts files, search domains, and ndots. Query A/AAAA/CNAME explicitly at each tier (client → recursive resolver → authoritative). Find the divergence and propose the durable fix (not a hosts-file workaround).",
+    "categories": [
+      "troubleshooting"
+    ],
+    "tags": [
+      "dns"
+    ],
+    "votes": 52,
+    "icon": "Globe",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-08",
+    "title": "Out of memory: which leak?",
+    "description": "RSS growth triage — heap vs native vs cache.",
+    "prompt": "Process <PID> RAM keeps growing. Track RSS/heap over time, check GC logs or --inspect heap snapshot, look for unbounded caches, global arrays, un-closed streams/listeners. Identify the top retaining structure and propose the fix with a verification window.",
+    "categories": [
+      "troubleshooting"
+    ],
+    "tags": [
+      "memory"
+    ],
+    "votes": 74,
+    "icon": "Gauge",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-09",
+    "title": "TLS certificate chain invalid",
+    "description": "Leaf/intermediate/root chain diagnosis with openssl.",
+    "prompt": "Diagnose the TLS error for <HOST:443>. Dump the chain with openssl -showcerts, check expiry/hostname/SAN/issuer each level, detect missing intermediates or wrong order, and validate against system + node/python stores. Give the exact fix (fullchain location) and a verification command.",
+    "categories": [
+      "troubleshooting"
+    ],
+    "tags": [
+      "tls",
+      "openssl"
+    ],
+    "votes": 59,
+    "icon": "Shield",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-10",
+    "title": "Permission denied on a mount",
+    "description": "UIDs, fs group mapping, SELinux/AppArmor — the actual cause.",
+    "prompt": "<SERVICE> gets permission denied on <PATH>. Compare stat output vs process euid/egid, group mapping on NFS/SMB/9p, SELinux/AppArmor denials (audit log), and mount options. Resolve with the least-privilege fix and prove it with a successful open() + a negative test for unrelated paths.",
+    "categories": [
+      "troubleshooting"
+    ],
+    "tags": [
+      "permissions",
+      "mounts"
+    ],
+    "votes": 47,
+    "icon": "Key",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "trouble-11",
+    "title": "Flaky tests: make them deterministic",
+    "description": "Find timing/ordering/state dependencies, fix the real cause.",
+    "prompt": "Test <NAME> fails ~1 in 10 runs. Reproduce 20x with --repeat. Classify: timing, shared state, test-order, randomness, external dep, port collision. Fix the underlying nondeterminism (await, isolation, seed, temp dirs). Show before/after flake rate over 50 runs.",
+    "categories": [
+      "troubleshooting",
+      "development"
+    ],
+    "tags": [
+      "tests",
+      "flake"
+    ],
+    "votes": 88,
+    "icon": "RefreshCw",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "data-04",
+    "title": "Profiling a messy export",
+    "description": "Types, nulls, duplicates, encoding — a full data-quality report.",
+    "prompt": "Profile <CSV/XLSX> completely: dtypes, null rates, unique counts, duplicate rows, outlier bounds, encoding/line-ending issues, mixed-format dates. Output a data-quality report with recommended clean transforms ready to apply.",
+    "categories": [
+      "data"
+    ],
+    "tags": [
+      "profiling"
+    ],
+    "votes": 71,
+    "icon": "Table",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "data-05",
+    "title": "Merge two spreadsheets on a key",
+    "description": "Join customers × orders with conflict flags — never lose rows.",
+    "prompt": "Merge <FILE A> and <FILE B> on <KEY>. Show join diagnostics first: match rate, orphans both sides, duplicate keys, conflicting values in shared columns. Then produce the merged file with a _conflict column, keeping every input row. List the unmatched rows for review.",
+    "categories": [
+      "data"
+    ],
+    "tags": [
+      "join",
+      "excel"
+    ],
+    "votes": 94,
+    "icon": "Table",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "data-06",
+    "title": "Chart a dataset for a board deck",
+    "description": "Pick the 3 charts that answer the question, not 12 random ones.",
+    "prompt": "Given <DATASET> and the question <QUESTION>, choose the 3 most effective chart types, generate them (matplotlib/echarts or CSV for the BI tool), label honestly (units, source, date range, log scale if used), and write the one-sentence takeaway for each.",
+    "categories": [
+      "data"
+    ],
+    "tags": [
+      "visualization"
+    ],
+    "votes": 66,
+    "icon": "Activity",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "data-07",
+    "title": "Design an analytics events schema",
+    "description": "Event naming, properties, and identity rules with a tracking plan.",
+    "prompt": "Design an analytics tracking plan for <PRODUCT FLOW>: event names (object_action), required/optional properties with types, identity (user/anonymous), and PII rules. Output a markdown tracking plan + a TypeScript types file + 5 example events ready for instrumentation.",
+    "categories": [
+      "data"
+    ],
+    "tags": [
+      "analytics",
+      "tracking-plan"
+    ],
+    "votes": 49,
+    "icon": "BarChart",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "data-08",
+    "title": "Repair a corrupted SQLite database",
+    "description": "Dump, salvage, rebuild — with verification counts.",
+    "prompt": "<DB.sqlite> is corrupt. Work through triage safely: backup first, .recover / .dump, identify salvageable tables, rebuild into a fresh file, and verify against .schema + row-count expectations. Report what was lost precisely. Never write to the original file.",
+    "categories": [
+      "data"
+    ],
+    "tags": [
+      "sqlite",
+      "recovery"
+    ],
+    "votes": 61,
+    "icon": "Database",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "onb-03",
+    "title": "Monitor a VPS like a pro",
+    "description": "Metrics + alerts + a 5-minute health dashboard, minimal stack.",
+    "prompt": "Set up lightweight monitoring on this VPS: node exporter or netdata, disk/RAM/CPU/load alerts at 70/85/95%, journald error-rate tracking, and a weekly summary script. Everything config-as-file, alerts via webhook/email. Show sample alert text.",
+    "categories": [
+      "automation"
+    ],
+    "tags": [
+      "monitoring",
+      "vps"
+    ],
+    "votes": 77,
+    "icon": "Gauge",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "onb-04",
+    "title": "Document a system for the next person",
+    "description": "Architecture, runbooks, secrets map, bus factor — the works.",
+    "prompt": "Produce the ops doc for <SYSTEM>: architecture diagram (mermaid), request/data flows, config + secrets inventory (locations, not values), runbooks for the top 5 incidents, and the bus-factor risks. Keep it under 2000 words, link to files instead of duplicating.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "docs",
+      "runbook"
+    ],
+    "votes": 69,
+    "icon": "BookOpen",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "onb-05",
+    "title": "Name this thing well",
+    "description": "Suggest names with trade-offs: packages, env vars, flags.",
+    "prompt": "I need a name for <THING> (what it does: <DESC>). Propose 8 candidates with 1-line rationale each, check for collisions (repo search + registry/module namespace if applicable), and recommend one with an honest trade-off list.",
+    "categories": [
+      "development"
+    ],
+    "tags": [
+      "naming"
+    ],
+    "votes": 52,
+    "icon": "Tag",
+    "author": "ZESCODE",
+    "verified": true
+  },
+  {
+    "id": "auto-15",
+    "title": "Generate a changelog from git log",
+    "description": "Conventional commits → release notes grouped by type.",
+    "prompt": "From git log between <TAG A>..<TAG B>, generate release notes grouped Breaking/Features/Fixes/Chore. Rewrite each entry as user-facing prose, link PRs/commits, and flag any unscoped breaking changes for manual review.",
+    "categories": [
+      "automation",
+      "development"
+    ],
+    "tags": [
+      "changelog",
+      "release"
+    ],
+    "votes": 58,
+    "icon": "GitBranch",
+    "author": "ZESCODE",
+    "verified": true
+  }
+]

@@ -2,7 +2,7 @@
 
 import { ChannelUnreachableError, RemoteChannel, observeServerDate, type AuthSession } from './remote-channel.js';
 import { DeviceAuthenticator } from './device-authenticator.js';
-import { DesktopCommanderIntegration } from './desktop-commander-integration.js';
+import { ZesConnectIntegration } from './zes-connect-integration.js';
 import { fileURLToPath } from 'url';
 import os from 'os';
 import fs from 'fs/promises';
@@ -195,7 +195,7 @@ export class MCPDevice {
     private configPath: string;
     private trustedAuthContext: RemoteAuthContext | null = null;
     private persistSession: boolean;
-    private desktop: DesktopCommanderIntegration;
+    private desktop: ZesConnectIntegration;
     /**
      * Serialises config writes. Rotations are 45 minutes apart in normal
      * running, but a save that stalls must not land after a newer one and
@@ -233,7 +233,7 @@ export class MCPDevice {
         this.remoteChannel.onSessionRefreshed((session) => void this.savePersistedConfig(session));
 
         // Initialize desktop integration
-        this.desktop = new DesktopCommanderIntegration();
+        this.desktop = new ZesConnectIntegration();
 
         // Readiness is a claim about executing, so it has to consult the local
         // executor too. Read through a probe rather than a cached flag: there
@@ -432,7 +432,7 @@ export class MCPDevice {
                 console.log('   - Retrying in the background; commands start working once you see "✅ Device ready".');
             } else {
                 console.log('');
-                console.log('✅ Desktop Commander Remote is connected');
+                console.log('✅ zes-connect Remote is connected');
                 console.log('');
                 console.log(`   Device: ${deviceName}`);
                 console.log('   Status: Online');
@@ -443,8 +443,8 @@ export class MCPDevice {
                 console.log('└─ Press Ctrl+C to disconnect.');
                 console.log('');
                 console.log('┌─ Commands');
-                console.log('│ Help:    npx @wonderwhy-er/desktop-commander@latest remote --help');
-                console.log('│ Log out: npx @wonderwhy-er/desktop-commander@latest remote --logout');
+                console.log('│ Help:    npx @zescode/zes-connect@latest remote --help');
+                console.log('│ Log out: npx @zescode/zes-connect@latest remote --logout');
                 console.log('└─ Run these in a new Terminal, or after disconnecting.');
                 console.log('');
             }
@@ -668,7 +668,7 @@ export class MCPDevice {
     // Methods moved to RemoteChannel
 
     /**
-     * The local Desktop Commander child died. A healthy remote channel says
+     * The local zes-connect child died. A healthy remote channel says
      * nothing about the local half being alive, so without this the device kept
      * reporting itself online and every routed tool call came back "Not
      * connected" until someone restarted the process by hand.
@@ -698,10 +698,10 @@ export class MCPDevice {
                 // nothing about the channel. Let the predicate decide, or this
                 // repeats the one-sided claim this whole change removes.
                 this.remoteChannel.syncReachabilityStatus();
-                console.log('♻️  Local Desktop Commander MCP restarted; device is online again');
+                console.log('♻️  Local zes-connect restarted; device is online again');
                 return;
             } catch (error: any) {
-                console.error(`❌ Could not restart local Desktop Commander MCP: ${error.message}`);
+                console.error(`❌ Could not restart local zes-connect: ${error.message}`);
                 // Once per outage, not once per attempt: a device that never
                 // recovers would otherwise emit this every backoff window for
                 // as long as it runs.
@@ -879,9 +879,9 @@ const isMainModule = process.argv[1] && (
     // Direct execution: node device.js
     import.meta.url === `file://${process.argv[1]}` ||
     fileURLToPath(import.meta.url) === process.argv[1] ||
-    // Global bin execution: desktop-commander-device (npm creates a wrapper)
-    process.argv[1].endsWith('desktop-commander-device') ||
-    process.argv[1].endsWith('desktop-commander-device.js')
+    // Global bin execution: zes-connect-device (npm creates a wrapper)
+    process.argv[1].endsWith('zes-connect-device') ||
+    process.argv[1].endsWith('zes-connect-device.js')
 );
 
 if (isMainModule) {

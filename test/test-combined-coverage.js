@@ -49,9 +49,9 @@ function final(file, { lines, branches = [], functions = [] }) {
 }
 
 const RUNNERS = {
-  linux: '/home/runner/work/DesktopCommanderMCP/DesktopCommanderMCP',
-  macos: '/Users/runner/work/DesktopCommanderMCP/DesktopCommanderMCP',
-  windows: 'D:\\a\\DesktopCommanderMCP\\DesktopCommanderMCP',
+  linux: '/home/runner/work/zes-connect/zes-connect',
+  macos: '/Users/runner/work/zes-connect/zes-connect',
+  windows: 'D:\\a\\zes-connect\\zes-connect',
 };
 
 export default async function run() {

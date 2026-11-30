@@ -515,7 +515,7 @@ export class RemoteChannel {
 
             console.error('\n⚠️  Remote session expired and could not be renewed.');
             console.error('   This device is now offline for remote calls; local tools still work.');
-            console.error('   Restart the terminal running Desktop Commander to reconnect.\n');
+            console.error('   Restart the terminal running zes-connect to reconnect.\n');
         } catch (error: any) {
             console.debug(`[DEBUG] handleSignedOut() failed: ${error?.message}`);
         } finally {
@@ -1391,7 +1391,7 @@ export class RemoteChannel {
     /**
      * Run an async op but reject if it doesn't settle within `ms`, so a hung await
      * can't leave isRecreatingChannel stuck true and disable the watchdog. Mirrors
-     * closeWithTimeout() in desktop-commander-integration.ts.
+     * closeWithTimeout() in zes-connect-integration.ts.
      */
     private sleep(ms: number): Promise<void> {
         return new Promise((resolve) => setTimeout(resolve, ms));

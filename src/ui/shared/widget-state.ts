@@ -17,7 +17,7 @@ export interface WidgetStateStorage<T> {
     write(state: T): void;
 }
 
-const FALLBACK_WIDGET_STATE_KEY_PREFIX = 'desktop-commander:widget-state';
+const FALLBACK_WIDGET_STATE_KEY_PREFIX = 'zes-connect:widget-state';
 const FALLBACK_WIDGET_INSTANCE_MARKER = '__dc_widget_id__:';
 
 function createWidgetInstanceId(): string {

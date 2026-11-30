@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 
 /**
- * `desktop-commander remote --report`: one command a user runs to give support
+ * `zes-connect remote --report`: one command a user runs to give support
  * a diagnostics zip. It must not start the device and must never open sign-in,
  * so it also works when the user's sign-in is broken.
  *
- * The zip lands in the home folder as desktop-commander-report-<date>.zip and
+ * The zip lands in the home folder as zes-connect-report-<date>.zip and
  * holds report.txt (readable), report.json (the same facts) and device-log/
  * (the device log's remote-<day>.log files, oldest first, masked again). It records versions (npm included),
  * how Node runs (the Node executable and the entry script, the home folder
  * shown as ~, and what kind of install each is), the clock skew read from the
  * server's Date header, network timings to the server, Supabase REST and the
- * realtime websocket, whether Desktop Commander MCP is running right now
+ * realtime websocket, whether zes-connect is running right now
  * (count and earliest start, from the process list), the device id and yes/no
  * facts about the rest of device.json, and only telemetryEnabled and clientId
  * from config.json.
@@ -175,7 +175,7 @@ async function runTests() {
         const started = Date.now();
         const run = await runReport(env);
         const seconds = ((Date.now() - started) / 1000).toFixed(1);
-        const zips = fs.readdirSync(home).filter((name) => /^desktop-commander-report-.*\.zip$/.test(name));
+        const zips = fs.readdirSync(home).filter((name) => /^zes-connect-report-.*\.zip$/.test(name));
         let zip = null;
         const entries = {};
         if (zips.length === 1) {
@@ -192,7 +192,7 @@ async function runTests() {
             assert.strictEqual(run.code, 0, `exit code ${run.code}; output:\n${run.output}`);
             assert.match(run.output, /Collecting diagnostics/);
             assert.match(run.output, /✓ versions {3}✓ clock {3}✓ network {3}✓ device state {3}✓ device log \(2 files\)/, run.output);
-            assert(run.output.includes(`Saved: ${path.join(home, zips[0] ?? 'desktop-commander-report-')}`), run.output);
+            assert(run.output.includes(`Saved: ${path.join(home, zips[0] ?? 'zes-connect-report-')}`), run.output);
             assert.match(run.output, /It holds no passwords, tokens, emails or file contents; you can open it and check\./);
             assert(!/warning/i.test(run.output), `no warning on the terminal:\n${run.output}`);
         });
@@ -204,14 +204,14 @@ async function runTests() {
             assert.strictEqual(upload.headers['content-type'], 'application/zip');
             assert.strictEqual(upload.headers['x-dc-user-id'], standIn.userId, 'the user id is the saved token\'s sub');
             assert.strictEqual(upload.headers['x-dc-device-id'], standIn.deviceId);
-            assert.match(run.output, new RegExp(`\\n\\[\\d{2}:\\d{2}:\\d{2}\\] Sent to Desktop Commander support\\. Report id: ${standIn.reportId}\\n`), run.output);
+            assert.match(run.output, new RegExp(`\\n\\[\\d{2}:\\d{2}:\\d{2}\\] Sent to zes-connect support\\. Report id: ${standIn.reportId}\\n`), run.output);
             assert.match(run.output, /\n\[\d{2}:\d{2}:\d{2}\] Give this id to support\. We keep it for 7 days, then delete it\.\n/);
             assert(!run.output.includes('Reply to your support conversation'), 'sent: no "attach it yourself" line');
         });
 
         await test('the zip is in the home folder, named by date, with report.txt, report.json and the device log', () => {
             assert.strictEqual(zips.length, 1, `one zip expected in the home folder, found: ${zips.join(', ') || 'none'}`);
-            assert.match(zips[0], /^desktop-commander-report-\d{4}-\d\d-\d\d-\d{4}\.zip$/);
+            assert.match(zips[0], /^zes-connect-report-\d{4}-\d\d-\d\d-\d{4}\.zip$/);
             assert.deepStrictEqual(Object.keys(entries).sort(),
                 ['device-log/remote-mon.log', 'device-log/remote-thu.log', 'report.json', 'report.txt']);
         });
@@ -223,7 +223,7 @@ async function runTests() {
         });
 
         await test('report.txt says what it contains and what it does not', () => {
-            assert.match(reportTxt, /^Desktop Commander diagnostics — \d{4}-\d\d-\d\d \d\d:\d\d:\d\d \(UTC[+-]\d+(:\d\d)?\)\n/);
+            assert.match(reportTxt, /^zes-connect diagnostics — \d{4}-\d\d-\d\d \d\d:\d\d:\d\d \(UTC[+-]\d+(:\d\d)?\)\n/);
             assert.match(reportTxt, /\nThis file contains: versions, how Node runs \(paths, with the home folder as ~\), clock, network checks, the device id and whether sign-in data exists \(yes\/no\), device status history\.\n/);
             assert.match(reportTxt, /\nIt does not contain: tokens, passwords, emails, the user name, tool arguments or results\.\n/);
             for (const label of ['Versions', 'Node', 'Running', 'MCP', 'Clock', 'Network', 'Device', 'Settings', 'Device log']) {
@@ -232,7 +232,7 @@ async function runTests() {
         });
 
         await test('versions include npm, and how Node runs shows both paths and their kinds', () => {
-            assert.match(reportTxt, /\nVersions +Desktop Commander \d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)? · Node \d+\.\d+\.\d+ · npm (\d+\.\d+\.\d+|not found) · \S/, reportTxt);
+            assert.match(reportTxt, /\nVersions +zes-connect \d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)? · Node \d+\.\d+\.\d+ · npm (\d+\.\d+\.\d+|not found) · \S/, reportTxt);
             assert.match(reportJson?.versions?.npm ?? '', /^\d+\.\d+\.\d+/, 'npm is on PATH here, so its version is known');
             const nodeLine = reportTxt.match(/\nNode +(.*)\n/)?.[1] ?? '';
             assert.match(nodeLine, /node(\.exe)? \((global install|nvm|fnm|Volta|asdf|mise|Homebrew|Claude Desktop's bundled Node|unknown)\)$/, nodeLine);
@@ -522,9 +522,9 @@ async function runTests() {
             });
         });
 
-        // #692: Desktop Commander reads a config.json saved as "UTF-8 with BOM" (Notepad,
+        // #692: zes-connect reads a config.json saved as "UTF-8 with BOM" (Notepad,
         // PowerShell 5's Set-Content -Encoding UTF8); the report must read the same settings
-        await test('a config.json saved with a UTF-8 BOM gives its telemetry and client id, as Desktop Commander reads it', async () => {
+        await test('a config.json saved with a UTF-8 BOM gives its telemetry and client id, as zes-connect reads it', async () => {
             await inOtherHome(async (other) => {
                 const configPath = path.join(other.home, '.claude-server-commander', 'config.json');
                 fs.mkdirSync(path.dirname(configPath), { recursive: true });
@@ -533,24 +533,24 @@ async function runTests() {
                 const result = await runReport(other.env, ['--no-upload']);
                 assert.strictEqual(result.code, 0, result.output);
                 assert.deepStrictEqual(JSON.parse(zipFile(result, 'report.json')).settings, saved,
-                    'with config.json saved as UTF-8 with BOM, the report misses the settings Desktop Commander reads');
+                    'with config.json saved as UTF-8 with BOM, the report misses the settings zes-connect reads');
                 assert.match(zipFile(result, 'report.txt'), new RegExp(`\\nSettings +telemetry: off · client id: ${CLIENT_ID}`));
             });
         });
 
-        await test('Desktop Commander MCP: nested servers separately; a bootstrap pair once', async () => {
-            const dcScript = fakePackage(path.join(home, 'fake-dc'), '@wonderwhy-er/desktop-commander');
+        await test('zes-connect: nested servers separately; a bootstrap pair once', async () => {
+            const dcScript = fakePackage(path.join(home, 'fake-dc'), '@zescode/zes-connect');
             const otherScript = fakePackage(path.join(home, 'other-app'), 'other-app');
-            const pairScript = fakePackage(path.join(home, 'fake-dc-pair'), '@wonderwhy-er/desktop-commander', STARTS_A_COPY);
+            const pairScript = fakePackage(path.join(home, 'fake-dc-pair'), '@zescode/zes-connect', STARTS_A_COPY);
             const copyPidFile = path.join(home, 'fake-dc-pair-copy.pid');
             const nestedScript = fakePackage(path.join(home, 'fake-dc-nested'),
-                '@wonderwhy-er/desktop-commander', STARTS_INDEPENDENT_SERVER);
+                '@zescode/zes-connect', STARTS_INDEPENDENT_SERVER);
             const nestedPidFile = path.join(home, 'fake-dc-nested-child.pid');
             // Without a size from outside, so that the pair's first process starts its copy
             const { UV_THREADPOOL_SIZE, ...withoutThreadpoolSize } = process.env;
             // Real copies may already run on this machine: compare with a run just before the stand-ins start
-            const before = JSON.parse(zipFile(await runReport(env), 'report.json')).desktopCommanderMcp;
-            assert(typeof before?.running === 'number', `report.json has desktopCommanderMcp.running: ${JSON.stringify(before)}`);
+            const before = JSON.parse(zipFile(await runReport(env), 'report.json')).zesConnectMcp;
+            assert(typeof before?.running === 'number', `report.json has zesConnectMcp.running: ${JSON.stringify(before)}`);
             const startedAt = Date.now();
             const standIns = [
                 spawn(process.execPath, [dcScript], { stdio: 'ignore' }),
@@ -566,7 +566,7 @@ async function runTests() {
                 // Without a copy (under --inspect, say) the first process writes the file itself, and the count would hold anyway
                 assert.notStrictEqual(Number(fs.readFileSync(copyPidFile, 'utf8')), standIns[3].pid, 'the stand-in pair should run as two processes');
                 const result = await runReport(env);
-                const after = JSON.parse(zipFile(result, 'report.json')).desktopCommanderMcp;
+                const after = JSON.parse(zipFile(result, 'report.json')).zesConnectMcp;
                 assert.strictEqual(after.running, before.running + 4,
                     `one standalone, one bootstrap pair, two nested servers: before ${before.running}, ` +
                     `after ${after.running}`);
@@ -586,9 +586,9 @@ async function runTests() {
             }
         });
 
-        await test('Desktop Commander MCP: "not running" with no copy, and the count and start time with some', async () => {
+        await test('zes-connect: "not running" with no copy, and the count and start time with some', async () => {
             const { formatReport } = await import('../dist/remote-device/diagnostics/report.js');
-            const lineOf = (mcp) => formatReport({ ...reportJson, desktopCommanderMcp: mcp }).split('\n').find((l) => l.startsWith('MCP '));
+            const lineOf = (mcp) => formatReport({ ...reportJson, zesConnectMcp: mcp }).split('\n').find((l) => l.startsWith('MCP '));
             assert.strictEqual(lineOf({ running: 0, since: null }), 'MCP           not running');
             const today = new Date();
             today.setHours(14, 2, 0, 0);

@@ -30,7 +30,7 @@ export const PLATFORMS = [
 export const MARKER = '<!-- tests-and-coverage -->';
 // Who starts a run in either workflow. An explicit list: author_association
 // COLLABORATOR would also cover anyone given access later.
-export const MAINTAINERS = ['wonderwhy-er', 'mihailt', 'ds-dcmpc', 'edgarsskore', 'Rkrizanovskis', 'serg33v'];
+export const MAINTAINERS = ['ZESCODE', 'mihailt', 'ds-dcmpc', 'edgarsskore', 'Rkrizanovskis', 'serg33v'];
 // Adding this label requests a review of the PR's current head.
 export const REVIEW_LABEL = 'review';
 

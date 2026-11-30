@@ -10,7 +10,7 @@ import path from 'node:path';
 import { mock } from 'node:test';
 import forge from 'node-forge';
 
-process.env.DESKTOP_COMMANDER_DISABLE_TELEMETRY = '1';
+process.env.ZES_CONNECT_DISABLE_TELEMETRY = '1';
 const { enrollMqttDevice } = await import('../dist/remote-device/mqtt/mqtt-enrollment.js');
 const { getRemoteDeviceConfigDirectory } = await import('../dist/remote-device/remote-utils.js');
 const { RemoteChannel } = await import('../dist/remote-device/remote-channel.js');
@@ -36,7 +36,7 @@ let passed = 0;
 /** Each fixture selects a temporary home without adding storage options to production code. */
 function options(overrides = {}) {
   testHome = path.join(workspace, `profile-${++profileNumber}`);
-  return { serverUrl: 'https://staging-mcp.desktopcommander.app', userId: USER_ID, deviceId: DEVICE_ID, accessToken: 'synthetic-test-token', ...overrides };
+  return { serverUrl: 'https://staging-mcp.zes-connect.app', userId: USER_ID, deviceId: DEVICE_ID, accessToken: 'synthetic-test-token', ...overrides };
 }
 
 /** Sign the real CSR public key with an ephemeral CA, independently of the device private key. */
@@ -105,7 +105,7 @@ try {
     let sent;
     await withFetch(async (url, request) => {
       calls++;
-      assert.equal(url.href, 'https://staging-mcp.desktopcommander.app/device/mqtt/enroll');
+      assert.equal(url.href, 'https://staging-mcp.zes-connect.app/device/mqtt/enroll');
       assert.equal(request.method, 'POST');
       assert.equal(request.headers.Authorization, 'Bearer synthetic-test-token');
       assert.equal(request.redirect, 'error');
@@ -120,13 +120,13 @@ try {
       const second = await enrollMqttDevice(profile);
       assert.equal(calls, 1, 'a process restart uses the persisted successful enrollment');
       const saved = await cache();
-      assert.equal(saved.folder, path.join(testHome, '.desktop-commander-device', '.mqtt'));
+      assert.equal(saved.folder, path.join(testHome, '.zes-connect-device', '.mqtt'));
       const csr = forge.pki.certificationRequestFromPem(sent.csr);
       assert.ok(csr.verify());
       const csrPublicKey = createPublicKey(forge.pki.publicKeyToPem(csr.publicKey));
       assert.ok(csrPublicKey.equals(createPublicKey(saved.identity.private_key)));
       assert.ok(new X509Certificate(saved.certificate.certificate_pem).checkPrivateKey(createPrivateKey(saved.identity.private_key)));
-      assert.deepEqual([saved.identity.backend_origin, saved.identity.user_id, saved.identity.device_id], ['https://staging-mcp.desktopcommander.app', USER_ID, DEVICE_ID]);
+      assert.deepEqual([saved.identity.backend_origin, saved.identity.user_id, saved.identity.device_id], ['https://staging-mcp.zes-connect.app', USER_ID, DEVICE_ID]);
       const folder = await stat(saved.folder);
       assert.ok(folder.isDirectory());
       if (process.platform !== 'win32') assert.equal(folder.mode & 0o777, 0o700);
@@ -140,7 +140,7 @@ try {
 
   await check('DC_ENV shares one folder; only the same backend origin reuses credentials', async () => {
     const profile = options();
-    const folder = path.join(testHome, '.desktop-commander-device', '.mqtt');
+    const folder = path.join(testHome, '.zes-connect-device', '.mqtt');
     const keys = new Set();
     let calls = 0;
     let enrollments = 0;
@@ -156,15 +156,15 @@ try {
         return Response.json(issue(JSON.parse(request.body).csr));
       }, async () => {
         for (const [dcEnv, serverUrl] of [
-          [undefined, 'https://mcp.desktopcommander.app'],
-          ['production', 'https://mcp.desktopcommander.app'],
-          ['staging', 'https://mcp.desktopcommander.app'],
-          ['staging', 'https://staging-mcp.desktopcommander.app'],
+          [undefined, 'https://mcp.zes-connect.app'],
+          ['production', 'https://mcp.zes-connect.app'],
+          ['staging', 'https://mcp.zes-connect.app'],
+          ['staging', 'https://staging-mcp.zes-connect.app'],
           ['development', 'http://mcp.localhost:3007'],
           ['development', 'http://mcp.localhost:3007'],
-          ['staging', 'https://staging-mcp.desktopcommander.app'],
-          ['production', 'https://mcp.desktopcommander.app'],
-          [undefined, 'https://mcp.desktopcommander.app'],
+          ['staging', 'https://staging-mcp.zes-connect.app'],
+          ['production', 'https://mcp.zes-connect.app'],
+          [undefined, 'https://mcp.zes-connect.app'],
         ]) {
           if (dcEnv === undefined) delete process.env.DC_ENV;
           else process.env.DC_ENV = dcEnv;
@@ -280,7 +280,7 @@ try {
   await check('cached backend changes and unsafe old device IDs reset locally without sending credentials to an untrusted target', async () => {
     for (const identityPatch of [
       { backend_origin: 'https://untrusted.example.test' },
-      { backend_origin: 'https://staging-mcp.desktopcommander.app:8443' },
+      { backend_origin: 'https://staging-mcp.zes-connect.app:8443' },
       { backend_origin: 'https://user:PRIVATE_PASSWORD@untrusted.example.test/PRIVATE_PATH' },
       { backend_origin: undefined },
       { device_id: '../PRIVATE_UNSAFE_DEVICE' },

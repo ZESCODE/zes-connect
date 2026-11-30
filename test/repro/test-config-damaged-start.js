@@ -1,5 +1,5 @@
 // Repro (#692): with a damaged ~/.claude-server-commander/config.json,
-// `desktop-commander remote` fails every start with `MCP error -32603`, and
+// `zes-connect remote` fails every start with `MCP error -32603`, and
 // keeps failing until the user moves the file aside.
 //
 // Reports: macOS 0.2.50, a truncated file: "Unexpected end of JSON input".
@@ -21,7 +21,7 @@
 //
 // Here each kind of damage is written to config.json in the temporary home,
 // and the current build is started the way `remote` starts its local MCP
-// (client "desktop-commander-client", DC_REMOTE_DEVICE=true), then asked for
+// (client "zes-connect-client", DC_REMOTE_DEVICE=true), then asked for
 // get_config. After each start the file is compared with what was written.
 //
 // Run: node test/repro/run-repro.js test-config-damaged-start.js

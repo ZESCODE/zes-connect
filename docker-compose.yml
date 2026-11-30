@@ -1,0 +1,21 @@
+# Convenience composition for self-hosters.
+#   docker compose up --build web        # dashboard + landing + API + /mcp
+#   docker compose logs -f web
+# The zes-connect MCP server itself runs on demand (stdio) inside your AI
+# client or via `npx @zescode/zes-connect` — it is not a long-lived service.
+services:
+  web:
+    build: ./web
+    ports:
+      - "8787:8787"
+    environment:
+      # Put the public origin here when serving behind a TLS proxy:
+      # ZES_CONNECT_BASE_URL: https://zes-connect.example.com
+      ZES_CONNECT_SEED_DEMO: "1"     # set "0" once you create your own account
+      # ZES_CONNECT_SECRET: change-me-long-random-string
+    volumes:
+      - zes-connect-data:/data
+    restart: unless-stopped
+
+volumes:
+  zes-connect-data:

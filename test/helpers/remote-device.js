@@ -7,7 +7,7 @@ import { getRemoteDeviceConfigPath } from '../../dist/remote-device/remote-utils
 
 /**
  * A real remote device process (dist/remote-device/device.js), started the way
- * a service runs `desktop-commander remote`, for tests that start, stop and
+ * a service runs `zes-connect remote`, for tests that start, stop and
  * restart one against the stand-in (remote-stand-in.js). Point it there with
  * MCP_SERVER_URL in the environment it gets.
  */
@@ -32,7 +32,7 @@ export function writeDeviceConfig(home, config) {
   fs.writeFileSync(deviceConfigPath(home), JSON.stringify(config, null, 2));
 }
 
-/** Starts a device process: `desktop-commander remote` as a service runs it */
+/** Starts a device process: `zes-connect remote` as a service runs it */
 export function startDevice(env, args = []) {
   const child = spawn(process.execPath, [DEVICE, ...args], {
     cwd: PROJECT_ROOT,
@@ -55,7 +55,7 @@ export function startDevice(env, args = []) {
 }
 
 /**
- * `desktop-commander remote <args>`, as the user runs it; resolves with its exit
+ * `zes-connect remote <args>`, as the user runs it; resolves with its exit
  * code and output. `execPath` is the Node that runs it (this one by default);
  * `timeoutMs` kills it after that long (none by default).
  */
@@ -76,7 +76,7 @@ export function runRemote(env, args, { execPath = process.execPath, timeoutMs } 
   }));
 }
 
-/** `desktop-commander remote --logout`, as the user runs it; resolves with its exit code and output */
+/** `zes-connect remote --logout`, as the user runs it; resolves with its exit code and output */
 export const runLogout = (env) => runRemote(env, ['--logout']);
 
 /** Waits until `predicate` holds or the device exits; returns the predicate's last value */

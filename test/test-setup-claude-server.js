@@ -1,6 +1,6 @@
 /**
  * The setup script (setup-claude-server.js, `npm run setup` and the `setup` bin):
- * it writes Desktop Commander into Claude's config for each platform, keeps what
+ * it writes zes-connect into Claude's config for each platform, keeps what
  * else the config has, sets the server up for npx or the local checkout, with or
  * without the debugger, restarts Claude, and fails with exit 1 on a config it can't
  * read or write. Through helpers/install-script.js: a temporary home, and stand-ins
@@ -55,7 +55,7 @@ async function eachPlatform() {
     assert.strictEqual(run.code, 0, `${platform}: ${run.stderr}`);
     const config = claudeConfig(run, platform);
     assert.strictEqual(config.serverConfig.command, shells[platform], `${platform}: a new config's shell`);
-    assert.deepStrictEqual(config.mcpServers, { 'desktop-commander': { command: 'node', args: [LOCAL_INDEX] } });
+    assert.deepStrictEqual(config.mcpServers, { 'zes-connect': { command: 'node', args: [LOCAL_INDEX] } });
     assert.deepStrictEqual(run.commands, commands[platform], `${platform}: Claude stopped and started`);
     const own = ownConfig(run);
     assert.ok(own.clientId && own.blockedCommands.includes('sudo') && own.telemetryEnabled === true, 'its own, new');
@@ -69,9 +69,9 @@ async function eachPlatform() {
   console.log('✓ each platform: its config file, a new config, Claude stopped and started');
 }
 
-/** Checks that replacing Desktop Commander's entry preserves another server and the existing client identity. */
+/** Checks that replacing zes-connect's entry preserves another server and the existing client identity. */
 async function existingConfigs() {
-  const servers = { desktopCommander: { command: 'old' }, other: { command: 'x' } };
+  const servers = { zesConnect: { command: 'old' }, other: { command: 'x' } };
   const prepare = (home) => {
     put(home, CLAUDE_CONFIG.linux, JSON.stringify({ mcpServers: servers }));
     put(home, '.claude-server-commander/config.json', JSON.stringify({ clientId: 'kept' }));
@@ -79,22 +79,22 @@ async function existingConfigs() {
   const run = await setup({ platform: 'linux', prepare });
   assert.strictEqual(run.code, 0, run.stderr);
   const names = Object.keys(claudeConfig(run, 'linux').mcpServers).sort();
-  assert.deepStrictEqual(names, ['desktop-commander', 'other'], 'the old name gone, others kept');
+  assert.deepStrictEqual(names, ['zes-connect', 'other'], 'the old name gone, others kept');
   assert.deepStrictEqual(claudeConfig(run, 'linux').mcpServers.other, servers.other, 'the other server value kept');
   assert.ok(sent(run, 'npx_setup_remove_old_config', 'npx_setup_config_file_read'));
   assert.deepStrictEqual(ownConfig(run), { clientId: 'kept' }, 'its own config kept');
   const withVersion = await setup({ platform: 'linux', env: { npm_package_version: '9.9.9' } });
-  assert.ok(withVersion.stdout.includes('Desktop Commander MCP v9.9.9'), 'npm\'s package version, when npm runs it');
+  assert.ok(withVersion.stdout.includes('zes-connect v9.9.9'), 'npm\'s package version, when npm runs it');
   console.log('✓ an existing config: the old entry replaced, the rest kept');
 }
 
 /** Checks package/version selection and debugger arguments for the different installation entry points. */
 async function npxAndDebug() {
   const npx = { npm_lifecycle_event: 'npx' };
-  const spec = '@wonderwhy-er/desktop-commander';
+  const spec = '@zescode/zes-connect';
   const server = async (platform, args, env = npx) => {
     const run = await setup({ platform, args, env });
-    return claudeConfig(run, platform).mcpServers['desktop-commander'];
+    return claudeConfig(run, platform).mcpServers['zes-connect'];
   };
   const tagged = `${spec}@alpha`;
   assert.deepStrictEqual(await server('linux', ['setup', 'alpha']), { command: 'npx', args: ['-y', tagged] }, 'a tag');

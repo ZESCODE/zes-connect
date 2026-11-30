@@ -36,9 +36,9 @@ Enrollment uses `/device/mqtt/enroll` over HTTPS, with a local HTTP exception fo
 `localhost`, `127.0.0.1`, `[::1]`, and `mcp.localhost`. Local hostnames must resolve to this
 computer. The device profile directory depends on the environment:
 
-- `DC_ENV=staging`: `~/.desktop-commander-device-staging`.
-- `DC_ENV=development`: `~/.desktop-commander-device-dev`.
-- Otherwise, including unset: `~/.desktop-commander-device`.
+- `DC_ENV=staging`: `~/.zes-connect-device-staging`.
+- `DC_ENV=development`: `~/.zes-connect-device-dev`.
+- Otherwise, including unset: `~/.zes-connect-device`.
 
 Each directory contains `device.json` and its MQTT credentials in `.mqtt`.
 `npm run device:start:local` sets `DC_ENV=development`; `npm run device:start:staging`

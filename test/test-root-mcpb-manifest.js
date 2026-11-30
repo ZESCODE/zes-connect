@@ -13,7 +13,7 @@ const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 test('repository root contains a stable, valid MCPB manifest snapshot', () => {
     const manifest = json(path.join(root, 'manifest.json'));
     assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
-    assert.equal(manifest.name, 'desktop-commander');
+    assert.equal(manifest.name, 'zes-connect');
     assert.equal(manifest.manifest_version, '0.3');
     assert.equal(manifest.server.type, 'node');
     assert.equal(manifest.server.entry_point, 'dist/index.js');
@@ -45,7 +45,7 @@ test('version sync keeps alpha private and refreshes root manifest for stable re
         writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({ version: '0.3.2-alpha.1' }));
         writeFileSync(path.join(tmp, 'server.json'), JSON.stringify({
             version: '0.3.1',
-            packages: [{ registryType: 'npm', identifier: '@wonderwhy-er/desktop-commander', version: '0.3.1' }]
+            packages: [{ registryType: 'npm', identifier: '@zescode/zes-connect', version: '0.3.1' }]
         }));
 
         const runSync = () => execFileSync(

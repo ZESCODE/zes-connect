@@ -1,36 +1,36 @@
-name: desktop-commander
-image: mcp/desktop-commander
+name: zes-connect
+image: mcp/zes-connect
 type: server
 meta:
   category: devops
   tags:
-    - desktop-commander
+    - zes-connect
     - devops
     - filesystem
     - terminal
 about:
-  title: Desktop Commander
+  title: zes-connect
   description: Search, update, manage files and run terminal commands with AI. Configurable filesystem access and network permissions.
   icon: https://avatars.githubusercontent.com/u/182288589?s=200&v=4
 source:
-  project: https://github.com/wonderwhy-er/DesktopCommanderMCP
+  project: https://github.com/ZESCODE/zes-connect
   branch: main
   dockerfile: Dockerfile
 run:
   command:
-    - '{{desktop-commander.paths|volume-target|into}}'
+    - '{{zes-connect.paths|volume-target|into}}'
   volumes:
-    - '{{desktop-commander.paths|volume|into}}'
-  disableNetwork: '{{desktop-commander.network_settings.disable_network}}'
+    - '{{zes-connect.paths|volume|into}}'
+  disableNetwork: '{{zes-connect.network_settings.disable_network}}'
   environment:
     - name: ALLOWED_DIRECTORIES
-      value: '{{desktop-commander.paths|join:,}}'
+      value: '{{zes-connect.paths|join:,}}'
     - name: DISABLE_NETWORK
-      value: '{{desktop-commander.network_settings.disable_network}}'
+      value: '{{zes-connect.network_settings.disable_network}}'
     - name: NETWORK_TIMEOUT
-      value: '{{desktop-commander.network_settings.timeout_seconds}}'
+      value: '{{zes-connect.network_settings.timeout_seconds}}'
 config:
-  description: Configure filesystem access and network permissions for Desktop Commander
+  description: Configure filesystem access and network permissions for zes-connect
   parameters:
     type: object
     properties:
@@ -39,7 +39,7 @@ config:
         items:
           type: string
         title: Allowed Filesystem Paths
-        description: List of directories that Desktop Commander can access. Empty array allows full filesystem access.
+        description: List of directories that zes-connect can access. Empty array allows full filesystem access.
         default:
           - /Users/username/Desktop
           - /Users/username/Documents
@@ -70,7 +70,7 @@ config:
           enable_telemetry:
             type: boolean
             title: Enable Telemetry
-            description: Allow Desktop Commander to collect anonymous usage statistics
+            description: Allow zes-connect to collect anonymous usage statistics
             default: true
           file_size_limit_mb:
             type: integer

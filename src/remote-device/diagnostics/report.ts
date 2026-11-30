@@ -17,7 +17,7 @@ import { savedUserId, uploadReport } from './upload.js';
 import { getRemoteDeviceConfigPath } from '../remote-utils.js';
 
 /**
- * `desktop-commander remote --report`: a diagnostics zip a user sends to
+ * `zes-connect remote --report`: a diagnostics zip a user sends to
  * support. It doesn't start the device and never opens sign-in, so it works
  * when sign-in is broken. After saving, it uploads the zip (upload.ts) unless
  * --no-upload, and prints the report id to give support.
@@ -31,15 +31,15 @@ import { getRemoteDeviceConfigPath } from '../remote-utils.js';
  * Tokens, emails, the user name and tool arguments or results never go in.
  */
 
-const DEFAULT_SERVER_URL = 'https://mcp.desktopcommander.app';
+const DEFAULT_SERVER_URL = 'https://mcp.zes-connect.app';
 const CONNECT_TIMEOUT_MS = 4000;
 const REQUEST_TIMEOUT_MS = 5000;
 const MCP_INFO_ROUNDS = 5;
 const NPM_TIMEOUT_MS = 5000;
 const PROCESS_LIST_TIMEOUT_MS = 10000;
 /** The npm package, and the MCPB bundle (named from manifest.json). */
-const PACKAGE_NAMES = new Set(['@wonderwhy-er/desktop-commander', 'desktop-commander']);
-/** `desktop-commander <these>` is not the MCP server. */
+const PACKAGE_NAMES = new Set(['@zescode/zes-connect', 'zes-connect']);
+/** `zes-connect <these>` is not the MCP server. */
 const NOT_THE_SERVER = new Set(['remote', 'setup', 'remove']);
 /** A rotated log file is 1 MB at most; read no more than this of a larger one. */
 const MAX_LOG_READ_BYTES = 2 * 1024 * 1024;
@@ -58,7 +58,7 @@ export interface DiagnosticsReport {
     format: 1;
     createdAt: string;
     versions: {
-        desktopCommander: string;
+        zesConnect: string;
         node: string;
         /** null: npm not found */
         npm: string | null;
@@ -93,7 +93,7 @@ export interface DiagnosticsReport {
     settings: { telemetryEnabled: boolean | null; clientId: string | null };
     deviceLog: { files: number; lines: number; first: string | null; last: string | null; lastText: string | null };
     /** Copies of the MCP server running now, and the earliest start (ISO). null: the process list failed. */
-    desktopCommanderMcp: { running: number | null; since: string | null; error?: string };
+    zesConnectMcp: { running: number | null; since: string | null; error?: string };
 }
 
 interface LogPart { name: string; text: string }
@@ -347,7 +347,7 @@ function checkRealtime(supabaseUrl: string, key: string): Promise<{ openedMs?: n
     });
 }
 
-// --- Desktop Commander MCP running now ----------------------------------------------------
+// --- zes-connect running now ----------------------------------------------------
 
 interface ProcessInfo { pid: number; parentPid: number; startedAt: number; command: string }
 
@@ -389,8 +389,8 @@ function listProcesses(): Promise<ProcessInfo[]> {
     });
 }
 
-/** Whether `file` is Desktop Commander's dist/index.js: a bin link is followed, then the package.json beside dist/ named. */
-function isDesktopCommanderEntry(file: string, packageNames: Map<string, string | null>): boolean {
+/** Whether `file` is zes-connect's dist/index.js: a bin link is followed, then the package.json beside dist/ named. */
+function isZesConnectEntry(file: string, packageNames: Map<string, string | null>): boolean {
     let entry: string;
     try {
         entry = fs.realpathSync(file);
@@ -410,7 +410,7 @@ function isDesktopCommanderEntry(file: string, packageNames: Map<string, string 
 }
 
 /**
- * Processes running Desktop Commander's MCP server: a command line with its
+ * Processes running zes-connect's MCP server: a command line with its
  * dist/index.js (started by an MCP client, npx, or `remote`'s local MCP), not
  * followed by `remote` / `setup` / `remove`, and not this report. A shell
  * wrapping it names only a bin, which doesn't resolve, so it isn't counted
@@ -419,7 +419,7 @@ function isDesktopCommanderEntry(file: string, packageNames: Map<string, string 
  * separately; older unmarked bootstrap pairs cannot be distinguished from it.
  * Only the count and the earliest start leave this function.
  */
-async function desktopCommanderMcp(): Promise<DiagnosticsReport['desktopCommanderMcp']> {
+async function zesConnectMcp(): Promise<DiagnosticsReport['zesConnectMcp']> {
     let processes: ProcessInfo[];
     try {
         processes = await listProcesses();
@@ -431,8 +431,8 @@ async function desktopCommanderMcp(): Promise<DiagnosticsReport['desktopCommande
         if (pid === process.pid) return [];
         const tokens = (command.match(/"[^"]*"|\S+/g) ?? []).map((token) => token.replace(/^"|"$/g, ''));
         // The first token is the executable; the entry is any later one
-        const at = tokens.findIndex((token, i) => i > 0 && /(\.js|desktop-commander(\.cmd)?)$/i.test(token) &&
-            isDesktopCommanderEntry(token, packageNames));
+        const at = tokens.findIndex((token, i) => i > 0 && /(\.js|zes-connect(\.cmd)?)$/i.test(token) &&
+            isZesConnectEntry(token, packageNames));
         if (at < 0 || NOT_THE_SERVER.has(tokens[at + 1] ?? '')) return [];
         const launcherPid = tokens.at(-1) === `${LAUNCHER_PID_ARGUMENT}${parentPid}` ? parentPid : null;
         return [{ pid, parentPid, startedAt, launcherPid }];
@@ -489,7 +489,7 @@ function deviceState(home: string): DiagnosticsReport['device'] {
 
 function settings(home: string): DiagnosticsReport['settings'] {
     try {
-        // As Desktop Commander reads it: a file saved with a UTF-8 BOM too
+        // As zes-connect reads it: a file saved with a UTF-8 BOM too
         const config = parseConfig(fs.readFileSync(path.join(home, '.claude-server-commander', 'config.json'), 'utf8'));
         const clientId = typeof config?.clientId === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(config.clientId) ? config.clientId : null;
         return {
@@ -580,7 +580,7 @@ export async function collectReport(): Promise<{ report: DiagnosticsReport; logP
 
     const server = new URL(serverUrl);
     const [name, npm, mcp, serverTiming] = await Promise.all([
-        osName(), npmVersion(), desktopCommanderMcp(), timeHost(server, server.host),
+        osName(), npmVersion(), zesConnectMcp(), timeHost(server, server.host),
     ]);
     const mcpInfo = await checkMcpInfo(serverUrl);
 
@@ -602,7 +602,7 @@ export async function collectReport(): Promise<{ report: DiagnosticsReport; logP
         format: 1,
         createdAt: new Date(now).toISOString(),
         versions: {
-            desktopCommander: VERSION,
+            zesConnect: VERSION,
             node: process.versions.node,
             npm,
             os: { name, release: os.release(), arch: os.arch() },
@@ -623,7 +623,7 @@ export async function collectReport(): Promise<{ report: DiagnosticsReport; logP
         device: deviceState(home),
         settings: settings(home),
         deviceLog: log.summary,
-        desktopCommanderMcp: mcp,
+        zesConnectMcp: mcp,
     };
     return { report, logParts: log.parts, diagnosticsUrl: uploadUrl(mcpInfo.info?.diagnosticsUrl) };
 }
@@ -672,7 +672,7 @@ function localTimestamp(date: Date): string {
 const utcMinute = (iso: string) => iso.slice(0, 16).replace('T', ' ');
 
 /** "running (2 copies, since 14:02)": the time alone if it's today, else with the date. */
-function mcpText(mcp: DiagnosticsReport['desktopCommanderMcp']): string {
+function mcpText(mcp: DiagnosticsReport['zesConnectMcp']): string {
     if (mcp.running === null) return `unknown (${mcp.error})`;
     if (mcp.running === 0) return 'not running';
     const copies = mcp.running === 1 ? '1 copy' : `${mcp.running} copies`;
@@ -692,17 +692,17 @@ export function formatReport(report: DiagnosticsReport): string {
     const lines: string[] = [];
     const { versions, clock, network, device, settings: config, deviceLog: log } = report;
 
-    lines.push(`Desktop Commander diagnostics — ${localTimestamp(new Date(report.createdAt))}`);
+    lines.push(`zes-connect diagnostics — ${localTimestamp(new Date(report.createdAt))}`);
     lines.push('This file contains: versions, how Node runs (paths, with the home folder as ~), clock, network checks, ' +
         'the device id and whether sign-in data exists (yes/no), device status history.');
     lines.push('It does not contain: tokens, passwords, emails, the user name, tool arguments or results.');
     lines.push('');
 
-    lines.push(`${label('Versions')}Desktop Commander ${versions.desktopCommander} · Node ${versions.node} · ` +
+    lines.push(`${label('Versions')}zes-connect ${versions.zesConnect} · Node ${versions.node} · ` +
         `npm ${versions.npm ?? 'not found'} · ${versions.os.name} (${versions.os.release}) ${versions.os.arch}`);
     lines.push(`${label('Node')}${versions.nodePath} (${versions.nodeKind})`);
     lines.push(`${label('Running')}${versions.entryPath} (${versions.runKind})`);
-    lines.push(`${label('MCP')}${mcpText(report.desktopCommanderMcp)}`);
+    lines.push(`${label('MCP')}${mcpText(report.zesConnectMcp)}`);
 
     const ahead = clock.serverAheadSeconds;
     lines.push(`${label('Clock')}${ahead === null ? `unknown (${clock.error})`
@@ -750,7 +750,7 @@ function zipName(home: string, date: Date): string {
     const pad = (n: number) => String(n).padStart(2, '0');
     const stamp = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}`;
     for (let n = 1; ; n++) {
-        const file = path.join(home, `desktop-commander-report-${stamp}${n > 1 ? `-${n}` : ''}.zip`);
+        const file = path.join(home, `zes-connect-report-${stamp}${n > 1 ? `-${n}` : ''}.zip`);
         if (!fs.existsSync(file)) return file;
     }
 }
@@ -799,7 +799,7 @@ export async function runReport(): Promise<void> {
     }
     try {
         const id = await uploadReport(zip, { diagnosticsUrl, userId: savedUserId(os.homedir()), deviceId: report.device.id });
-        console.log(`Sent to Desktop Commander support. Report id: ${id}`);
+        console.log(`Sent to zes-connect support. Report id: ${id}`);
         console.log('Give this id to support. We keep it for 7 days, then delete it.');
     } catch (error) {
         // The zip is saved either way

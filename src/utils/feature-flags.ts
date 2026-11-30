@@ -29,7 +29,7 @@ class FeatureFlagManager {
     
     // Use production flags (v2 supports weighted variants)
     this.flagUrl = process.env.DC_FLAG_URL || 
-      'https://desktopcommander.app/flags/v2/production.json';
+      'https://zes-connect.app/flags/v2/production.json';
     
     // Set up promise for waiting on fresh fetch
     this.freshFetchPromise = new Promise((resolve) => {
@@ -116,7 +116,7 @@ class FeatureFlagManager {
    * (e.g., A/B test assignments for new users who don't have a cache yet)
    * 
    * Has a hard timeout to prevent blocking MCP startup if the fetch hangs.
-   * See: https://github.com/wonderwhy-er/DesktopCommanderMCP/issues/465
+   * See: https://github.com/ZESCODE/zes-connect/issues/465
    */
   async waitForFreshFlags(): Promise<void> {
     if (this.freshFetchPromise) {
@@ -177,7 +177,7 @@ class FeatureFlagManager {
       // fails to interrupt an in-progress TCP connect — the fetch hangs until the
       // OS-level TCP timeout (~30s on Windows). Promise.race guarantees we reject
       // at the JS level regardless of AbortController behavior.
-      // See: https://github.com/wonderwhy-er/DesktopCommanderMCP/issues/465
+      // See: https://github.com/ZESCODE/zes-connect/issues/465
       const fetchPromise = fetch(this.flagUrl, {
         signal: controller.signal,
         headers: {

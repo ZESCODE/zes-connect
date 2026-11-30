@@ -118,7 +118,7 @@ export default async function run() {
   console.log('✓ an on-demand run: the platforms it names, Linux by default, docker on Linux only');
 
   // Who starts a run: the maintainers, one list for both workflows
-  assert.deepStrictEqual(MAINTAINERS, ['wonderwhy-er', 'mihailt', 'ds-dcmpc', 'edgarsskore', 'Rkrizanovskis', 'serg33v']);
+  assert.deepStrictEqual(MAINTAINERS, ['ZESCODE', 'mihailt', 'ds-dcmpc', 'edgarsskore', 'Rkrizanovskis', 'serg33v']);
   assert.ok(isMaintainer('MihailT') && isMaintainer('serg33v'), 'logins in any case, as GitHub\'s contains() compares them');
   for (const login of ['someone', '', undefined, 'mihailt2', 'github-actions[bot]']) {
     assert.ok(!isMaintainer(login), `${JSON.stringify(login)} is no maintainer`);

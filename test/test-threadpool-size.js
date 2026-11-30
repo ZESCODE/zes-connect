@@ -90,7 +90,7 @@ function testWhichLibuvNeedsACopy() {
 }
 
 async function testCopyRunsTheRest(script) {
-  const args = ['exit', '3', 'remote', 'user value', '--desktop-commander-threadpool-launcher-pid=101'];
+  const args = ['exit', '3', 'remote', 'user value', '--zes-connect-threadpool-launcher-pid=101'];
   const child = await runNode([script, ...args], { env: scriptEnv({ DC_TEST_USER_VALUE: 'kept' }) });
   const lines = printed(child.stdout);
   assert.strictEqual(lines.length, 1, `only the copy should run the code after the call, got:\n${child.stdout}${child.stderr}`);

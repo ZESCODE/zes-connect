@@ -38,7 +38,7 @@ https.request = (options, callback) => {
   return req;
 };
 syncBuiltinESMExports();
-delete process.env.DESKTOP_COMMANDER_DISABLE_TELEMETRY;
+delete process.env.ZES_CONNECT_DISABLE_TELEMETRY;
 
 const { server } = await import('../dist/server.js');
 

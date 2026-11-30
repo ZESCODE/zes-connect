@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * The remote device log (~/.desktop-commander-device/remote-<day>.log): the
+ * The remote device log (~/.zes-connect-device/remote-<day>.log): the
  * device's history that `remote --report` packs. `remote` passes the device's
  * console output through it. Every line is written, with a UTC timestamp and
  * masked by redact(); only the private kinds are dropped. Each UTC weekday has
@@ -114,13 +114,13 @@ async function runTests() {
             log.record(['⏳ Subscribing to tool call channel...']);
             log.record([`👋 Presence tracked (device ${DEVICE_ID} visible as online)`]);
             log.record([`[DEBUG] Creating channel: user:${DEVICE_ID}`]);
-            log.record([` - ⏳ Connecting to Local Desktop Commander MCP using: ${process.execPath} ${path.join(os.homedir(), 'dist', 'index.js')}`]);
+            log.record([` - ⏳ Connecting to Local zes-connect using: ${process.execPath} ${path.join(os.homedir(), 'dist', 'index.js')}`]);
             const text = readLog(dir);
             assert.match(text, /Z {2}│ Return to ChatGPT or Claude and continue your conversation\.\n/);
             assert.match(text, /Z {2}Subscribing to tool call channel\.\.\.\n/);
             assert.match(text, /Z {2}Presence tracked \(device <id> visible as online\)\n/);
             assert.match(text, /Z {2}Creating channel: user:<id>\n/);
-            assert.match(text, /Z {2}Connecting to Local Desktop Commander MCP using: /);
+            assert.match(text, /Z {2}Connecting to Local zes-connect using: /);
             assertAbsent(text, DEVICE_ID, 'the device id');
             assertAbsent(text, os.homedir(), 'the home folder');
         });
@@ -150,7 +150,7 @@ async function runTests() {
             const log = new DeviceLog({ dir });
             const names = { empty: '', spaced: 'read file', colon: 'a:b' };
             for (const [tag, name] of Object.entries(names)) {
-                // As device.ts and desktop-commander-integration.ts print them
+                // As device.ts and zes-connect-integration.ts print them
                 log.record([`🔧 Received tool call call-${tag}: ${name} {"path":"planted-${tag}-arg"} metadata: {"m":"planted-${tag}-meta"}`]);
                 log.record([`✅ Tool call ${name} completed:\r\n {"content":"planted-${tag}-result"}`]);
                 log.record([`❌ Tool call ${name} failed:`, `planted-${tag}-error-detail`]);
@@ -204,12 +204,12 @@ async function runTests() {
             const log = new DeviceLog({ dir });
             log.record(['📋 Please complete authentication:\n']);
             log.record(['   1. Verify this device in your browser:']);
-            log.record(['      https://mcp.desktopcommander.app/device?user_code=PLNT-CODE\n']);
+            log.record(['      https://mcp.zes-connect.app/device?user_code=PLNT-CODE\n']);
             log.record(['   2. Make sure the code matches:']);
             log.record(['      PLNT-CODE\n']);
             log.record(['   Code expires in 10 minutes.\n']);
             log.record(['   - Could not open browser automatically.']);
-            log.record(['   - Please visit: https://mcp.desktopcommander.app/device?user_code=PLNT-CODE\n']);
+            log.record(['   - Please visit: https://mcp.zes-connect.app/device?user_code=PLNT-CODE\n']);
             log.record(['   - ⏳ Waiting for authorization...\n']);
             const text = readLog(dir);
             assertAbsent(text, 'PLNT-CODE', 'the code');

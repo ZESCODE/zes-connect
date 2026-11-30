@@ -27,7 +27,7 @@ const env = {
   npm_config_audit: 'false',
   npm_config_fund: 'false',
   npm_config_update_notifier: 'false',
-  DESKTOP_COMMANDER_DISABLE_TELEMETRY: '1',
+  ZES_CONNECT_DISABLE_TELEMETRY: '1',
   PUPPETEER_SKIP_DOWNLOAD: '1',
 };
 
@@ -128,7 +128,7 @@ async function npmPackage() {
   const install = await run(`npm install "${path.join(packDir, info.filename)}"`, [], installDir);
   console.log(`npm: the tarball installed in an empty folder, exit ${install.status}`);
   if (install.status !== 0) console.log(why(install.output));
-  return loads('npm', path.join(installDir, 'node_modules', '@wonderwhy-er', 'desktop-commander'));
+  return loads('npm', path.join(installDir, 'node_modules', '@ZESCODE', 'zes-connect'));
 }
 
 async function mcpbBundle() {

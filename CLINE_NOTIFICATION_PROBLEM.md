@@ -5,7 +5,7 @@ Branch renamed from `explore-stdio-server` to `do-not-show-notification-in-cline
 
 ## The Problem
 
-Desktop Commander currently uses `notifications/message` JSON-RPC method to send log messages:
+zes-connect currently uses `notifications/message` JSON-RPC method to send log messages:
 
 ```json
 {
@@ -13,7 +13,7 @@ Desktop Commander currently uses `notifications/message` JSON-RPC method to send
   "method": "notifications/message",
   "params": {
     "level": "info",
-    "logger": "desktop-commander",
+    "logger": "zes-connect",
     "data": "Your log message here"
   }
 }
@@ -154,7 +154,7 @@ if (clientName === 'vscode-cline' || clientName === 'cline') {
 
 ## Recommended Solution
 
-### **Hybrid Approach (Best for Desktop Commander)**
+### **Hybrid Approach (Best for zes-connect)**
 
 ```typescript
 class FilteredStdioServerTransport extends StdioServerTransport {
@@ -206,7 +206,7 @@ class FilteredStdioServerTransport extends StdioServerTransport {
       const notification = {
         jsonrpc: "2.0",
         method: "notifications/message",
-        params: { level, logger: "desktop-commander", data: /* ... */ }
+        params: { level, logger: "zes-connect", data: /* ... */ }
       };
       this.originalStdoutWrite.call(process.stdout, JSON.stringify(notification) + '\n');
     } else {

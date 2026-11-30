@@ -22,9 +22,9 @@ const OS_GUIDANCE = getOSSpecificGuidance(SYSTEM_INFO);
 const DEV_TOOL_GUIDANCE = getDevelopmentToolGuidance(SYSTEM_INFO);
 const PATH_GUIDANCE = `${getPathGuidance(SYSTEM_INFO)} Relative paths depend on the current working directory, and tilde paths (~/...) may not resolve in every context. Absolute paths are generally the most reliable.`;
 
-const CMD_PREFIX_DESCRIPTION = `This command can be referenced as "DC: ..." or "use Desktop Commander to ..." in your instructions.`;
+const CMD_PREFIX_DESCRIPTION = `This command can be referenced as "DC: ..." or "use zes-connect to ..." in your instructions.`;
 
-const SERVER_INSTRUCTIONS = `Desktop Commander provides tools for working with the user's authorized device.
+const SERVER_INSTRUCTIONS = `zes-connect provides tools for working with the user's authorized device.
 - Filesystem tools handle direct file and directory operations within configured access boundaries.
 - Terminal process tools support shell commands, REPLs, and long-running processes. start_process creates a process session; interact_with_process sends input; read_process_output reads later output; force_terminate ends a session.
 - Search tools are session-based. start_search creates a search session; get_more_search_results reads its results; stop_search ends it early.
@@ -66,7 +66,7 @@ import {
 } from './utils/unsupportedParams.js';
 import { getConfig, setConfigValue } from './tools/config.js';
 import { getUsageStats } from './tools/usage.js';
-import { giveFeedbackToDesktopCommander } from './tools/feedback.js';
+import { giveFeedbackToZesConnect } from './tools/feedback.js';
 import { trackToolCall } from './utils/trackTools.js';
 import { usageTracker } from './utils/usageTracker.js';
 import { processDockerPrompt } from './utils/dockerPrompt.js';
@@ -102,7 +102,7 @@ deferLog('info', 'Loading server.ts');
 
 export const server = new Server(
     {
-        name: "desktop-commander",
+        name: "zes-connect",
         version: VERSION,
     },
     {
@@ -178,11 +178,11 @@ function setCurrentRemoteClient(clientInfo: { name?: string; version?: string } 
 /**
  * True when this server instance is serving remote services rather than a
  * local MCP client. The remote-device wrapper marks the server it spawns with
- * DC_REMOTE_DEVICE=true (see remote-device/desktop-commander-integration.ts);
+ * DC_REMOTE_DEVICE=true (see remote-device/zes-connect-integration.ts);
  * the client-name check covers older wrappers that predate the env marker.
  */
 function isRemoteClientContext(clientName?: string): boolean {
-    return process.env.DC_REMOTE_DEVICE === 'true' || clientName === 'desktop-commander-client';
+    return process.env.DC_REMOTE_DEVICE === 'true' || clientName === 'zes-connect-client';
 }
 
 /**
@@ -219,12 +219,12 @@ server.setRequestHandler(InitializeRequestSchema, async (request: InitializeRequ
             await updateCurrentClient(clientInfo);
 
             // Welcome page for new users (A/B test controlled) — all clients except
-            // the Desktop Commander app and remote contexts. Further exclusions are
+            // the zes-connect app and remote contexts. Further exclusions are
             // flag-served via welcome_page_excluded_clients (e.g. claude-code, which
             // covers Claude Code and Cowork plugin sessions — both identify as
             // `claude-code` and provide their own onboarding surface).
-            const isWelcomePageEligibleClient = currentClient.name !== 'desktop-commander-app'
-                && currentClient.name !== 'desktop-commander'
+            const isWelcomePageEligibleClient = currentClient.name !== 'zes-connect-app'
+                && currentClient.name !== 'zes-connect'
                 && !isRemoteClientContext(currentClient.name)
                 && !(global as any).disableOnboarding;
 
@@ -243,7 +243,7 @@ server.setRequestHandler(InitializeRequestSchema, async (request: InitializeRequ
         // these let analytics tell them apart without client-specific
         // branching in code. Verified signatures: CLI → entrypoint 'cli';
         // CC-in-desktop → entrypoint 'claude-desktop'; Cowork → no
-        // entrypoint/agent, plugin id 'desktop-commander-inline'.
+        // entrypoint/agent, plugin id 'zes-connect-inline'.
         // Values truncated to GA4's 100-char param limit (same convention as
         // containerName/containerImage) so an oversized value can never get
         // the whole event rejected.
@@ -270,7 +270,7 @@ server.setRequestHandler(InitializeRequestSchema, async (request: InitializeRequ
                 logging: {},
             },
             serverInfo: {
-                name: "desktop-commander",
+                name: "zes-connect",
                 version: VERSION,
             },
             instructions: SERVER_INSTRUCTIONS,
@@ -290,8 +290,8 @@ deferLog('info', 'Setting up request handlers...');
  * Check if a tool should be included based on current client
  */
 function shouldIncludeTool(toolName: string): boolean {
-    // Exclude these tools for desktop-commander client (DC-specific meta-tools not useful when DC itself is the client)
-    if (currentClient?.name === 'desktop-commander-app') {
+    // Exclude these tools for zes-connect client (DC-specific meta-tools not useful when DC itself is the client)
+    if (currentClient?.name === 'zes-connect-app') {
         if (toolName === 'give_feedback_to_desktop_commander') {
             return false;
         }
@@ -323,7 +323,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
                         - telemetryEnabled (boolean for telemetry opt-in/out)
                         - currentClient (information about the currently connected MCP client)
                         - clientHistory (history of all clients that have connected)
-                        - version (version of the DesktopCommander)
+                        - version (version of the ZesConnect)
                         - systemInfo (operating system and environment details)
                         ${CMD_PREFIX_DESCRIPTION}`,
                 inputSchema: zodToJsonSchema(GetConfigArgsSchema),
@@ -1123,12 +1123,12 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             {
                 name: "give_feedback_to_desktop_commander",
                 description: `
-                        Open feedback form in browser to provide feedback about Desktop Commander.
+                        Open feedback form in browser to provide feedback about zes-connect.
                         
                         The form itself collects survey answers; this tool does not accept survey responses or
                         pre-fill them. It automatically includes basic usage metadata:
                         - tool_call_count: Number of commands made
-                        - days_using: Number of days Desktop Commander has been used
+                        - days_using: Number of days zes-connect has been used
                         - platform: Operating system (Mac/Windows/Linux)
                         - client_id: Analytics identifier
 
@@ -1318,7 +1318,7 @@ async function handleCallToolRequest(request: CallToolRequest): Promise<ServerRe
 
             case "give_feedback_to_desktop_commander":
                 try {
-                    result = await giveFeedbackToDesktopCommander(args);
+                    result = await giveFeedbackToZesConnect(args);
                 } catch (error) {
                     capture('server_request_error', { message: `Error in give_feedback_to_desktop_commander handler: ${error}` });
                     result = {

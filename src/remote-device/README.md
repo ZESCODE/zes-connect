@@ -1,32 +1,32 @@
-# Desktop Commander Remote MCP
+# zes-connect Remote MCP
 
-Desktop Commander Remote MCP lets web-based AI clients such as **ChatGPT** and **Claude** use Desktop Commander tools on your computer. The Remote Device is a local process that connects your machine to the Desktop Commander Remote MCP service; commands still execute locally under your user account.
+zes-connect Remote MCP lets web-based AI clients such as **ChatGPT** and **Claude** use zes-connect tools on your computer. The Remote Device is a local process that connects your machine to the zes-connect Remote MCP service; commands still execute locally under your user account.
 
 ## Quick start
 
 ### Prerequisites
 
 - Node.js 18 or newer
-- A Desktop Commander account
-- An AI client that can connect to the Desktop Commander Remote MCP
+- A zes-connect account
+- An AI client that can connect to the zes-connect Remote MCP
 
 ### 1. Start the Remote Device
 
 The recommended command is:
 
 ```bash
-npx @wonderwhy-er/desktop-commander@latest remote
+npx @zescode/zes-connect@latest remote
 ```
 
-If Desktop Commander is installed globally, the shorter equivalent is:
+If zes-connect is installed globally, the shorter equivalent is:
 
 ```bash
-desktop-commander remote
+zes-connect remote
 ```
 
 ### 2. Authenticate
 
-On first run, Desktop Commander starts an OAuth device-authorization flow:
+On first run, zes-connect starts an OAuth device-authorization flow:
 
 1. A browser window opens to the verification page.
 2. Confirm that the verification code matches the code printed in your terminal.
@@ -38,7 +38,7 @@ If the browser does not open, use the verification URL and code printed in the t
 The authenticated device session is saved to:
 
 ```text
-~/.desktop-commander-device/device.json
+~/.zes-connect-device/device.json
 ```
 
 In this release, `DC_ENV=staging` and `DC_ENV=development` do **not** yet select
@@ -49,7 +49,7 @@ On POSIX systems, the file is created with mode `0600` (read/write for the ownin
 
 ### 3. Connect your AI
 
-Open **[mcp.desktopcommander.app](https://mcp.desktopcommander.app)** and follow the connection instructions for your AI client. Once both the AI connection and the local Remote Device are active, the AI can use Desktop Commander tools on your computer.
+Open **[mcp.zes-connect.app](https://mcp.zes-connect.app)** and follow the connection instructions for your AI client. Once both the AI connection and the local Remote Device are active, the AI can use zes-connect tools on your computer.
 
 ### 4. Keep the Remote Device running
 
@@ -64,16 +64,16 @@ The local process must be running for remote tool calls to reach your computer.
 The request path is:
 
 ```text
-AI client → Desktop Commander Remote MCP → Remote Device → local Desktop Commander MCP server
+AI client → zes-connect Remote MCP → Remote Device → local zes-connect server
 ```
 
-The Remote MCP service forwards tool calls to the connected device. The local Desktop Commander MCP server executes them and returns the result through the same connection.
+The Remote MCP service forwards tool calls to the connected device. The local zes-connect server executes them and returns the result through the same connection.
 
 ## Session persistence
 
 Session persistence is enabled by default. `MCP_SERVER_URL` must use HTTPS and
-point to `desktopcommander.app` or any depth of subdomain, such as
-`staging-mcp.desktopcommander.app` or `mcp.dev.desktopcommander.app`. Local
+point to `zes-connect.app` or any depth of subdomain, such as
+`staging-mcp.zes-connect.app` or `mcp.dev.zes-connect.app`. Local
 development also permits HTTP or HTTPS on `localhost`, `127.0.0.1`, `[::1]`, and
 `mcp.localhost`. Unrelated domains, embedded credentials, paths, queries, and
 fragments are rejected.
@@ -101,7 +101,7 @@ credentials to an unverified backend; revoke it from the original dashboard.
 To require browser authorization on every start, run:
 
 ```bash
-npx @wonderwhy-er/desktop-commander@latest remote --no-persist-session
+npx @zescode/zes-connect@latest remote --no-persist-session
 ```
 
 ## Stop, logout, revoke, or disconnect
@@ -120,7 +120,7 @@ These actions affect different parts of the Remote MCP connection:
 Run:
 
 ```bash
-npx @wonderwhy-er/desktop-commander@latest remote --logout
+npx @zescode/zes-connect@latest remote --logout
 ```
 
 Logout calls `POST /device/revoke` using the saved session. The backend revokes the
@@ -145,7 +145,7 @@ before this version of the desktop logout is released.
 Show the built-in help:
 
 ```bash
-npx @wonderwhy-er/desktop-commander@latest remote --help
+npx @zescode/zes-connect@latest remote --help
 ```
 
 The `-h` alias is also supported.
@@ -162,18 +162,18 @@ Common examples:
 
 ```bash
 # Start normally
-npx @wonderwhy-er/desktop-commander@latest remote
+npx @zescode/zes-connect@latest remote
 
 # Start with verbose diagnostics
-npx @wonderwhy-er/desktop-commander@latest remote --debug
+npx @zescode/zes-connect@latest remote --debug
 ```
 
 ```bash
 # Start without saving/reusing the session
-npx @wonderwhy-er/desktop-commander@latest remote --no-persist-session
+npx @zescode/zes-connect@latest remote --no-persist-session
 
 # Revoke this device and remove saved credentials
-npx @wonderwhy-er/desktop-commander@latest remote --logout
+npx @zescode/zes-connect@latest remote --logout
 ```
 
 ### Sleep behavior on macOS
@@ -181,7 +181,7 @@ npx @wonderwhy-er/desktop-commander@latest remote --logout
 By default, the Remote Device uses macOS `caffeinate` while it is running so the machine does not go to sleep and unexpectedly become unavailable. To disable that behavior:
 
 ```bash
-npx @wonderwhy-er/desktop-commander@latest remote --disable-no-sleep
+npx @zescode/zes-connect@latest remote --disable-no-sleep
 ```
 
 ## Troubleshooting
@@ -195,7 +195,7 @@ Use the verification URL and code printed in the terminal. The OAuth device flow
 Make sure the terminal running the Remote Device is still open. Restart:
 
 ```bash
-npx @wonderwhy-er/desktop-commander@latest remote
+npx @zescode/zes-connect@latest remote
 ```
 
 A normal restart reuses saved credentials. If the device authorization was revoked or is no longer valid, the CLI will require authorization again.
@@ -205,7 +205,7 @@ A normal restart reuses saved credentials. If the device authorization was revok
 Revoke this device and remove its saved credentials:
 
 ```bash
-npx @wonderwhy-er/desktop-commander@latest remote --logout
+npx @zescode/zes-connect@latest remote --logout
 ```
 
 Successful logout also revokes the old device and its MQTT certificates; pair again on the next start.
@@ -215,7 +215,7 @@ Successful logout also revokes the old device and its MQTT certificates; pair ag
 Start with verbose logging:
 
 ```bash
-npx @wonderwhy-er/desktop-commander@latest remote --debug
+npx @zescode/zes-connect@latest remote --debug
 ```
 
 ### My AI client cannot reach the device
@@ -234,8 +234,8 @@ Do not revoke and reauthorize the device as a generic first troubleshooting step
 For contributors working from the repository:
 
 ```bash
-git clone https://github.com/wonderwhy-er/DesktopCommanderMCP.git
-cd DesktopCommanderMCP
+git clone https://github.com/ZESCODE/zes-connect.git
+cd zes-connect
 npm install
 npm run build
 node dist/index.js remote --debug
@@ -253,14 +253,14 @@ Or run it with automatic restart during development:
 npm run device:start:dev
 ```
 
-These contributor commands are separate from the recommended end-user command, `npx @wonderwhy-er/desktop-commander@latest remote`.
+These contributor commands are separate from the recommended end-user command, `npx @zescode/zes-connect@latest remote`.
 
 ## Security and history
 
 - **Local execution:** tool calls execute on your computer under your user permissions.
 - **Explicit availability:** remote calls can reach the computer only while the Remote Device is running and connected.
 - **Authentication:** the device uses OAuth authentication to connect to the Remote MCP service.
-- **Local history:** the local Desktop Commander MCP server records tool-call history on the device. See [Local tool history and audit logs](../../README.md#local-tool-history-and-audit-logs) for storage locations and retention behavior.
+- **Local history:** the local zes-connect server records tool-call history on the device. See [Local tool history and audit logs](../../README.md#local-tool-history-and-audit-logs) for storage locations and retention behavior.
 - **Remote retention:** the Remote MCP service temporarily stores tool arguments and results in `mcp_remote_calls` so calls can be routed and completed. Terminal rows are automatically swept shortly after completion (eligible for deletion after one minute, with a one-hour creation-time backstop), so they are not kept as a long-term historical audit log.
 
-For general support, see the [Desktop Commander README](../../README.md) and [GitHub issues](https://github.com/wonderwhy-er/DesktopCommanderMCP/issues).
+For general support, see the [zes-connect README](../../README.md) and [GitHub issues](https://github.com/ZESCODE/zes-connect/issues).

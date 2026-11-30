@@ -3,7 +3,7 @@
 //
 // install-docker.sh and install-docker.ps1 keep /usr in the volume dc-system. To
 // update it, they stop the containers that use it and then copy the new image's
-// /usr into it, after deleting Desktop Commander's folder there. They ignored a
+// /usr into it, after deleting zes-connect's folder there. They ignored a
 // failing `docker ps` or `docker stop` and copied anyway, so the copy could run
 // while a container still used the volume.
 //
@@ -67,7 +67,7 @@ const cases = [
 ];
 // The installers' copies name a volume and an image of the test's own, so even a real docker
 // command could not touch the real dc-system
-const replace = { 'dc-system': 'dc-installer-volume-update-test', 'mcp/desktop-commander:latest': 'dc-installer-volume-update-test:none' };
+const replace = { 'dc-system': 'dc-installer-volume-update-test', 'mcp/zes-connect:latest': 'dc-installer-volume-update-test:none' };
 const installers = [
   { name: 'install-docker.sh', folder: 'sh', run: () => runInstallerSh('update_system_volume', { replace }) },
   ...(windows ? [{ name: 'install-docker.ps1', folder: 'cmd', run: () => runInstallerPs1('Update-SystemVolume', { replace }) }] : []),

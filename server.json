@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.wonderwhy-er/desktop-commander",
-  "title": "Desktop Commander",
+  "name": "io.github.ZESCODE/zes-connect",
+  "title": "zes-connect",
   "description": "MCP server for terminal commands, file operations, and process management",
   "repository": {
-    "url": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+    "url": "https://github.com/ZESCODE/zes-connect",
     "source": "github"
   },
   "version": "0.3.5-alpha.0",
@@ -12,7 +12,7 @@
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "@wonderwhy-er/desktop-commander",
+      "identifier": "@zescode/zes-connect",
       "version": "0.3.5-alpha.0",
       "transport": {
         "type": "stdio"

@@ -1,8 +1,8 @@
-// Repro (#697): `desktop-commander remote` beside an older Desktop Commander
+// Repro (#697): `zes-connect remote` beside an older zes-connect
 // fails to start with `-32603 Unexpected end of JSON input`, and floods its
 // log with "Failed to reload config".
 //
-// Desktop Commander 0.2.48 and older write config.json in place: the file is
+// zes-connect 0.2.48 and older write config.json in place: the file is
 // empty from the moment the writer opens it until the content lands. Measured
 // with the real 0.2.46 serving tool calls beside the current build: empty for
 // p50 27 ms, p99 150 ms, max 261 ms per write on Windows (p50 15 ms, max 63 ms
@@ -10,7 +10,7 @@
 //
 // Here a stand-in for the old version rewrites config.json in place over and
 // over, leaving it empty for EMPTY_MS each time, while the current build is
-// started the way `remote` starts its local MCP (client "desktop-commander-client")
+// started the way `remote` starts its local MCP (client "zes-connect-client")
 // and kept up for a moment. Every log line and every failed start is counted.
 //
 // Run: node test/repro/run-repro.js test-config-old-writer.js
@@ -74,7 +74,7 @@ async function runRepro() {
     let log = '';
     const transport = serverTransport();
     transport.stderr?.on('data', (chunk) => { log += chunk; });
-    const client = new Client({ name: 'desktop-commander-client', version: '1.0.0' }, { capabilities: {} });
+    const client = new Client({ name: 'zes-connect-client', version: '1.0.0' }, { capabilities: {} });
     // The server's console.error reaches the client as log notifications
     client.setNotificationHandler(LoggingMessageNotificationSchema, (notification) => { log += `${JSON.stringify(notification.params)}\n`; });
     let error = '';

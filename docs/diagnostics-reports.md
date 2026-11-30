@@ -1,14 +1,14 @@
 # Finding a diagnostics report in Cloudflare R2
 
-Checked on 2026-11-14. Client source: `main` at `bce370e9395f5bc74eda34913e5ae1dee48df8f8`. The [published npm package 0.3.3](https://registry.npmjs.org/@wonderwhy-er/desktop-commander/0.3.3) also contains the report command, ZIP generation, upload headers, and returned-ID output described here.
+Checked on 2026-11-14. Client source: `main` at `bce370e9395f5bc74eda34913e5ae1dee48df8f8`. The [published npm package 0.3.3](https://registry.npmjs.org/@zescode/zes-connect/0.3.3) also contains the report command, ZIP generation, upload headers, and returned-ID output described here.
 
-Run `npx @wonderwhy-er/desktop-commander@latest remote --report` to collect a report without starting the device or opening sign-in. It saves `~/desktop-commander-report-YYYY-MM-DD-HHMM.zip`, then uploads it. The ZIP contains `report.txt`, `report.json`, and filtered `device-log/` files. `--no-upload` keeps it local. An upload failure also leaves the ZIP available. See [command](../src/npm-scripts/remote.ts#L66) and [collection and upload](../src/remote-device/diagnostics/report.ts#L759).
+Run `npx @zescode/zes-connect@latest remote --report` to collect a report without starting the device or opening sign-in. It saves `~/zes-connect-report-YYYY-MM-DD-HHMM.zip`, then uploads it. The ZIP contains `report.txt`, `report.json`, and filtered `device-log/` files. `--no-upload` keeps it local. An upload failure also leaves the ZIP available. See [command](../src/npm-scripts/remote.ts#L66) and [collection and upload](../src/remote-device/diagnostics/report.ts#L759).
 
 ## Which ID?
 
 - **Report ID:** the eight-character code printed after a successful upload: `Report id: R7KQ2M4X` (illustrative only). The Worker generates it; it is separate from the user and device IDs. Its alphabet excludes `0`, `1`, `I`, and `O`. See [Worker](../../cloudflare/workers/diagnostics/worker.js#L11).
 - **User ID:** the saved access token's `sub` value, sent as `X-DC-User-Id`. This is a folder label, not verified authentication. See [upload](../src/remote-device/diagnostics/upload.ts#L23).
-- **Device ID:** `deviceId` from the selected environment's `device.json` (normally `~/.desktop-commander-device/device.json`), sent as `X-DC-Device-Id`. See [device state](../src/remote-device/diagnostics/report.ts#L462).
+- **Device ID:** `deviceId` from the selected environment's `device.json` (normally `~/.zes-connect-device/device.json`), sent as `X-DC-Device-Id`. See [device state](../src/remote-device/diagnostics/report.ts#L462).
 
 The ZIP is written before upload, so its contents do not contain the returned report ID.
 

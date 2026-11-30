@@ -27,8 +27,8 @@ export function serverTransport({ env = process.env, nodeArgs = [] } = {}) {
 }
 
 /**
- * Starts the built server (dist/index.js) the way `desktop-commander remote`
- * starts its local MCP: client "desktop-commander-client", DC_REMOTE_DEVICE=true.
+ * Starts the built server (dist/index.js) the way `zes-connect remote`
+ * starts its local MCP: client "zes-connect-client", DC_REMOTE_DEVICE=true.
  * Resolves once `initialize` has succeeded; rejects with the client's error
  * otherwise (e.g. `MCP error -32603: …`, which `remote` reports as
  * "Device startup failed").
@@ -39,7 +39,7 @@ export function serverTransport({ env = process.env, nodeArgs = [] } = {}) {
  */
 export async function startServerLikeRemote(env, { timeout = 30_000 } = {}) {
   const transport = serverTransport({ env: { ...env, DC_REMOTE_DEVICE: 'true' } });
-  const client = new Client({ name: 'desktop-commander-client', version: '1.0.0' }, { capabilities: {} });
+  const client = new Client({ name: 'zes-connect-client', version: '1.0.0' }, { capabilities: {} });
   const server = {
     client,
     logs: [],

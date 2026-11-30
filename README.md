@@ -1,11 +1,11 @@
-# Desktop Commander MCP
+# zes-connect
 ### Search, update, manage files and run terminal commands with AI
 
-[![npm downloads](https://img.shields.io/npm/dw/@wonderwhy-er/desktop-commander)](https://www.npmjs.com/package/@wonderwhy-er/desktop-commander)
-[![AgentAudit Verified](https://agentaudit.dev/api/badge/desktop-commander)](https://agentaudit.dev/skills/desktop-commander)
-[![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/wonderwhy-er/DesktopCommanderMCP)](https://archestra.ai/mcp-catalog/wonderwhy-er__desktopcommandermcp)
-[![smithery badge](https://smithery.ai/badge/@wonderwhy-er/desktop-commander)](https://smithery.ai/server/@wonderwhy-er/desktop-commander)
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-yellow.svg)](https://www.buymeacoffee.com/wonderwhyer)
+[![npm downloads](https://img.shields.io/npm/dw/@zescode/zes-connect)](https://www.npmjs.com/package/@zescode/zes-connect)
+[![AgentAudit Verified](https://agentaudit.dev/api/badge/zes-connect)](https://agentaudit.dev/skills/zes-connect)
+[![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/ZESCODE/zes-connect)](https://archestra.ai/mcp-catalog/ZESCODE__zes-connect)
+[![smithery badge](https://smithery.ai/badge/@zescode/zes-connect)](https://smithery.ai/server/@zescode/zes-connect)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-yellow.svg)](https://www.buymeacoffee.com/zescode)
 
 
 [![Discord](https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/kQ27sNnZr7)
@@ -14,10 +14,11 @@
 Work with code and text, run processes, and automate tasks, going far beyond other AI editors - while using host client subscriptions instead of API token costs.
 
 <a href="https://glama.ai/mcp/servers/zempur9oh4">
-  <img width="380" height="200" src="https://glama.ai/mcp/servers/zempur9oh4/badge" alt="Desktop Commander MCP" />
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/zempur9oh4/badge" alt="zes-connect" />
 </a>
 
 ## Table of Contents
+- [Web dashboard & landing site (new)](#️-web-dashboard--landing-site-new)
 - [Features](#features)
 - [How to install](#how-to-install)
 - [Getting Started](#getting-started)
@@ -25,7 +26,7 @@ Work with code and text, run processes, and automate tasks, going far beyond oth
 - [File Preview UI & Markdown Editor](#file-preview-ui--markdown-editor)
 - [Handling Long-Running Commands](#handling-long-running-commands)
 - [Work in Progress and TODOs](#roadmap)
-- [Sponsors and Supporters](#support-desktop-commander)
+- [Sponsors and Supporters](#support-zes-connect)
 - [Website](#website)
 - [Media](#media)
 - [Testimonials](#testimonials)
@@ -34,12 +35,12 @@ Work with code and text, run processes, and automate tasks, going far beyond oth
 - [License](#license)
 
 All of your AI development tools in one place.
-Desktop Commander puts all dev tools in one chat.
+zes-connect puts all dev tools in one chat.
 Execute long-running terminal commands on your computer and manage processes through Model Context Protocol (MCP). Built on top of [MCP Filesystem Server](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) to provide additional search and replace file editing capabilities.
 
 ## Features
 
-- **Remote AI Control** - Use Desktop Commander from ChatGPT, Claude web, and other AI services via [Remote MCP](https://mcp.desktopcommander.app)
+- **Remote AI Control** - Use zes-connect from ChatGPT, Claude web, and other AI services via [Remote MCP](https://mcp.zes-connect.app)
 - **File Preview UI** - Visual file previews in Claude Desktop with rendered markdown, inline images, expandable content, built-in markdown editor, and quick "Open in folder" access
 - **Enhanced terminal commands with interactive process control**
 - **Execute code in memory (Python, Node.js, R) without saving files**
@@ -72,7 +73,7 @@ Execute long-running terminal commands on your computer and manage processes thr
   - Pattern-based replacements
   - vscode-ripgrep based recursive code or text search in folders
 - Local tool-call history and audit logs:
-  - Tool calls and arguments are recorded locally on the machine running Desktop Commander
+  - Tool calls and arguments are recorded locally on the machine running zes-connect
   - Recent call history with bounded output previews is available through `get_recent_tool_calls`
   - Size-based rotation/trimming keeps the active history files bounded
 - Safety guardrails (not a sandbox — see [SECURITY.md](SECURITY.md)):
@@ -82,11 +83,11 @@ Execute long-running terminal commands on your computer and manage processes thr
 
 ## How to install
 
-For ChatGPT, Claude web, and other remote clients, see the [Remote device launchers](scripts/remote/README.md). They install Node.js when missing and run Desktop Commander Remote on macOS, Linux, or Windows.
+For ChatGPT, Claude web, and other remote clients, see the [Remote device launchers](scripts/remote/README.md). They install Node.js when missing and run zes-connect Remote on macOS, Linux, or Windows.
 
 ### Install in Claude Desktop
 
-Desktop Commander offers multiple installation methods for Claude Desktop.
+zes-connect offers multiple installation methods for Claude Desktop.
 
 > **📋 Update & Uninstall Information:** Options 1, 2, 3, 4, and 6 have automatic updates. Option 5 requires manual updates. See below for details.
 
@@ -95,12 +96,12 @@ Desktop Commander offers multiple installation methods for Claude Desktop.
 
 Just run this in terminal:
 ```
-npx @wonderwhy-er/desktop-commander@latest setup
+npx @zescode/zes-connect@latest setup
 ```
 
 For debugging mode (allows Node.js inspector connection):
 ```
-npx @wonderwhy-er/desktop-commander@latest setup --debug
+npx @zescode/zes-connect@latest setup --debug
 ```
 
 **Command line options during setup:**
@@ -111,7 +112,7 @@ Restart Claude if running.
 
 **✅ Auto-Updates:** Yes - automatically updates when you restart Claude  
 **🔄 Manual Update:** Run the setup command again  
-**🗑️ Uninstall:** Run `npx @wonderwhy-er/desktop-commander@latest remove`
+**🗑️ Uninstall:** Run `npx @zescode/zes-connect@latest remove`
 
 </details>
 
@@ -119,20 +120,20 @@ Restart Claude if running.
 <summary><b>Option 2: Using bash script installer (macOS) ⭐ Auto-Updates (Installs Node.js if needed)</b></summary>
 
 ```
-curl -fsSL https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/refs/heads/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ZESCODE/zes-connect/refs/heads/main/install.sh | bash
 ```
 This script handles all dependencies and configuration automatically.
 
 **✅ Auto-Updates:** Yes  
 **🔄 Manual Update:** Re-run the bash installer command above  
-**🗑️ Uninstall:** Run `npx @wonderwhy-er/desktop-commander@latest remove`
+**🗑️ Uninstall:** Run `npx @zescode/zes-connect@latest remove`
 
 </details>
 
 <details>
 <summary><b>Option 3: Installing via Smithery ⭐ Auto-Updates (Requires Node.js)</b></summary>
 
-1. **Visit:** https://smithery.ai/server/@wonderwhy-er/desktop-commander
+1. **Visit:** https://smithery.ai/server/@zescode/zes-connect
 2. **Login to Smithery** if you haven't already
 3. **Select your client** (Claude Desktop) on the right side
 4. **Install with the provided key** that appears after selecting your client
@@ -155,11 +156,11 @@ Add this entry to your claude_desktop_config.json:
 ```json
 {
   "mcpServers": {
-    "desktop-commander": {
+    "zes-connect": {
       "command": "npx",
       "args": [
         "-y",
-        "@wonderwhy-er/desktop-commander@latest"
+        "@zescode/zes-connect@latest"
       ]
     }
   }
@@ -169,7 +170,7 @@ Restart Claude if running.
 
 **✅ Auto-Updates:** Yes - automatically updates when you restart Claude  
 **🔄 Manual Update:** Run the setup command again  
-**🗑️ Uninstall:** Run `npx @wonderwhy-er/desktop-commander@latest remove` or remove the entry from your claude_desktop_config.json
+**🗑️ Uninstall:** Run `npx @zescode/zes-connect@latest remove` or remove the entry from your claude_desktop_config.json
 
 </details>
 
@@ -177,8 +178,8 @@ Restart Claude if running.
 <summary><b>Option 5: Checkout locally ❌ Manual Updates (Requires Node.js)</b></summary>
 
 ```bash
-git clone https://github.com/wonderwhy-er/DesktopCommanderMCP.git
-cd DesktopCommanderMCP
+git clone https://github.com/ZESCODE/zes-connect.git
+cd zes-connect
 npm run setup
 ```
 Restart Claude if running.
@@ -186,8 +187,8 @@ Restart Claude if running.
 The setup command will install dependencies, build the server, and configure Claude's desktop app.
 
 **❌ Auto-Updates:** No - requires manual git updates  
-**🔄 Manual Update:** `cd DesktopCommanderMCP && git pull && npm run setup`  
-**🗑️ Uninstall:** Run `npx @wonderwhy-er/desktop-commander@latest remove` or remove the cloned directory and MCP server entry from Claude config
+**🔄 Manual Update:** `cd zes-connect && git pull && npm run setup`  
+**🗑️ Uninstall:** Run `npx @zescode/zes-connect@latest remove` or remove the cloned directory and MCP server entry from Claude config
 
 </details>
 
@@ -200,12 +201,12 @@ Perfect for users who want isolation or don't have Node.js installed. Runs in a 
 
 **macOS/Linux:**
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/refs/heads/main/install-docker.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/ZESCODE/zes-connect/refs/heads/main/install-docker.sh)
 ```
 
 **Windows PowerShell:**
 ```powershell
-iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/refs/heads/main/install-docker.ps1'))
+iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/ZESCODE/zes-connect/refs/heads/main/install-docker.ps1'))
 ```
 
 The installer will check Docker, pull the image, prompt for folder mounting, and configure Claude Desktop.
@@ -219,9 +220,9 @@ The installer will check Docker, pull the image, prompt for folder mounting, and
 ```json
 {
   "mcpServers": {
-    "desktop-commander-in-docker": {
+    "zes-connect-in-docker": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "mcp/desktop-commander:latest"]
+      "args": ["run", "-i", "--rm", "mcp/zes-connect:latest"]
     }
   }
 }
@@ -231,13 +232,13 @@ The installer will check Docker, pull the image, prompt for folder mounting, and
 ```json
 {
   "mcpServers": {
-    "desktop-commander-in-docker": {
+    "zes-connect-in-docker": {
       "command": "docker",
       "args": [
         "run", "-i", "--rm",
         "-v", "/Users/username/Desktop:/mnt/desktop",
         "-v", "/Users/username/Documents:/mnt/documents",
-        "mcp/desktop-commander:latest"
+        "mcp/zes-connect:latest"
       ]
     }
   }
@@ -248,7 +249,7 @@ The installer will check Docker, pull the image, prompt for folder mounting, and
 ```json
 {
   "mcpServers": {
-    "desktop-commander-in-docker": {
+    "zes-connect-in-docker": {
       "command": "docker",
       "args": [
         "run", "-i", "--rm",
@@ -258,7 +259,7 @@ The installer will check Docker, pull the image, prompt for folder mounting, and
         "-v", "dc-packages:/var",
         "-v", "/Users/username/Projects:/mnt/Projects",
         "-v", "/Users/username/Downloads:/mnt/Downloads",
-        "mcp/desktop-commander:latest"
+        "mcp/zes-connect:latest"
       ]
     }
   }
@@ -273,46 +274,46 @@ The installer will check Docker, pull the image, prompt for folder mounting, and
 **macOS/Linux:**
 ```bash
 # Check status
-bash <(curl -fsSL https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/refs/heads/main/install-docker.sh) --status
+bash <(curl -fsSL https://raw.githubusercontent.com/ZESCODE/zes-connect/refs/heads/main/install-docker.sh) --status
 
 # Reset all persistent data
-bash <(curl -fsSL https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/refs/heads/main/install-docker.sh) --reset
+bash <(curl -fsSL https://raw.githubusercontent.com/ZESCODE/zes-connect/refs/heads/main/install-docker.sh) --reset
 ```
 
 **Windows PowerShell:**
 ```powershell
 # Check status
-$script = (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/refs/heads/main/install-docker.ps1'); & ([ScriptBlock]::Create("$script")) -Status
+$script = (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/ZESCODE/zes-connect/refs/heads/main/install-docker.ps1'); & ([ScriptBlock]::Create("$script")) -Status
 
 # Reset all data
-$script = (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/refs/heads/main/install-docker.ps1'); & ([ScriptBlock]::Create("$script")) -Reset
+$script = (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/ZESCODE/zes-connect/refs/heads/main/install-docker.ps1'); & ([ScriptBlock]::Create("$script")) -Reset
 
 # Show help
-$script = (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/refs/heads/main/install-docker.ps1'); & ([ScriptBlock]::Create("$script")) -Help
+$script = (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/ZESCODE/zes-connect/refs/heads/main/install-docker.ps1'); & ([ScriptBlock]::Create("$script")) -Help
 ```
 
 **Troubleshooting:** Reset and reinstall from scratch:
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/refs/heads/main/install-docker.sh) --reset && bash <(curl -fsSL https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/refs/heads/main/install-docker.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/ZESCODE/zes-connect/refs/heads/main/install-docker.sh) --reset && bash <(curl -fsSL https://raw.githubusercontent.com/ZESCODE/zes-connect/refs/heads/main/install-docker.sh)
 ```
 
 </details>
 
 **✅ Auto-Updates:** Yes - `latest` tag automatically gets newer versions  
-**🔄 Manual Update:** `docker pull mcp/desktop-commander:latest` then restart Claude  
+**🔄 Manual Update:** `docker pull mcp/zes-connect:latest` then restart Claude  
 
 </details>
 
 ### Install in Other Clients
 
-Desktop Commander works with any MCP-compatible client. The standard JSON configuration is:
+zes-connect works with any MCP-compatible client. The standard JSON configuration is:
 
 ```json
 {
   "mcpServers": {
-    "desktop-commander": {
+    "zes-connect": {
       "command": "npx",
-      "args": ["-y", "@wonderwhy-er/desktop-commander@latest"]
+      "args": ["-y", "@zescode/zes-connect@latest"]
     }
   }
 }
@@ -323,9 +324,9 @@ Add this to your client's MCP configuration file at the locations below:
 <details>
 <summary><b>Cursor</b></summary><br>
 
-[![Install MCP Server](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=desktop-commander&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB3b25kZXJ3aHktZXIvZGVza3RvcC1jb21tYW5kZXJAbGF0ZXN0Il19)
+[![Install MCP Server](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=zes-connect&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB3b25kZXJ3aHktZXIvZGVza3RvcC1jb21tYW5kZXJAbGF0ZXN0Il19)
 
-[View MCP Server in Directory](https://cursor.directory/mcp/desktop-commander-mcp)
+[View MCP Server in Directory](https://cursor.directory/mcp/zes-connect-mcp)
 
 Or add manually to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` in your project folder (project-specific).
 
@@ -367,7 +368,7 @@ Add to your Roo Code MCP configuration file. See [Roo Code MCP docs](https://doc
 <summary><b>Claude Code</b></summary>
 
 ```sh
-claude mcp add --scope user desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest
+claude mcp add --scope user zes-connect -- npx -y @zescode/zes-connect@latest
 ```
 
 Remove `--scope user` to install for the current project only. See [Claude Code MCP docs](https://docs.anthropic.com/en/docs/claude-code/mcp) for more info.
@@ -391,18 +392,18 @@ Navigate to `Kiro` > `MCP Servers`, click `+ Add`, and paste the JSON configurat
 <details>
 <summary><b>Codex (OpenAI)</b></summary>
 
-Codex uses TOML configuration. Run this command to add Desktop Commander:
+Codex uses TOML configuration. Run this command to add zes-connect:
 
 ```sh
-codex mcp add desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest
+codex mcp add zes-connect -- npx -y @zescode/zes-connect@latest
 ```
 
 Or manually add to `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.desktop-commander]
+[mcp_servers.zes-connect]
 command = "npx"
-args = ["-y", "@wonderwhy-er/desktop-commander@latest"]
+args = ["-y", "@zescode/zes-connect@latest"]
 ```
 
 See [Codex MCP docs](https://developers.openai.com/codex/mcp/) for more info.
@@ -424,9 +425,9 @@ Add to `~/.gemini/settings.json`:
 ```json
 {
   "mcpServers": {
-    "desktop-commander": {
+    "zes-connect": {
       "command": "npx",
-      "args": ["-y", "@wonderwhy-er/desktop-commander@latest"]
+      "args": ["-y", "@zescode/zes-connect@latest"]
     }
   }
 }
@@ -439,17 +440,17 @@ See [Gemini CLI docs](https://github.com/google-gemini/gemini-cli) for more info
 <details>
 <summary><b>Augment Code</b></summary>
 
-Press `Cmd/Ctrl+Shift+P`, open the Augment panel, and add a new MCP server named `desktop-commander` with the JSON configuration above. See [Augment Code MCP docs](https://docs.augmentcode.com/setup-augment/mcp) for more info.
+Press `Cmd/Ctrl+Shift+P`, open the Augment panel, and add a new MCP server named `zes-connect` with the JSON configuration above. See [Augment Code MCP docs](https://docs.augmentcode.com/setup-augment/mcp) for more info.
 
 </details>
 
 <details>
 <summary><b>Qwen Code</b></summary>
 
-Run this command to add Desktop Commander:
+Run this command to add zes-connect:
 
 ```sh
-qwen mcp add desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest
+qwen mcp add zes-connect -- npx -y @zescode/zes-connect@latest
 ```
 
 Or add to `.qwen/settings.json` (project) or `~/.qwen/settings.json` (global). See [Qwen Code MCP docs](https://qwenlm.github.io/qwen-code-docs/en/developers/tools/mcp-server/) for more info.
@@ -459,18 +460,18 @@ Or add to `.qwen/settings.json` (project) or `~/.qwen/settings.json` (global). S
 <details>
 <summary><b>ChatGPT / Claude Web (Remote MCP)</b></summary>
 
-Use Desktop Commander from **ChatGPT**, **Claude web**, and other AI services while commands still execute on your computer.
+Use zes-connect from **ChatGPT**, **Claude web**, and other AI services while commands still execute on your computer.
 
 Start the Remote Device:
 
 ```bash
-npx @wonderwhy-er/desktop-commander@latest remote
+npx @zescode/zes-connect@latest remote
 ```
 
-On first run, complete browser authentication, then connect your AI at **[mcp.desktopcommander.app](https://mcp.desktopcommander.app)**.
+On first run, complete browser authentication, then connect your AI at **[mcp.zes-connect.app](https://mcp.zes-connect.app)**.
 
 - Stop the local device temporarily with `Ctrl+C`
-- See available CLI options with `npx @wonderwhy-er/desktop-commander@latest remote --help`
+- See available CLI options with `npx @zescode/zes-connect@latest remote --help`
 - See **[Remote MCP setup, logout/revocation, CLI reference, and troubleshooting](src/remote-device/README.md)**
 
 ### Security
@@ -481,25 +482,25 @@ On first run, complete browser authentication, then connect your AI at **[mcp.de
 
 </details>
 
-## Updating & Uninstalling Desktop Commander
+## Updating & Uninstalling zes-connect
 
 ### Automatic Updates (Options 1, 2, 3, 4 & 6)
 **Options 1 (npx), Option 2 (bash installer), 3 (Smithery), 4 (manual config), and 6 (Docker)** automatically update to the latest version whenever you restart Claude. No manual intervention needed.
 
 ### Manual Updates (Option 5)
-- **Option 5 (local checkout):** `cd DesktopCommanderMCP && git pull && npm run setup`
+- **Option 5 (local checkout):** `cd zes-connect && git pull && npm run setup`
 
-### Uninstalling Desktop Commander
+### Uninstalling zes-connect
 #### 🤖 Automatic Uninstallation (Recommended)
 
-The easiest way to completely remove Desktop Commander:
+The easiest way to completely remove zes-connect:
 
 ```bash
-npx @wonderwhy-er/desktop-commander@latest remove
+npx @zescode/zes-connect@latest remove
 ```
 
 This automatic uninstaller will:
-- ✅ Remove Desktop Commander from Claude's MCP server configuration
+- ✅ Remove zes-connect from Claude's MCP server configuration
 - ✅ Create a backup of your Claude config before making changes
 - ✅ Provide guidance for complete package removal
 - ✅ Restore from backup if anything goes wrong
@@ -517,15 +518,15 @@ If the automatic uninstaller doesn't work or you prefer manual removal:
 
 2. **Edit the config file:**
   - Open the file in a text editor
-  - Find and remove the `"desktop-commander"` entry from the `"mcpServers"` section
+  - Find and remove the `"zes-connect"` entry from the `"mcpServers"` section
   - Save the file
 
   **Example - Remove this section:**
   ```json
   {
-      "desktop-commander": {
+      "zes-connect": {
         "command": "npx",
-        "args": ["@wonderwhy-er/desktop-commander@latest"]
+        "args": ["@zescode/zes-connect@latest"]
       }
   }
   ```
@@ -546,18 +547,18 @@ Close and restart Claude Desktop to complete the removal.
 
 ## Getting Started
 
-Once Desktop Commander is installed and Claude Desktop is restarted, you're ready to supercharge your Claude experience!
+Once zes-connect is installed and Claude Desktop is restarted, you're ready to supercharge your Claude experience!
 
 ### 🚀 New User Onboarding
 
-Desktop Commander includes intelligent onboarding to help you discover what's possible:
+zes-connect includes intelligent onboarding to help you discover what's possible:
 
-**For New Users:** When you're just getting started (fewer than 10 successful commands), Claude will automatically offer helpful getting-started guidance and practical tutorials after you use Desktop Commander successfully.
+**For New Users:** When you're just getting started (fewer than 10 successful commands), Claude will automatically offer helpful getting-started guidance and practical tutorials after you use zes-connect successfully.
 
 **Request Help Anytime:** You can ask for onboarding assistance at any time by simply saying:
-- *"Help me get started with Desktop Commander"*
-- *"Show me Desktop Commander examples"* 
-- *"What can I do with Desktop Commander?"*
+- *"Help me get started with zes-connect"*
+- *"Show me zes-connect examples"* 
+- *"What can I do with zes-connect?"*
 
 Claude will then show you beginner-friendly tutorials and examples, including:
 - 📁 Organizing your Downloads folder automatically
@@ -598,7 +599,7 @@ The server provides a comprehensive set of tools organized into several categori
 | **Text Editing** | `edit_block` | Apply targeted text replacements for text files, or range-based cell updates for Excel files |
 | **Analytics** | `get_usage_stats` | Get usage statistics for your own insight |
 | | `get_recent_tool_calls` | Get recent tool call history with arguments and outputs for debugging and context recovery |
-| | `give_feedback_to_desktop_commander` | Open feedback form in browser to provide feedback to Desktop Commander Team |
+| | `give_feedback_to_desktop_commander` | Open feedback form in browser to provide feedback to zes-connect Team |
 
 ### Quick Examples
 
@@ -655,15 +656,15 @@ When a search fails, you'll see detailed information about the closest match fou
 
 ### 🐳 Isolated Environment Usage
 
-Desktop Commander can be run in Docker containers for **complete isolation from your host system**, providing **zero risk to your computer**. This is perfect for testing, development, or when you want complete sandboxing.
+zes-connect can be run in Docker containers for **complete isolation from your host system**, providing **zero risk to your computer**. This is perfect for testing, development, or when you want complete sandboxing.
 
 ### Installation Instructions
 
 1. **Install Docker for Windows/Mac**
    - Download and install Docker Desktop from [docker.com](https://www.docker.com/products/docker-desktop/)
 
-2. **Get Desktop Commander Docker Configuration**
-   - Visit: https://hub.docker.com/mcp/server/desktop-commander/manual
+2. **Get zes-connect Docker Configuration**
+   - Visit: https://hub.docker.com/mcp/server/zes-connect/manual
    - **Option A:** Use the provided terminal command for automated setup
    - **Option B:** Click "Standalone" to get the config JSON and add it manually to your Claude Desktop config
  ![docker-config.png](screenshots/docker-config.png)
@@ -688,7 +689,7 @@ Desktop Commander can be run in Docker containers for **complete isolation from 
 
 ## File Preview UI & Markdown Editor
 
-Desktop Commander includes a rich file preview widget in Claude Desktop that renders files visually as AI works with them.
+zes-connect includes a rich file preview widget in Claude Desktop that renders files visually as AI works with them.
 
 ### Supported file types
 - **Markdown** — rendered preview with a built-in editor
@@ -758,7 +759,7 @@ For detailed documentation on these scripts, see [scripts/README.md](scripts/REA
 
 ## Fuzzy Search Logs
 
-Desktop Commander includes comprehensive logging for fuzzy search operations in the `edit_block` tool. When an exact match isn't found, the system performs a fuzzy search and logs detailed information for analysis.
+zes-connect includes comprehensive logging for fuzzy search operations in the `edit_block` tool. When an exact match isn't found, the system performs a fuzzy search and logs detailed information for analysis.
 
 ### What Gets Logged
 
@@ -786,7 +787,7 @@ The fuzzy search logs help you understand:
 
 ## Local Tool History and Audit Logs
 
-Desktop Commander keeps tool-call records **locally on the machine running the MCP server**. These local files are separate from optional telemetry and are not a server-side historical audit log.
+zes-connect keeps tool-call records **locally on the machine running the MCP server**. These local files are separate from optional telemetry and are not a server-side historical audit log.
 
 ### `claude_tool_call.log` — local argument log
 
@@ -800,7 +801,7 @@ Locations:
 
 ### `tool-history.jsonl` — recent tool-call history
 
-Desktop Commander also keeps a JSON Lines history used by `get_recent_tool_calls`. Each record contains the timestamp, tool name, arguments, duration, and the returned result. This history is loaded from disk on startup, so recent history can survive an MCP server restart.
+zes-connect also keeps a JSON Lines history used by `get_recent_tool_calls`. Each record contains the timestamp, tool name, arguments, duration, and the returned result. This history is loaded from disk on startup, so recent history can survive an MCP server restart.
 
 To keep this history bounded:
 - At most the most recent 1,000 calls are kept in memory.
@@ -815,9 +816,9 @@ Locations:
 
 ### Remote calls and server-side retention
 
-Calls executed through Remote Desktop Commander are still handled by the local MCP server and use the same local history files above. The Remote Desktop Commander service temporarily stores tool arguments and results in `mcp_remote_calls` so calls can be routed and completed. Terminal rows are automatically swept shortly after completion (eligible for deletion after one minute, with a one-hour creation-time backstop), so they are not kept as a long-term historical server-side audit trail.
+Calls executed through Remote zes-connect are still handled by the local MCP server and use the same local history files above. The Remote zes-connect service temporarily stores tool arguments and results in `mcp_remote_calls` so calls can be routed and completed. Terminal rows are automatically swept shortly after completion (eligible for deletion after one minute, with a one-hour creation-time backstop), so they are not kept as a long-term historical server-side audit trail.
 
-These local history files are also separate from Desktop Commander's optional telemetry. The files themselves are not uploaded as telemetry. See [Data Collection & Privacy](#data-collection--privacy) and [PRIVACY.md](PRIVACY.md) for telemetry details.
+These local history files are also separate from zes-connect's optional telemetry. The files themselves are not uploaded as telemetry. See [Data Collection & Privacy](#data-collection--privacy) and [PRIVACY.md](PRIVACY.md) for telemetry details.
 
 ## Handling Long-Running Commands
 
@@ -891,11 +892,11 @@ set_config_value({ "key": "fileWriteLineLimit", "value": 25 })
 
 ## Command Line Options
 
-Desktop Commander supports several command line options for customizing behavior:
+zes-connect supports several command line options for customizing behavior:
 
 ### Disable Onboarding
 
-By default, Desktop Commander shows helpful onboarding prompts to new users (those with fewer than 10 tool calls). You can disable this behavior:
+By default, zes-connect shows helpful onboarding prompts to new users (those with fewer than 10 tool calls). You can disable this behavior:
 
 ```bash
 # Disable onboarding for this session
@@ -907,11 +908,11 @@ npm run start:no-onboarding
 # For npx installations, modify your claude_desktop_config.json:
 {
   "mcpServers": {
-    "desktop-commander": {
+    "zes-connect": {
       "command": "npx",
       "args": [
         "-y",
-        "@wonderwhy-er/desktop-commander@latest",
+        "@zescode/zes-connect@latest",
         "--no-onboarding"
       ]
     }
@@ -920,7 +921,7 @@ npm run start:no-onboarding
 ```
 
 **When onboarding is automatically disabled:**
-- When the MCP client name is set to "desktop-commander"
+- When the MCP client name is set to "zes-connect"
 - When using the `--no-onboarding` flag
 - After users have used onboarding prompts or made 10+ tool calls
 
@@ -955,14 +956,14 @@ If you need to debug the server, you can install it in debug mode:
 
 ```bash
 # Using npx
-npx @wonderwhy-er/desktop-commander@latest setup --debug
+npx @zescode/zes-connect@latest setup --debug
 
 # Or if installed locally
 npm run setup:debug
 ```
 
 This will:
-1. Configure Claude to use a separate "desktop-commander" server
+1. Configure Claude to use a separate "zes-connect" server
 2. Enable Node.js inspector protocol with `--inspect-brk=9229` flag
 3. Pause execution at the start until a debugger connects
 4. Enable additional debugging environment variables
@@ -976,7 +977,7 @@ Important debugging notes:
 - The server will pause on startup until a debugger connects (due to the `--inspect-brk` flag)
 - If you don't see activity during debugging, ensure you're connected to the correct Node.js process
 - Multiple Node processes may be running; connect to the one on port 9229
-- The debug server is identified as "desktop-commander-debug" in Claude's MCP server list
+- The debug server is identified as "zes-connect-debug" in Claude's MCP server list
 
 Troubleshooting:
 - If Claude times out while trying to use the debug server, your debugger might not be properly connected
@@ -994,20 +995,20 @@ This project extends the MCP Filesystem Server to enable:
 
 Created as part of exploring Claude MCPs: https://youtube.com/live/TlbjFDbl5Us
 
-## Support Desktop Commander
+## Support zes-connect
 
 <div align="center">
   <h3>📢 SUPPORT THIS PROJECT</h3>
-  <p><strong>Desktop Commander MCP is free and open source, but needs your support to thrive!</strong></p>
+  <p><strong>zes-connect is free and open source, but needs your support to thrive!</strong></p>
   
   <div style="background-color: #f8f9fa; padding: 15px; border-radius: 10px; margin: 20px 0; border: 2px solid #007bff;">
-    <p>Our philosophy is simple: we don't want you to pay for it if you're not successful. But if Desktop Commander contributes to your success, please consider contributing to ours.</p>
+    <p>Our philosophy is simple: we don't want you to pay for it if you're not successful. But if zes-connect contributes to your success, please consider contributing to ours.</p>
     <p><strong>Ways to support:</strong></p>
     <ul style="list-style-type: none; padding: 0;">
-      <li>🌟 <a href="https://github.com/sponsors/wonderwhy-er"><strong>GitHub Sponsors</strong></a> - Recurring support</li>
-      <li>☕ <a href="https://www.buymeacoffee.com/wonderwhyer"><strong>Buy Me A Coffee</strong></a> - One-time contributions</li>
+      <li>🌟 <a href="https://github.com/sponsors/ZESCODE"><strong>GitHub Sponsors</strong></a> - Recurring support</li>
+      <li>☕ <a href="https://www.buymeacoffee.com/zescode"><strong>Buy Me A Coffee</strong></a> - One-time contributions</li>
       <li>💖 <a href="https://www.patreon.com/c/EduardsRuzga"><strong>Patreon</strong></a> - Become a patron and support us monthly</li>
-      <li>⭐ <a href="https://github.com/wonderwhy-er/DesktopCommanderMCP"><strong>Star on GitHub</strong></a> - Help others discover the project</li>
+      <li>⭐ <a href="https://github.com/ZESCODE/zes-connect"><strong>Star on GitHub</strong></a> - Help others discover the project</li>
     </ul>
   </div>
 </div>
@@ -1052,17 +1053,17 @@ Generous supporters are featured here. Thank you for helping make this project p
 
 ## Website
 
-Visit our official website at [https://desktopcommander.app/](https://desktopcommander.app/) for the latest information, documentation, and updates.
+Visit our official website at [https://zes-connect.app/](https://zes-connect.app/) for the latest information, documentation, and updates.
 
 ## Media
 
 Learn more about this project through these resources:
 
 ### Article
-[Claude with MCPs replaced Cursor & Windsurf. How did that happen?](https://wonderwhy-er.medium.com/claude-with-mcps-replaced-cursor-windsurf-how-did-that-happen-c1d1e2795e96) - A detailed exploration of how Claude with Model Context Protocol capabilities is changing developer workflows.
+[Claude with MCPs replaced Cursor & Windsurf. How did that happen?](https://ZESCODE.medium.com/claude-with-mcps-replaced-cursor-windsurf-how-did-that-happen-c1d1e2795e96) - A detailed exploration of how Claude with Model Context Protocol capabilities is changing developer workflows.
 
 ### Video
-[Claude Desktop Commander Video Tutorial](https://www.youtube.com/watch?v=ly3bed99Dy8) - Watch how to set up and use the Commander effectively.
+[Claude zes-connect Video Tutorial](https://www.youtube.com/watch?v=ly3bed99Dy8) - Watch how to set up and use the Commander effectively.
 
 ### Publication at AnalyticsIndiaMag
 [![analyticsindiamag.png](testemonials%2Fanalyticsindiamag.png)
@@ -1073,55 +1074,55 @@ Join our [Discord server](https://discord.gg/kQ27sNnZr7) to get help, share feed
 
 ## Testimonials
 
-[![It's a life saver! I paid Claude + Cursor currently which I always feel it's kind of duplicated. This solves the problem ultimately. I am so happy. Thanks so much. Plus today Claude has added the web search support. With this MCP + Internet search, it writes the code with the latest updates. It's so good when Cursor doesn't work sometimes or all the fast requests are used.](https://raw.githubusercontent.com/wonderwhy-er/ClaudeComputerCommander/main/testemonials/img.png) https://www.youtube.com/watch?v=ly3bed99Dy8&lc=UgyyBt6_ShdDX_rIOad4AaABAg
+[![It's a life saver! I paid Claude + Cursor currently which I always feel it's kind of duplicated. This solves the problem ultimately. I am so happy. Thanks so much. Plus today Claude has added the web search support. With this MCP + Internet search, it writes the code with the latest updates. It's so good when Cursor doesn't work sometimes or all the fast requests are used.](https://raw.githubusercontent.com/ZESCODE/ClaudeComputerCommander/main/testemonials/img.png) https://www.youtube.com/watch?v=ly3bed99Dy8&lc=UgyyBt6_ShdDX_rIOad4AaABAg
 ](https://www.youtube.com/watch?v=ly3bed99Dy8&lc=UgyyBt6_ShdDX_rIOad4AaABAg
 )
 
-[![This is the first comment I've ever left on a youtube video, THANK YOU! I've been struggling to update an old Flutter app in Cursor from an old pre null-safety version to a current version and implemented null-safety using Claude 3.7. I got most of the way but had critical BLE errors that I spent days trying to resolve with no luck. I tried Augment Code but it didn't get it either. I implemented your MCP in Claude desktop and was able to compare the old and new codebase fully, accounting for the updates in the code, and fix the issues in a couple of hours. A word of advice to people trying this, be sure to stage changes and commit when appropriate to be able to undo unwanted changes. Amazing!](https://raw.githubusercontent.com/wonderwhy-er/ClaudeComputerCommander/main/testemonials/img_1.png)
+[![This is the first comment I've ever left on a youtube video, THANK YOU! I've been struggling to update an old Flutter app in Cursor from an old pre null-safety version to a current version and implemented null-safety using Claude 3.7. I got most of the way but had critical BLE errors that I spent days trying to resolve with no luck. I tried Augment Code but it didn't get it either. I implemented your MCP in Claude desktop and was able to compare the old and new codebase fully, accounting for the updates in the code, and fix the issues in a couple of hours. A word of advice to people trying this, be sure to stage changes and commit when appropriate to be able to undo unwanted changes. Amazing!](https://raw.githubusercontent.com/ZESCODE/ClaudeComputerCommander/main/testemonials/img_1.png)
 https://www.youtube.com/watch?v=ly3bed99Dy8&lc=UgztdHvDMqTb9jiqnf54AaABAg](https://www.youtube.com/watch?v=ly3bed99Dy8&lc=UgztdHvDMqTb9jiqnf54AaABAg
 )
 
 [![Great! I just used Windsurf, bought license a week ago, for upgrading old fullstack socket project and it works many times good or ok but also many times runs away in cascade and have to revert all changes losing hundereds of cascade tokens. In just a week down to less than 100 tokens and do not want to buy only 300 tokens for 10$. This Claude MCP ,bought claude Pro finally needed but wanted very good reason to also have next to ChatGPT, and now can code as much as I want not worrying about token cost.
-Also this is much more than code editing it is much more thank you for great video!](https://raw.githubusercontent.com/wonderwhy-er/ClaudeComputerCommander/main/testemonials/img_2.png)
+Also this is much more than code editing it is much more thank you for great video!](https://raw.githubusercontent.com/ZESCODE/ClaudeComputerCommander/main/testemonials/img_2.png)
 https://www.youtube.com/watch?v=ly3bed99Dy8&lc=UgyQFTmYLJ4VBwIlmql4AaABAg](https://www.youtube.com/watch?v=ly3bed99Dy8&lc=UgyQFTmYLJ4VBwIlmql4AaABAg)
 
-[![it is a great tool, thank you, I like using it, as it gives claude an ability to do surgical edits, making it more like a human developer.](https://raw.githubusercontent.com/wonderwhy-er/ClaudeComputerCommander/main/testemonials/img_3.png)
+[![it is a great tool, thank you, I like using it, as it gives claude an ability to do surgical edits, making it more like a human developer.](https://raw.githubusercontent.com/ZESCODE/ClaudeComputerCommander/main/testemonials/img_3.png)
 https://www.youtube.com/watch?v=ly3bed99Dy8&lc=Ugy4-exy166_Ma7TH-h4AaABAg](https://www.youtube.com/watch?v=ly3bed99Dy8&lc=Ugy4-exy166_Ma7TH-h4AaABAg)
 
 [![You sir are my hero. You've pretty much summed up and described my experiences of late, much better than I could have. Cursor and Windsurf both had me frustrated to the point where I was almost yelling at my computer screen. Out of whimsy, I thought to myself why not just ask Claude directly, and haven't looked back since.
 Claude first to keep my sanity in check, then if necessary, engage with other IDEs, frameworks, etc. I thought I was the only one, glad to see I'm not lol.
 33
-1](https://raw.githubusercontent.com/wonderwhy-er/ClaudeComputerCommander/main/testemonials/img_4.png)
+1](https://raw.githubusercontent.com/ZESCODE/ClaudeComputerCommander/main/testemonials/img_4.png)
 https://medium.com/@pharmx/you-sir-are-my-hero-62cff5836a3e](https://medium.com/@pharmx/you-sir-are-my-hero-62cff5836a3e)
 
 If you find this project useful, please consider giving it a ⭐ star on GitHub! This helps others discover the project and encourages further development.
 
 We welcome contributions from the community! Whether you've found a bug, have a feature request, or want to contribute code, here's how you can help:
 
-- **Found a bug?** Open an issue at [github.com/wonderwhy-er/DesktopCommanderMCP/issues](https://github.com/wonderwhy-er/DesktopCommanderMCP/issues)
+- **Found a bug?** Open an issue at [github.com/ZESCODE/zes-connect/issues](https://github.com/ZESCODE/zes-connect/issues)
 - **Have a feature idea?** Submit a feature request in the issues section
 - **Want to contribute code?** Fork the repository, create a branch, and submit a pull request
 - **Questions or discussions?** Start a discussion in the GitHub Discussions tab
 
 All contributions, big or small, are greatly appreciated!
 
-If you find this tool valuable for your workflow, please consider [supporting the project](https://www.buymeacoffee.com/wonderwhyer).
+If you find this tool valuable for your workflow, please consider [supporting the project](https://www.buymeacoffee.com/zescode).
 
 ## Frequently Asked Questions
 
 Here are answers to some common questions. For a more comprehensive FAQ, see our [detailed FAQ document](FAQ.md).
 
-### What is Desktop Commander?
+### What is zes-connect?
 It's an MCP tool that enables Claude Desktop to access your file system and terminal, turning Claude into a versatile assistant for coding, automation, codebase exploration, and more.
 
 ### How is this different from Cursor/Windsurf?
-Unlike IDE-focused tools, Claude Desktop Commander provides a solution-centric approach that works with your entire OS, not just within a coding environment. Claude reads files in full rather than chunking them, can work across multiple projects simultaneously, and executes changes in one go rather than requiring constant review.
+Unlike IDE-focused tools, Claude zes-connect provides a solution-centric approach that works with your entire OS, not just within a coding environment. Claude reads files in full rather than chunking them, can work across multiple projects simultaneously, and executes changes in one go rather than requiring constant review.
 
 ### Do I need to pay for API credits?
 No. This tool works with Claude Desktop's standard Pro subscription ($20/month), not with API calls, so you won't incur additional costs beyond the subscription fee.
 
-### Does Desktop Commander automatically update?
-Yes, when installed through npx or Smithery, Desktop Commander automatically updates to the latest version when you restart Claude. No manual update process is needed.
+### Does zes-connect automatically update?
+Yes, when installed through npx or Smithery, zes-connect automatically updates to the latest version when you restart Claude. No manual update process is needed.
 
 ### What are the most common use cases?
 - Exploring and understanding complex codebases
@@ -1131,18 +1132,18 @@ Yes, when installed through npx or Smithery, Desktop Commander automatically upd
 - Making surgical code changes with precise control
 
 ### I'm having trouble installing or using the tool. Where can I get help?
-Join our [Discord server](https://discord.gg/kQ27sNnZr7) for community support, check the [GitHub issues](https://github.com/wonderwhy-er/DesktopCommanderMCP/issues) for known problems, or review the [full FAQ](FAQ.md) for troubleshooting tips. You can also visit our [website FAQ section](https://desktopcommander.app#faq) for a more user-friendly experience. If you encounter a new issue, please consider [opening a GitHub issue](https://github.com/wonderwhy-er/DesktopCommanderMCP/issues/new) with details about your problem.
+Join our [Discord server](https://discord.gg/kQ27sNnZr7) for community support, check the [GitHub issues](https://github.com/ZESCODE/zes-connect/issues) for known problems, or review the [full FAQ](FAQ.md) for troubleshooting tips. You can also visit our [website FAQ section](https://zes-connect.app#faq) for a more user-friendly experience. If you encounter a new issue, please consider [opening a GitHub issue](https://github.com/ZESCODE/zes-connect/issues/new) with details about your problem.
 
 ### How do I report security vulnerabilities?
-Please create a [GitHub Issue](https://github.com/wonderwhy-er/DesktopCommanderMCP/issues) with detailed information about any security vulnerabilities you discover. See our [Security Policy](SECURITY.md) for complete guidelines on responsible disclosure.
+Please create a [GitHub Issue](https://github.com/ZESCODE/zes-connect/issues) with detailed information about any security vulnerabilities you discover. See our [Security Policy](SECURITY.md) for complete guidelines on responsible disclosure.
 
 ## Data Collection & Privacy
 
-Desktop Commander collects limited, pseudonymous telemetry to improve the tool. We do not collect file contents, file paths, or command arguments as telemetry.
+zes-connect collects limited, pseudonymous telemetry to improve the tool. We do not collect file contents, file paths, or command arguments as telemetry.
 
-This is separate from the [local tool history and audit logs](#local-tool-history-and-audit-logs), which stay on the machine running Desktop Commander and may contain tool arguments and bounded result previews.
+This is separate from the [local tool history and audit logs](#local-tool-history-and-audit-logs), which stay on the machine running zes-connect and may contain tool arguments and bounded result previews.
 
-**Opt-out:** Ask Claude to "disable Desktop Commander telemetry" or set `"telemetryEnabled": false` in your config.
+**Opt-out:** Ask Claude to "disable zes-connect telemetry" or set `"telemetryEnabled": false` in your config.
 
 For complete details, see our [Privacy Policy](PRIVACY.md).
 

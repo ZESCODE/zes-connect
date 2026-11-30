@@ -258,7 +258,7 @@ function junitXml({ suiteName, startedAt, duration, results }) {
   const counts = `tests="${cases.length}" failures="${failures}" errors="0" skipped="${skipped}" time="${seconds(duration)}"`;
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    `<testsuites name="desktop-commander" ${counts}>`,
+    `<testsuites name="zes-connect" ${counts}>`,
     `  <testsuite name="${xmlText(suiteName)}" ${counts} timestamp="${startedAt.toISOString()}" hostname="${xmlText(os.hostname())}">`,
     ...cases,
     '  </testsuite>',
