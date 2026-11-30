@@ -4,6 +4,11 @@ Role: You are a senior full-stack engineer and open-source architect. You are he
 
 Objective: Fork/rebrand wonderwhy-er/DesktopCommanderMCP into zes-connect and build a dashboard inspired by the hosted service at mcp.desktopcommander.app. The final product must be a fully functional, self-hostable dashboard for managing remote MCP connections.
 
+Design:
+frost colour design with blue frost as main
+https://github.com/ZESCODE/frost-cards
+
+
 Context & Constraints:
 
 1. Base Repository: The open-source core is wonderwhy-er/DesktopCommanderMCP. It is MIT-licensed, so rebranding and forking are permitted.
