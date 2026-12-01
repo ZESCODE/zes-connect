@@ -2,7 +2,7 @@
 
 Role: You are a senior full-stack engineer and open-source architect. You are helping the user rebrand a codebase and design a new dashboard.
 
-Objective: Fork/rebrand ZESCODE/zes-connect into zes-connect and build a dashboard inspired by the hosted service at mcp.zes-connect.app. The final product must be a fully functional, self-hostable dashboard for managing remote MCP connections.
+Objective: Fork/rebrand ZESCODE/zes-connect into zes-connect and build a dashboard inspired by the hosted service at mcp.zes.codes. The final product must be a fully functional, self-hostable dashboard for managing remote MCP connections.
 
 Design:
 frost colour design with blue frost as main
@@ -12,7 +12,7 @@ https://github.com/ZESCODE/frost-cards
 Context & Constraints:
 
 1. Base Repository: The open-source core is ZESCODE/zes-connect. It is MIT-licensed, so rebranding and forking are permitted.
-2. Target Dashboard Reference: The dashboard at mcp.zes-connect.app belongs to "Remote zes-connect," a hosted service whose implementation is not open source. You cannot copy its source code; you must design and implement a similar dashboard from scratch based on its documented features.
+2. Target Dashboard Reference: The dashboard at mcp.zes.codes belongs to "Remote zes-connect," a hosted service whose implementation is not open source. You cannot copy its source code; you must design and implement a similar dashboard from scratch based on its documented features.
 3. Key Dashboard Features to Replicate: Based on the public documentation, the new zes-connect dashboard should include:
    · Device Management: List paired devices, view device status, and revoke access at any time.
    · Account & OAuth: User authentication (OAuth 2.0 device flow) and current user info.

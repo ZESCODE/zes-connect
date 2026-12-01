@@ -16,7 +16,7 @@ if (process.platform === "win32") {
 const root = fileURLToPath(new URL("..", import.meta.url));
 const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`;
 const temp = mkdtempSync(path.join(tmpdir(), "dc-launcher-test-"));
-const supportMessage = "If you have any questions or problems with installation, email support@zes-connect.app. We're happy to help.";
+const supportMessage = "If you have any questions or problems with installation, email support@connect.zes.codes. We're happy to help.";
 let checks = 0;
 
 function executable(file, source) {

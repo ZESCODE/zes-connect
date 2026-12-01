@@ -29,7 +29,7 @@ class FeatureFlagManager {
     
     // Use production flags (v2 supports weighted variants)
     this.flagUrl = process.env.DC_FLAG_URL || 
-      'https://zes-connect.app/flags/v2/production.json';
+      'https://connect.zes.codes/flags/v2/production.json';
     
     // Set up promise for waiting on fresh fetch
     this.freshFetchPromise = new Promise((resolve) => {

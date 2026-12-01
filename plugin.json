@@ -4,10 +4,10 @@
   "version": "1.5.0",
   "author": {
     "name": "zes-connect",
-    "email": "es@zes-connect.app",
-    "url": "https://zes-connect.app"
+    "email": "es@connect.zes.codes",
+    "url": "https://connect.zes.codes"
   },
-  "homepage": "https://zes-connect.app",
+  "homepage": "https://connect.zes.codes",
   "repository": "https://github.com/ZESCODE/zes-connect",
   "license": "MIT",
   "keywords": [

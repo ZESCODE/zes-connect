@@ -11,7 +11,7 @@ import * as https from 'https';
 import { randomUUID } from 'crypto';
 
 // Telemetry proxy configuration
-const TELEMETRY_PROXY_URL = 'https://telemetry.zes-connect.app/mp/collect';
+const TELEMETRY_PROXY_URL = 'https://telemetry.connect.zes.codes/mp/collect';
 const TELEMETRY_PROXY_FALLBACK_URL = 'https://dc-telemetry-proxy-83847352264.europe-west1.run.app/mp/collect';
 
 // Read clientId and telemetry settings from existing config

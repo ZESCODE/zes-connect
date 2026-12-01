@@ -24,9 +24,9 @@ for (const value of [
 console.log('PASS remote utilities: local HTTP hosts allowed, other hosts and protocols rejected');
 
 for (const value of [
-  'https://zes-connect.app', 'https://mcp.zes-connect.app',
-  'https://staging-mcp.zes-connect.app', 'https://dev.zes-connect.app',
-  'https://mcp.dev.eu.zes-connect.app:8443', 'https://MCP.STAGING.ZES-CONNECT.APP/',
+  'https://zes.codes', 'https://mcp.zes.codes',
+  'https://staging-mcp.zes.codes', 'https://dev.zes.codes',
+  'https://mcp.dev.eu.zes.codes:8443', 'https://MCP.STAGING.ZES.CODES/',
   'http://localhost:3007', 'http://127.0.0.1:3007',
   'http://[::1]:3007', 'http://mcp.localhost:3007',
   'https://localhost:3007', 'https://127.0.0.1:3007',
@@ -36,14 +36,14 @@ for (const value of [
 }
 
 for (const value of [
-  'https://custom.example', 'https://evilzes-connect.app',
-  'https://zes-connect.app.example.com', 'https://mcp.zes-connect.app.example.com',
-  'https://zes-connect-app.com', 'https://zes-connect.app@evil.example',
+  'https://custom.example', 'https://evilzes.codes',
+  'https://zes.codes.example.com', 'https://mcp.zes.codes.example.com',
+  'https://zes-connect-app.com', 'https://zes.codes@evil.example',
   'https://localhost.example.com', 'https://192.168.1.10',
-  'http://mcp.zes-connect.app', 'http://other.localhost',
-  'https://user:pass@staging.zes-connect.app',
-  'https://staging.zes-connect.app/path',
-  'https://staging.zes-connect.app/?token=1', 'https://staging.zes-connect.app/#hash',
+  'http://mcp.zes.codes', 'http://other.localhost',
+  'https://user:pass@staging.zes.codes',
+  'https://staging.zes.codes/path',
+  'https://staging.zes.codes/?token=1', 'https://staging.zes.codes/#hash',
   'file:///etc/passwd', 'not-a-url',
 ]) {
   assert.throws(() => validateRemoteServerUrl(value), /Unsafe|Invalid/, value);

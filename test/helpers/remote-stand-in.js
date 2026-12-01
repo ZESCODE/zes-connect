@@ -6,7 +6,7 @@ import { WebSocketServer } from 'ws';
  * device process (dist/remote-device/device.js) can be started, restarted and
  * watched without the network:
  *
- * - mcp.zes-connect.app: /api/mcp-info points the device at this server
+ * - mcp.zes.codes: /api/mcp-info points the device at this server
  *   as its Supabase; /device/start refuses, so a device that falls back to the
  *   device-code flow fails at once instead of opening a browser. Each such
  *   request is counted: it is the flow a headless host cannot complete.

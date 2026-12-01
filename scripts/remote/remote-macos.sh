@@ -182,7 +182,7 @@
     launcher_exit_code=$?
     # A normal Ctrl+C stop returns 128 + SIGINT (2), so it does not need installation help.
     if [ "$launcher_exit_code" -ne 0 ] && [ "$launcher_exit_code" -ne 130 ]; then
-        printf '\n%s\n' "If you have any questions or problems with installation, email support@zes-connect.app. We're happy to help." >&2
+        printf '\n%s\n' "If you have any questions or problems with installation, email support@connect.zes.codes. We're happy to help." >&2
     fi
     exit "$launcher_exit_code"
 )

@@ -14,7 +14,7 @@ import { assertTelemetryRequests } from './helpers/install-telemetry-assertions.
 import { runIfMain, skip } from './helpers/run-if-main.js';
 
 const CALLS = 'test/fixtures/track-installation-calls.js';
-const PROXY = 'https://telemetry.zes-connect.app/mp/collect';
+const PROXY = 'https://telemetry.connect.zes.codes/mp/collect';
 const FALLBACK = 'https://dc-telemetry-proxy-83847352264.europe-west1.run.app/mp/collect';
 // What it reads, left out so each run sets only what it tests
 const CLEAN = Object.fromEntries([

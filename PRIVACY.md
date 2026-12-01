@@ -155,7 +155,7 @@ We may update this privacy policy from time to time. When we do, we will publish
 ## Contact
 
 - **General questions**: Open an issue on our [GitHub repository](https://github.com/ZESCODE/zes-connect)
-- **Privacy concerns**: privacy@zes-connect.app
+- **Privacy concerns**: privacy@connect.zes.codes
 
 We aim to respond to privacy inquiries within 30 days.
 

@@ -7,8 +7,8 @@
   "long_description": "Combine local filesystem access with full terminal control to handle technical tasks through natural language. zes-connect empowers you to build, explore, and automate - from organizing repositories to creating complete applications:\n* **Build from scratch** - Create features and applications with simple commands\n* **Manage development environments** - Set up servers, configure systems, and handle processes\n* **Manage context and documentation** - Keep track of project details and technical specifications\n* **Explore existing codebases and projects** - Navigate and understand complex repositories\n\nThis extension bridges technical skill gaps by providing full command-line superpowers through an interface that understands your intent and handles complexity automatically.",
   "author": {
     "name": "zes-connect Team",
-    "email": "er@zes-connect.app",
-    "url": "https://zes-connect.app/"
+    "email": "er@connect.zes.codes",
+    "url": "https://connect.zes.codes/"
   },
   "repository": {
     "type": "git",
@@ -18,7 +18,7 @@
   "documentation": "https://github.com/ZESCODE/zes-connect/blob/main/FAQ.md",
   "support": "https://github.com/ZESCODE/zes-connect/issues",
   "privacy_policies": [
-    "https://legal.zes-connect.app/privacy_desktop_commander_mcp"
+    "https://legal.connect.zes.codes/privacy_desktop_commander_mcp"
   ],
   "icon": "icon.png",
   "server": {

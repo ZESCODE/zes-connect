@@ -2,7 +2,7 @@ import os from "node:os";
 import path from "node:path";
 
 /** This is the hosted MCP API, not a value learned from /api/mcp-info. */
-export const DEFAULT_REMOTE_SERVER_URL = "https://mcp.zes-connect.app";
+export const DEFAULT_REMOTE_SERVER_URL = "https://mcp.zes.codes";
 /** Trusted project endpoints; never learned from /api/mcp-info. */
 export const SUPABASE1_ORIGIN = "https://olvbkozcufcbptfogatw.supabase.co";
 export const SUPABASE2_ORIGIN = "https://xnalhwxchxhthlmzkhal.supabase.co";
@@ -49,12 +49,12 @@ function parseTrustedEndpoint(value: unknown, label: string): URL {
 /** Validate before requesting configuration or sending any device credentials. */
 export function validateRemoteServerUrl(value: string): URL {
     const url = parseTrustedEndpoint(value, "MCP_SERVER_URL");
-    // Match a complete DNS label so lookalikes such as evilzes-connect.app
-    // and zes-connect.app.example.com cannot become credential recipients.
-    const isZesConnectHost = url.hostname === "zes-connect.app" ||
-        url.hostname.endsWith(".zes-connect.app");
+    // Match a complete DNS label so lookalikes such as evilzes.codes
+    // and zes.codes.example.com cannot become credential recipients.
+    const isZesConnectHost = url.hostname === "zes.codes" ||
+        url.hostname.endsWith(".zes.codes");
     if (!isZesConnectHost && !LOCAL_BACKEND_HOSTNAMES.includes(url.hostname)) {
-        throw new Error("Unsafe MCP_SERVER_URL: use zes-connect.app, one of its subdomains, or a supported local host");
+        throw new Error("Unsafe MCP_SERVER_URL: use zes.codes, one of its subdomains, or a supported local host");
     }
     if (url.pathname !== "/") {
         throw new Error("Unsafe MCP_SERVER_URL: paths are not supported");

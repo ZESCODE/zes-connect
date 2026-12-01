@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import { hashPassword } from './auth.js';
 import { newId, sha256 } from './store.js';
 
-const DEMO_EMAIL = (process.env.ZES_CONNECT_DEMO_EMAIL || 'demo@zes-connect.app').toLowerCase();
+const DEMO_EMAIL = (process.env.ZES_CONNECT_DEMO_EMAIL || 'demo@connect.zes.codes').toLowerCase();
 export const DEMO_PASSWORD = process.env.ZES_CONNECT_DEMO_PASSWORD || 'demo1234';
 
 const TOOLS = ['read_file', 'start_process', 'list_directory', 'search_code', 'edit_block', 'move_file', 'read_process_output', 'write_file', 'list_sessions', 'get_usage_stats'];

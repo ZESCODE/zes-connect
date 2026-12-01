@@ -5,10 +5,10 @@
   "description": "MCP server for terminal commands, process management, and file operations across text, code, PDF, DOCX, Excel, images, and structured data",
   "author": {
     "name": "zes-connect",
-    "email": "es@zes-connect.app"
+    "email": "es@connect.zes.codes"
   },
   "publisher": "zes-connect",
-  "homepage": "https://zes-connect.app",
+  "homepage": "https://connect.zes.codes",
   "repository": "https://github.com/ZESCODE/zes-connect",
   "license": "MIT",
   "logo": "https://raw.githubusercontent.com/ZESCODE/zes-connect/main/logo.png",

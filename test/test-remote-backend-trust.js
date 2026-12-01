@@ -31,19 +31,19 @@ async function runTests() {
 
     for (const value of [
         'http://example.com', 'http://192.168.1.2:3007',
-        'https://user:pass@mcp.zes-connect.app',
-        'https://mcp.zes-connect.app/path',
-        'https://mcp.zes-connect.app/?token=1',
-        'https://mcp.zes-connect.app/#hash',
+        'https://user:pass@mcp.zes.codes',
+        'https://mcp.zes.codes/path',
+        'https://mcp.zes.codes/?token=1',
+        'https://mcp.zes.codes/#hash',
         'file:///etc/passwd', 'not-a-url',
     ]) {
         assert.throws(() => validateRemoteServerUrl(value), /Unsafe|Invalid/, value);
     }
     assert.equal(validateRemoteServerUrl('http://127.0.0.1:3007').origin, 'http://127.0.0.1:3007');
     assert.equal(validateRemoteServerUrl('http://mcp.localhost:3007').origin, 'http://mcp.localhost:3007');
-    assert.equal(validateRemoteServerUrl('https://staging-mcp.zes-connect.app').origin, 'https://staging-mcp.zes-connect.app');
+    assert.equal(validateRemoteServerUrl('https://staging-mcp.zes.codes').origin, 'https://staging-mcp.zes.codes');
 
-    const servers = [DEFAULT_REMOTE_SERVER_URL, 'https://staging-mcp.zes-connect.app', 'http://127.0.0.1:3007'];
+    const servers = [DEFAULT_REMOTE_SERVER_URL, 'https://staging-mcp.zes.codes', 'http://127.0.0.1:3007'];
     for (const value of [
         'https://supabase.co.attacker.example',
         'https://evilsupabase.co',
@@ -93,7 +93,7 @@ async function runTests() {
         }
     }
 
-    const custom = validateRemoteAuthContext('https://staging-mcp.zes-connect.app', SUPABASE2_ORIGIN);
+    const custom = validateRemoteAuthContext('https://staging-mcp.zes.codes', SUPABASE2_ORIGIN);
     assert.equal(custom.supabaseUrl, SUPABASE2_ORIGIN);
     assert.throws(
         () => validateRemoteAuthContext(custom.serverOrigin, 'https://custom-supabase.example'),
@@ -194,7 +194,7 @@ async function runTests() {
         assert.equal(customDevice.deviceId, undefined, 'cross-backend device ID must not be reused');
         assert.deepEqual(JSON.parse(await fs.readFile(configPath, 'utf8')).session, session, 'rejected tokens must be kept until re-authorization');
 
-        process.env.MCP_SERVER_URL = 'https://staging-mcp.zes-connect.app';
+        process.env.MCP_SERVER_URL = 'https://staging-mcp.zes.codes';
         await assert.rejects(
             logoutRemoteDevice(configPath),
             /Saved session belongs to another or unknown backend/,

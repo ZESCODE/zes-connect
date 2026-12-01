@@ -56,7 +56,7 @@ export function buildRouter() {
 
   router.post('/auth/demo', (_req, res) => {
     const db = loadDb();
-    const user = db.users.find((u) => u.email === 'demo@zes-connect.app');
+    const user = db.users.find((u) => u.email === 'demo@connect.zes.codes');
     if (!user) return res.status(404).json({ error: 'Demo account is disabled (ZES_CONNECT_SEED_DEMO=0)' });
     const token = createSession(user.id);
     res.json({ token, user: publicUser(user) });

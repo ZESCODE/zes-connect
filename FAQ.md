@@ -2,7 +2,7 @@
 
 This document provides answers to the most commonly asked questions about Claude zes-connect (also known as ClaudeComputerCommander). If you can't find an answer to your question here, please join our [Discord server](https://discord.gg/kQ27sNnZr7) for additional support or [open a GitHub issue](https://github.com/ZESCODE/ClaudeComputerCommander/issues/new).
 
-> **Note**: For a more user-friendly version of this FAQ, visit our [website FAQ section](https://zes-connect.app#faq).
+> **Note**: For a more user-friendly version of this FAQ, visit our [website FAQ section](https://connect.zes.codes#faq).
 
 ## Table of Contents
 

@@ -88,7 +88,7 @@ const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`  dashboard:  http://localhost:${PORT}/app`);
   console.log(`  mcp endpoint: http://localhost:${PORT}/mcp`);
   if (process.env.ZES_CONNECT_SEED_DEMO !== '0') {
-    console.log(`  demo login: demo@zes-connect.app / ${process.env.ZES_CONNECT_DEMO_PASSWORD || 'demo1234'}`);
+    console.log(`  demo login: demo@connect.zes.codes / ${process.env.ZES_CONNECT_DEMO_PASSWORD || 'demo1234'}`);
   }
 });
 

@@ -49,7 +49,7 @@ On POSIX systems, the file is created with mode `0600` (read/write for the ownin
 
 ### 3. Connect your AI
 
-Open **[mcp.zes-connect.app](https://mcp.zes-connect.app)** and follow the connection instructions for your AI client. Once both the AI connection and the local Remote Device are active, the AI can use zes-connect tools on your computer.
+Open **[mcp.zes.codes](https://mcp.zes.codes)** and follow the connection instructions for your AI client. Once both the AI connection and the local Remote Device are active, the AI can use zes-connect tools on your computer.
 
 ### 4. Keep the Remote Device running
 
@@ -72,8 +72,8 @@ The Remote MCP service forwards tool calls to the connected device. The local ze
 ## Session persistence
 
 Session persistence is enabled by default. `MCP_SERVER_URL` must use HTTPS and
-point to `zes-connect.app` or any depth of subdomain, such as
-`staging-mcp.zes-connect.app` or `mcp.dev.zes-connect.app`. Local
+point to `zes.codes` or any depth of subdomain, such as
+`staging-mcp.zes.codes` or `mcp.dev.zes.codes`. Local
 development also permits HTTP or HTTPS on `localhost`, `127.0.0.1`, `[::1]`, and
 `mcp.localhost`. Unrelated domains, embedded credentials, paths, queries, and
 fragments are rejected.

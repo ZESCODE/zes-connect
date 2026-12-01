@@ -112,7 +112,7 @@ async function makeDevice(configPath) {
     device.configPath = configPath;
     // A real device gets this only after validating /api/mcp-info.
     device.trustedAuthContext = {
-      serverOrigin: 'https://mcp.zes-connect.app',
+      serverOrigin: 'https://mcp.zes.codes',
       supabaseUrl: 'https://olvbkozcufcbptfogatw.supabase.co',
     };
 
@@ -196,7 +196,7 @@ await test('a restart loads the rotated token, not the one the process started w
     const restarted = new MCPDevice();
     restarted.configPath = configPath;
     restarted.trustedAuthContext = {
-      serverOrigin: 'https://mcp.zes-connect.app',
+      serverOrigin: 'https://mcp.zes.codes',
       supabaseUrl: 'https://olvbkozcufcbptfogatw.supabase.co',
     };
     const loaded = await restarted.loadPersistedConfig();

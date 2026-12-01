@@ -37,7 +37,7 @@ const originalGetId = configManager.getOrCreateClientId;
 configManager.getValue = async key => key === 'telemetryEnabled' ? true : undefined;
 configManager.getOrCreateClientId = async () => 'mqtt-test-installation';
 https.request = (options, onResponse) => {
-    assert.equal(options.hostname, 'telemetry.zes-connect.app');
+    assert.equal(options.hostname, 'telemetry.connect.zes.codes');
     const request = new EventEmitter();
     request.setTimeout = () => request;
     request.write = body => events.push(...JSON.parse(body).events);

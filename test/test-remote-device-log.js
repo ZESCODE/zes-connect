@@ -204,12 +204,12 @@ async function runTests() {
             const log = new DeviceLog({ dir });
             log.record(['📋 Please complete authentication:\n']);
             log.record(['   1. Verify this device in your browser:']);
-            log.record(['      https://mcp.zes-connect.app/device?user_code=PLNT-CODE\n']);
+            log.record(['      https://mcp.zes.codes/device?user_code=PLNT-CODE\n']);
             log.record(['   2. Make sure the code matches:']);
             log.record(['      PLNT-CODE\n']);
             log.record(['   Code expires in 10 minutes.\n']);
             log.record(['   - Could not open browser automatically.']);
-            log.record(['   - Please visit: https://mcp.zes-connect.app/device?user_code=PLNT-CODE\n']);
+            log.record(['   - Please visit: https://mcp.zes.codes/device?user_code=PLNT-CODE\n']);
             log.record(['   - ⏳ Waiting for authorization...\n']);
             const text = readLog(dir);
             assertAbsent(text, 'PLNT-CODE', 'the code');

@@ -51,7 +51,7 @@ const SERVER_AHEAD_MS = 3 * 60 * 60 * 1000;
 const TOLERANCE_MS = 60 * 1000;
 
 /**
- * A stand-in for mcp.zes-connect.app that answers the three startup hops
+ * A stand-in for mcp.zes.codes that answers the three startup hops
  * and stamps every response with a `Date` header three hours ahead of this
  * machine — the shape of a device whose own clock lags.
  */

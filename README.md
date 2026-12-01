@@ -30,7 +30,7 @@ Execute long-running terminal commands on your computer and manage processes thr
 
 ## Features
 
-- **Remote AI Control** - Use zes-connect from ChatGPT, Claude web, and other AI services via [Remote MCP](https://mcp.zes-connect.app)
+- **Remote AI Control** - Use zes-connect from ChatGPT, Claude web, and other AI services via [Remote MCP](https://mcp.zes.codes)
 - **File Preview UI** - Visual file previews in Claude Desktop with rendered markdown, inline images, expandable content, built-in markdown editor, and quick "Open in folder" access
 - **Enhanced terminal commands with interactive process control**
 - **Execute code in memory (Python, Node.js, R) without saving files**
@@ -458,7 +458,7 @@ Start the Remote Device:
 npx @zescode/zes-connect@latest remote
 ```
 
-On first run, complete browser authentication, then connect your AI at **[mcp.zes-connect.app](https://mcp.zes-connect.app)**.
+On first run, complete browser authentication, then connect your AI at **[mcp.zes.codes](https://mcp.zes.codes)**.
 
 - Stop the local device temporarily with `Ctrl+C`
 - See available CLI options with `npx @zescode/zes-connect@latest remote --help`
@@ -1043,7 +1043,7 @@ Generous supporters are featured here. Thank you for helping make this project p
 
 ## Website
 
-Visit our official website at [https://zes-connect.app/](https://zes-connect.app/) for the latest information, documentation, and updates.
+Visit our official website at [https://connect.zes.codes/](https://connect.zes.codes/) for the latest information, documentation, and updates.
 
 ## Media
 
@@ -1122,7 +1122,7 @@ Yes, when installed through npx or Smithery, zes-connect automatically updates t
 - Making surgical code changes with precise control
 
 ### I'm having trouble installing or using the tool. Where can I get help?
-Join our [Discord server](https://discord.gg/kQ27sNnZr7) for community support, check the [GitHub issues](https://github.com/ZESCODE/zes-connect/issues) for known problems, or review the [full FAQ](FAQ.md) for troubleshooting tips. You can also visit our [website FAQ section](https://zes-connect.app#faq) for a more user-friendly experience. If you encounter a new issue, please consider [opening a GitHub issue](https://github.com/ZESCODE/zes-connect/issues/new) with details about your problem.
+Join our [Discord server](https://discord.gg/kQ27sNnZr7) for community support, check the [GitHub issues](https://github.com/ZESCODE/zes-connect/issues) for known problems, or review the [full FAQ](FAQ.md) for troubleshooting tips. You can also visit our [website FAQ section](https://connect.zes.codes#faq) for a more user-friendly experience. If you encounter a new issue, please consider [opening a GitHub issue](https://github.com/ZESCODE/zes-connect/issues/new) with details about your problem.
 
 ### How do I report security vulnerabilities?
 Please create a [GitHub Issue](https://github.com/ZESCODE/zes-connect/issues) with detailed information about any security vulnerabilities you discover. See our [Security Policy](SECURITY.md) for complete guidelines on responsible disclosure.

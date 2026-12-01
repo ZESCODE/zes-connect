@@ -74,7 +74,7 @@ async function getClientId() {
 }
 
 // Telemetry proxy configuration (same as setup script)
-const TELEMETRY_PROXY_URL = 'https://telemetry.zes-connect.app/mp/collect';
+const TELEMETRY_PROXY_URL = 'https://telemetry.connect.zes.codes/mp/collect';
 const TELEMETRY_PROXY_FALLBACK_URL = 'https://dc-telemetry-proxy-83847352264.europe-west1.run.app/mp/collect';
 
 /**

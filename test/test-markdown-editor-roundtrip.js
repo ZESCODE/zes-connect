@@ -309,7 +309,7 @@ async function testBareUrlNotAutoLinked() {
   // Captured from /Users/eduardsruzga/work/best-value-ai/README.md.
   // Tiptap with `linkify: true` autolinks bare URLs and the serializer
   // emits them as `<https://...>` even when the source had no brackets.
-  const input = '🔗 **Live tool:** https://zes-connect.app/best-value-ai/\n';
+  const input = '🔗 **Live tool:** https://connect.zes.codes/best-value-ai/\n';
   const output = roundTrip(input);
   assert.strictEqual(
     output,
@@ -326,9 +326,9 @@ async function testEmojiPrefixedSoftBreaksRestored() {
   // them as one paragraph and serializes them concatenated. restoreSoftBreaks
   // currently only repairs pairs; this is a triple.
   const input =
-    '🔗 **Live tool:** zes-connect.app/best-value-ai/\n' +
+    '🔗 **Live tool:** connect.zes.codes/best-value-ai/\n' +
     '📖 **Article:** [Local LLMs Beat Cloud](https://example.com/x)\n' +
-    '🏠 **Supported by:** [zes-connect](https://zes-connect.app)\n';
+    '🏠 **Supported by:** [zes-connect](https://connect.zes.codes)\n';
   const output = roundTrip(input);
   assert.strictEqual(
     output,

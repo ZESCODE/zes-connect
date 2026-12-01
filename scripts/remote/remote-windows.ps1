@@ -7,7 +7,7 @@
             break
         }
         $_.ErrorDetails = [System.Management.Automation.ErrorDetails]::new(
-            "$($_.ToString())`n`nIf you have any questions or problems with installation, email support@zes-connect.app. We're happy to help."
+            "$($_.ToString())`n`nIf you have any questions or problems with installation, email support@connect.zes.codes. We're happy to help."
         )
         # Rethrow the original error record to preserve failure status and caller control.
         throw $_

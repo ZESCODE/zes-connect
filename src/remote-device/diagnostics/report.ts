@@ -31,7 +31,7 @@ import { getRemoteDeviceConfigPath } from '../remote-utils.js';
  * Tokens, emails, the user name and tool arguments or results never go in.
  */
 
-const DEFAULT_SERVER_URL = 'https://mcp.zes-connect.app';
+const DEFAULT_SERVER_URL = 'https://mcp.zes.codes';
 const CONNECT_TIMEOUT_MS = 4000;
 const REQUEST_TIMEOUT_MS = 5000;
 const MCP_INFO_ROUNDS = 5;

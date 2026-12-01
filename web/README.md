@@ -55,7 +55,7 @@ Open **http://localhost:8787** for the landing site; **http://localhost:8787/app
 
 | Email | Password |
 |---|---|
-| `demo@zes-connect.app` | `demo1234` |
+| `demo@connect.zes.codes` | `demo1234` |
 
 The seed creates 3 devices (MacBook Pro & Home PC online, `vps-fra1` offline), ~14 days of tool-call activity, 3 connected AI clients, and realistic server configuration. Disable seeding with `ZES_CONNECT_SEED_DEMO=0`. Seeded devices are simulated (they "phone home" so the UI stays alive) — use the real agent to pair real machines.
 
@@ -79,7 +79,7 @@ npm run dev          # Vite dev server on :5173, proxies /api → :8787
 | `ZES_CONNECT_SECRET` | generated + persisted | HMAC signing secret for session tokens |
 | `ZES_CONNECT_BASE_URL` | request-derived | Public origin used in device-flow `verification_uri` (set when behind a reverse proxy, e.g. `https://zes-connect.example.com`) |
 | `ZES_CONNECT_SEED_DEMO` | `1` | Set `0` to skip demo seeding |
-| `ZES_CONNECT_DEMO_EMAIL` / `ZES_CONNECT_DEMO_PASSWORD` | `demo@zes-connect.app` / `demo1234` | Demo credentials |
+| `ZES_CONNECT_DEMO_EMAIL` / `ZES_CONNECT_DEMO_PASSWORD` | `demo@connect.zes.codes` / `demo1234` | Demo credentials |
 | `ZES_CONNECT_ACTIVITY_KEEP` | `1000` | Max activity rows retained |
 
 Behind a TLS-terminating proxy (recommended), set `ZES_CONNECT_BASE_URL=https://your-host` and forward `X-Forwarded-Proto/Host` (the app already trusts the proxy).
